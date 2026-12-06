@@ -76,6 +76,133 @@ interface GitHubSearchIssuesResponse {
   items?: Array<GitHubIssueApiResponse & { repository_url?: string }>
 }
 
+interface TaskDockSnapshotResponse {
+  governance?: {
+    claimCommands?: string[]
+  }
+  agent?: {
+    guideFiles?: string[]
+    prTemplate?: string
+    defaultVerifyCmd?: string
+  }
+  tasks?: Array<{
+    number?: number
+    repo?: string
+    repoShort?: string
+    kind?: string
+    title?: string
+    rawTitle?: string
+    url?: string
+    commentUrl?: string
+    state?: string
+    status?: string
+    difficulty?: string
+    track?: string
+    summary?: string
+    goal?: string
+    entries?: string[]
+    checklist?: string[]
+    verifyCmd?: string
+    labels?: string[]
+    assignees?: Array<{ login?: string; avatarUrl?: string; url?: string }>
+    comments?: number
+    createdAt?: string
+    updatedAt?: string
+  }>
+}
+
+function normalizeLiveTaskDockTask(
+  task: NonNullable<TaskDockSnapshotResponse['tasks']>[number],
+  project: GuildProject,
+  td: TaskDockSnapshotResponse,
+): GuildQuest | null {
+  if (!task || !Number.isFinite(task.number)) return null
+  const num = Number(task.number)
+  const repo = task.repo || project.fullName
+  const url = task.url || `https://github.com/${repo}/issues/${num}`
+  const claimCommand = td.governance?.claimCommands?.[0] || '/认领'
+  const status: QuestStatus =
+    task.status === 'available' || task.status === 'claimed' || task.status === 'blocked' || task.status === 'done'
+      ? task.status
+      : task.state === 'closed'
+        ? 'done'
+        : 'available'
+  const difficulty: DifficultyLevel =
+    task.difficulty === 'good-first' || task.difficulty === 'standard' || task.difficulty === 'advanced'
+      ? task.difficulty
+      : 'standard'
+
+  return {
+    id: `${project.fullName}#${num}`,
+    number: num,
+    repo: project.fullName,
+    repoShort: task.repoShort || project.name,
+    projectName: project.displayName,
+    source: 'taskdock',
+    kind: task.kind === 'bug' ? 'bug' : 'task',
+    title: String(task.title || task.rawTitle || `Issue #${num}`),
+    url,
+    commentUrl: task.commentUrl || `${url}#issuecomment-new`,
+    state: task.state === 'closed' ? 'closed' : 'open',
+    status,
+    difficulty,
+    track: String(task.track || 'general'),
+    summary: String(task.summary || task.goal || ''),
+    goal: String(task.goal || task.summary || ''),
+    entries: Array.isArray(task.entries) ? task.entries.map(String) : [],
+    checklist: Array.isArray(task.checklist) ? task.checklist.map(String) : [],
+    verifyCmd: String(task.verifyCmd || td.agent?.defaultVerifyCmd || ''),
+    labels: Array.isArray(task.labels) ? task.labels.map(String) : [],
+    assignees: Array.isArray(task.assignees)
+      ? task.assignees
+          .filter((a): a is { login: string; avatarUrl?: string; url?: string } => Boolean(a?.login))
+          .map((a) => ({
+            login: a.login,
+            avatarUrl: a.avatarUrl || `https://github.com/${a.login}.png?size=96`,
+            url: a.url || `https://github.com/${a.login}`,
+          }))
+      : [],
+    comments: Number(task.comments || 0),
+    createdAt: String(task.createdAt || new Date().toISOString()),
+    updatedAt: String(task.updatedAt || new Date().toISOString()),
+    claimCommand,
+    agent: {
+      guideFiles: Array.isArray(td.agent?.guideFiles) ? td.agent.guideFiles : ['AGENTS.md', 'CONTRIBUTING.md'],
+      prTemplate: String(td.agent?.prTemplate || '.github/pull_request_template.md'),
+      defaultVerifyCmd: String(td.agent?.defaultVerifyCmd || ''),
+    },
+  }
+}
+
+async function fetchLiveTaskDockQuests(
+  projects: GuildProject[],
+  signal?: AbortSignal,
+): Promise<Map<string, GuildQuest[]>> {
+  const result = new Map<string, GuildQuest[]>()
+  const tdProjects = projects.filter((p) => p.taskdock.enabled && p.taskdock.snapshotUrl)
+  if (tdProjects.length === 0) return result
+
+  await Promise.all(
+    tdProjects.map(async (project) => {
+      const url = project.taskdock.snapshotUrl
+      if (!url) return
+      try {
+        const res = await fetch(url, { cache: 'no-store', signal })
+        if (!res.ok) return
+        const data = (await res.json()) as TaskDockSnapshotResponse
+        if (!data || !Array.isArray(data.tasks)) return
+        const quests = data.tasks
+          .map((t) => normalizeLiveTaskDockTask(t, project, data))
+          .filter((q): q is GuildQuest => Boolean(q))
+        result.set(project.fullName.toLowerCase(), quests)
+      } catch {
+        // ignore CORS/network errors silently
+      }
+    }),
+  )
+  return result
+}
+
 const CACHE_TTL_MS = 45_000
 const ORG_CACHE_TTL_MS = 60_000
 const FALLBACK_COOLDOWN_MS = 5 * 60 * 1000
@@ -292,13 +419,17 @@ export async function syncOrgReposLive(
   if (!org || snapshot.mode === 'demo') return null
 
   const now = Date.now()
-  if (now < rateLimitedUntil) return null
 
-  let liveRepos: GitHubRepoApiResponse[]
+  let liveRepos: GitHubRepoApiResponse[] = []
   let liveOpenIssues: Array<GitHubIssueApiResponse & { repository_url?: string }> | null = null
   let openIssuesComplete = false
 
-  if (!options.force && lastOrgSync && lastOrgSync.org === org && now - lastOrgSync.fetchedAt < ORG_CACHE_TTL_MS) {
+  const liveTaskDockPromise = fetchLiveTaskDockQuests(snapshot.projects, options.signal)
+
+  if (now < rateLimitedUntil) {
+    // Skip GitHub API calls while cooling down, but still refresh zero-quota TaskDock snapshots
+    liveRepos = []
+  } else if (!options.force && lastOrgSync && lastOrgSync.org === org && now - lastOrgSync.fetchedAt < ORG_CACHE_TTL_MS) {
     liveRepos = lastOrgSync.repos
     liveOpenIssues = lastOrgSync.openIssues
     openIssuesComplete = lastOrgSync.openIssuesComplete
@@ -317,11 +448,11 @@ export async function syncOrgReposLive(
       ])
 
       if (handleRateLimitHeaders(reposRes, now) || !reposRes.ok) {
-        return null
+        liveRepos = []
+      } else {
+        const data = (await reposRes.json()) as GitHubRepoApiResponse[]
+        liveRepos = Array.isArray(data) ? data : []
       }
-      const data = (await reposRes.json()) as GitHubRepoApiResponse[]
-      if (!Array.isArray(data)) return null
-      liveRepos = data
 
       if (issuesRes) {
         if (!handleRateLimitHeaders(issuesRes, now) && issuesRes.ok) {
@@ -334,16 +465,23 @@ export async function syncOrgReposLive(
         }
       }
 
-      lastOrgSync = {
-        org,
-        repos: liveRepos,
-        openIssues: liveOpenIssues,
-        openIssuesComplete,
-        fetchedAt: Date.now(),
+      if (liveRepos.length > 0) {
+        lastOrgSync = {
+          org,
+          repos: liveRepos,
+          openIssues: liveOpenIssues,
+          openIssuesComplete,
+          fetchedAt: Date.now(),
+        }
       }
     } catch {
-      return null
+      liveRepos = []
     }
+  }
+
+  const liveTaskDockByRepo = await liveTaskDockPromise
+  if (liveRepos.length === 0 && liveTaskDockByRepo.size === 0 && !liveOpenIssues) {
+    return null
   }
 
   const discovery = snapshot.discovery || {
@@ -421,11 +559,15 @@ export async function syncOrgReposLive(
     }
   }
 
-  // Keep any explicitly overridden external repos that don't belong to this org
-  for (const p of snapshot.projects) {
-    const key = p.fullName.toLowerCase()
-    if (!seenKeys.has(key) && !key.startsWith(`${org.toLowerCase()}/`)) {
-      merged.push(p)
+  // Keep existing projects when liveRepos fetch fell back (e.g., rate-limited), or keep external overrides
+  if (liveRepos.length === 0) {
+    merged.push(...snapshot.projects)
+  } else {
+    for (const p of snapshot.projects) {
+      const key = p.fullName.toLowerCase()
+      if (!seenKeys.has(key) && !key.startsWith(`${org.toLowerCase()}/`)) {
+        merged.push(p)
+      }
     }
   }
 
@@ -436,12 +578,12 @@ export async function syncOrgReposLive(
       Date.parse(b.lastPushedAt || '0') - Date.parse(a.lastPushedAt || '0'),
   )
 
-  // Merge org-wide live open issues so list cards reflect latest assignees/labels/closures immediately
+  // Merge fresh TaskDock snapshots + org-wide live open issues so new tasks appear immediately
   let mergedQuests: GuildQuest[] | undefined
-  if (liveOpenIssues) {
+  if (liveOpenIssues || liveTaskDockByRepo.size > 0) {
     const projectByRepo = new Map(merged.map((p) => [p.fullName.toLowerCase(), p]))
     const liveIssueById = new Map<string, { item: GitHubIssueApiResponse; repoFullName: string }>()
-    for (const item of liveOpenIssues) {
+    for (const item of liveOpenIssues || []) {
       if (!item.number || item.pull_request) continue
       const match = String(item.repository_url || '').match(/\/repos\/([^/]+\/[^/]+)$/)
       if (!match) continue
@@ -450,11 +592,22 @@ export async function syncOrgReposLive(
       liveIssueById.set(`${repoFullName.toLowerCase()}#${item.number}`, { item, repoFullName })
     }
 
+    // Start from fresh TaskDock tasks for repos that returned a live community-data.json,
+    // and existing snapshot quests for everything else
+    const baseQuests: GuildQuest[] = []
+    for (const tdQuests of liveTaskDockByRepo.values()) {
+      baseQuests.push(...tdQuests)
+    }
+    for (const existing of snapshot.quests) {
+      if (liveTaskDockByRepo.has(existing.repo.toLowerCase())) continue
+      baseQuests.push(existing)
+    }
+
     const updatedQuests: GuildQuest[] = []
     const seenQuestIds = new Set<string>()
     const gfLabels = discovery.goodFirstLabels || ['good first issue', '难度: 新手友好']
 
-    for (const existing of snapshot.quests) {
+    for (const existing of baseQuests) {
       const key = existing.id.toLowerCase()
       const project = projectByRepo.get(existing.repo.toLowerCase())
       if (!project) continue
@@ -481,7 +634,6 @@ export async function syncOrgReposLive(
         existing.state === 'open' &&
         existing.repo.toLowerCase().startsWith(`${org.toLowerCase()}/`)
       ) {
-        // Issue disappeared from org open-issue search -> closed on GitHub
         updatedQuests.push({
           ...existing,
           state: 'closed',
@@ -493,11 +645,22 @@ export async function syncOrgReposLive(
       updatedQuests.push(existing)
     }
 
-    // Add newly opened issues from non-TaskDock repos discovered live
+    // Also include newly opened issues (including brand-new TaskDock tasks before community-data.json rebuilds)
     for (const [key, { item, repoFullName }] of liveIssueById.entries()) {
       if (seenQuestIds.has(key)) continue
       const project = projectByRepo.get(repoFullName.toLowerCase())
-      if (!project || project.taskdock.enabled) continue
+      if (!project) continue
+      if (project.taskdock.enabled) {
+        const title = String(item.title || '')
+        const lbs = (Array.isArray(item.labels) ? item.labels : [])
+          .map((lb) => (typeof lb === 'string' ? lb : lb?.name || '').toLowerCase())
+        const hasTaskSignal =
+          title.startsWith('[Task]') ||
+          title.startsWith('[task]') ||
+          title.startsWith('[任务]') ||
+          lbs.some((l) => l.includes('good first') || l.includes('available') || l.includes('help wanted') || l.startsWith('track:') || l === 'bug')
+        if (!hasTaskSignal) continue
+      }
       const created = normalizeLiveIssue(item, project, gfLabels)
       if (created) updatedQuests.push(created)
     }
