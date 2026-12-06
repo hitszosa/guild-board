@@ -308,7 +308,12 @@ export function ProjectDetailModal({
 
                       <div className="shrink-0 flex items-center gap-2">
                         {isDone ? (
-                          <WaxSealStamp variant="done" compact />
+                          <WaxSealStamp
+                            variant="done"
+                            assigneeLogin={(q.assignees[0] || q.completedBy)?.login}
+                            assigneeAvatar={(q.assignees[0] || q.completedBy)?.avatarUrl}
+                            compact
+                          />
                         ) : isClaimed ? (
                           <WaxSealStamp
                             variant="claimed"

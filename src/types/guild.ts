@@ -79,6 +79,7 @@ export interface GuildQuest {
   verifyCmd: string
   labels: string[]
   assignees: GuildPerson[]
+  completedBy?: GuildPerson | null
   comments: number
   createdAt: string
   updatedAt: string

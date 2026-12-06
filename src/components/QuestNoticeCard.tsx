@@ -18,6 +18,7 @@ export function QuestNoticeCard({ quest, index, pendingClaim, onSelect }: QuestN
   const isClaimedOnGitHub = !isDoneOnGitHub && quest.status === 'claimed'
   const isPendingLocal = !isDoneOnGitHub && !isClaimedOnGitHub && Boolean(pendingClaim)
   const firstAssignee = quest.assignees[0]
+  const completer = firstAssignee || quest.completedBy || undefined
 
   return (
     <motion.article
@@ -87,7 +88,12 @@ export function QuestNoticeCard({ quest, index, pendingClaim, onSelect }: QuestN
       {/* Bottom Stamp / Action Row */}
       <div className="mt-4 pt-3 border-t border-dashed border-[#b08f60]/50 flex items-end justify-between gap-2">
         {isDoneOnGitHub ? (
-          <WaxSealStamp variant="done" compact />
+          <WaxSealStamp
+            variant="done"
+            assigneeLogin={completer?.login}
+            assigneeAvatar={completer?.avatarUrl}
+            compact
+          />
         ) : isClaimedOnGitHub ? (
           <WaxSealStamp
             variant="claimed"

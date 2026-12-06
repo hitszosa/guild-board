@@ -12,6 +12,7 @@ export interface LiveQuestPatch {
   state: 'open' | 'closed'
   status: QuestStatus
   assignees: GuildPerson[]
+  completedBy?: GuildPerson | null
   labels: string[]
   comments: number
   updatedAt: string
@@ -42,6 +43,11 @@ interface GitHubIssueApiResponse {
     avatar_url?: string
     html_url?: string
   }>
+  closed_by?: {
+    login?: string
+    avatar_url?: string
+    html_url?: string
+  } | null
   labels?: Array<string | { name?: string }>
   comments?: number
   created_at?: string
@@ -391,10 +397,20 @@ export async function verifyQuestLiveStatus(
       .map((lb) => (typeof lb === 'string' ? lb : lb?.name || ''))
       .filter(Boolean)
 
+    const closedBy: GuildPerson | null =
+      state === 'closed' && data.closed_by?.login
+        ? {
+            login: data.closed_by.login,
+            avatarUrl: data.closed_by.avatar_url || `https://github.com/${data.closed_by.login}.png?size=96`,
+            url: data.closed_by.html_url || `https://github.com/${data.closed_by.login}`,
+          }
+        : null
+
     const patch: LiveQuestPatch = {
       state,
       status: inferLiveStatus(state, labels, assignees),
       assignees,
+      completedBy: closedBy,
       labels,
       comments: typeof data.comments === 'number' ? data.comments : 0,
       updatedAt: typeof data.updated_at === 'string' ? data.updated_at : new Date().toISOString(),
@@ -593,10 +609,14 @@ export async function syncOrgReposLive(
     }
 
     // Start from fresh TaskDock tasks for repos that returned a live community-data.json,
-    // and existing snapshot quests for everything else
+    // preserving completedBy enriched from static snapshots when TaskDock JSON has no assignee
+    const prevById = new Map(snapshot.quests.map((q) => [q.id.toLowerCase(), q]))
     const baseQuests: GuildQuest[] = []
     for (const tdQuests of liveTaskDockByRepo.values()) {
-      baseQuests.push(...tdQuests)
+      for (const tq of tdQuests) {
+        const prev = prevById.get(tq.id.toLowerCase())
+        baseQuests.push(prev?.completedBy && !tq.completedBy ? { ...tq, completedBy: prev.completedBy } : tq)
+      }
     }
     for (const existing of snapshot.quests) {
       if (liveTaskDockByRepo.has(existing.repo.toLowerCase())) continue

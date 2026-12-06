@@ -41,7 +41,7 @@ export function WaxSealStamp({
             inner: '#2A7B5D',
             ring: '#D1FAE5',
             text: '已完成',
-            sub: '已关闭',
+            sub: assigneeLogin ? `@${assigneeLogin}` : '已关闭',
           }
 
   const SealBody = (
@@ -88,10 +88,10 @@ export function WaxSealStamp({
             />
           )}
         </svg>
-        {assigneeAvatar && variant === 'claimed' && (
+        {assigneeAvatar && (variant === 'claimed' || variant === 'done') && (
           <img
             src={assigneeAvatar}
-            alt={assigneeLogin || 'adventurer'}
+            alt={assigneeLogin || 'contributor'}
             className="absolute -bottom-1 -right-1 w-6 h-6 rounded-full border-2 border-[#f8edd5] shadow-md object-cover bg-[#5c432e]"
           />
         )}

@@ -182,11 +182,21 @@ export function QuestDetailModal({
                 animate={{ opacity: 1, y: 0 }}
                 className="p-4 rounded-md bg-emerald-900/8 border border-emerald-800/35 flex flex-wrap items-center justify-between gap-3"
               >
-                <WaxSealStamp variant="done" animateStamp={liveStatusChanged} />
+                <WaxSealStamp
+                  variant="done"
+                  assigneeLogin={(quest.assignees[0] || quest.completedBy)?.login}
+                  assigneeAvatar={(quest.assignees[0] || quest.completedBy)?.avatarUrl}
+                  animateStamp={liveStatusChanged}
+                />
                 <div className="text-xs text-emerald-950 max-w-sm">
-                  {liveStatusChanged
-                    ? '实时校验发现该 Issue 在 GitHub 上刚刚已关闭，已自动锁定避免重复开发。'
-                    : '该 Issue 在 GitHub 上已关闭/完成，你可以挑选其他开放中的任务。'}
+                  {liveStatusChanged ? '实时校验发现：' : ''}
+                  {(quest.assignees[0] || quest.completedBy)?.login ? (
+                    <>
+                      该任务已由 <strong>@{(quest.assignees[0] || quest.completedBy)?.login}</strong> 完成并关闭，你可以挑选其他开放中的任务。
+                    </>
+                  ) : (
+                    '该 Issue 在 GitHub 上已关闭/完成，你可以挑选其他开放中的任务。'
+                  )}
                 </div>
               </motion.div>
             )}

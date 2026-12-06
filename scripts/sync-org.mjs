@@ -335,6 +335,26 @@ async function syncFromGitHub(cfg) {
       const td = tdResult.data
       const claimCmd = td.governance?.claimCommands?.[0] || '/认领'
       repoQuests = (td.tasks || []).map((t) => normalizeTaskDockTask(t, fullName, displayName, td.agent, claimCmd))
+      // Enrich closed tasks missing assignees with GitHub issue closed_by so completed seals show who finished them
+      const closedWithoutAssignee = repoQuests.filter((q) => q.state === 'closed' && q.assignees.length === 0).slice(0, 12)
+      if (closedWithoutAssignee.length > 0) {
+        await Promise.all(
+          closedWithoutAssignee.map(async (q) => {
+            try {
+              const detail = await fetchJson(`https://api.github.com/repos/${fullName}/issues/${q.number}`, headers)
+              if (detail?.closed_by?.login) {
+                q.completedBy = {
+                  login: detail.closed_by.login,
+                  avatarUrl: detail.closed_by.avatar_url || `https://github.com/${detail.closed_by.login}.png?size=96`,
+                  url: detail.closed_by.html_url || `https://github.com/${detail.closed_by.login}`,
+                }
+              }
+            } catch {
+              // ignore individual lookup errors
+            }
+          }),
+        )
+      }
     } else {
       const issuesRaw = await fetchJson(`https://api.github.com/repos/${fullName}/issues?state=open&per_page=15`, headers).catch(() => [])
       repoQuests = issuesRaw

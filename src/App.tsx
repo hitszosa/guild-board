@@ -190,6 +190,7 @@ export function App() {
           q.status === patch.status &&
           q.comments === patch.comments &&
           q.updatedAt === patch.updatedAt &&
+          (q.completedBy?.login || '') === (patch.completedBy?.login || q.completedBy?.login || '') &&
           q.assignees.length === patch.assignees.length &&
           q.assignees.every((a, i) => a.login === patch.assignees[i]?.login) &&
           q.labels.length === patch.labels.length &&
@@ -201,6 +202,7 @@ export function App() {
           state: patch.state,
           status: patch.status,
           assignees: patch.assignees,
+          completedBy: patch.completedBy ?? q.completedBy ?? null,
           labels: patch.labels,
           comments: patch.comments,
           updatedAt: patch.updatedAt,
