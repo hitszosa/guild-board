@@ -377,7 +377,21 @@ export function App() {
               </div>
 
               {/* Footer */}
-              <footer className="mt-6 text-center text-xs text-[#d6ba8d]/75 flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
+              <footer className="mt-6 text-center text-xs text-[#d6ba8d]/80 flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5">
+                <a
+                  href={snapshot.guild.websiteUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1.5 hover:text-[#fff4d6] transition"
+                >
+                  <img
+                    src={`${import.meta.env.BASE_URL}brand/osa-logo.svg`}
+                    alt="HITSZ OSA"
+                    className="w-4 h-4 rounded-full bg-white p-[1px]"
+                  />
+                  <span className="font-medium">HITSZ Open Source Association</span>
+                </a>
+                <span>·</span>
                 <span className="inline-flex items-center gap-1">
                   <Sparkles className="w-3.5 h-3.5 text-amber-400" />
                   由 GitHub Org + TaskDock 引擎零服务器驱动

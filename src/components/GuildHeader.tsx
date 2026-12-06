@@ -1,4 +1,4 @@
-import { BookOpen, Flame, Github, Shield, Sun, Volume2, VolumeX, Sparkles } from 'lucide-react'
+import { BookOpen, Flame, Github, Sun, Volume2, VolumeX, Sparkles } from 'lucide-react'
 import type { GuildTheme, OrgSnapshot } from '../types/guild'
 import { formatRelativeTime } from '../services/agentPrompt'
 
@@ -32,12 +32,30 @@ export function GuildHeader({
         <span className="absolute bottom-2.5 left-2.5 w-2.5 h-2.5 rounded-full bg-gradient-to-br from-[#ffe8a3] to-[#7c4f13] shadow" />
         <span className="absolute bottom-2.5 right-2.5 w-2.5 h-2.5 rounded-full bg-gradient-to-br from-[#ffe8a3] to-[#7c4f13] shadow" />
 
-        <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        {/* Subtle engraved HITSZ OSA crest watermark on wooden plaque */}
+        <img
+          src={`${import.meta.env.BASE_URL}brand/osa-logo-mono.svg`}
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none select-none absolute -right-6 -top-8 w-44 h-44 opacity-[0.07] rotate-12"
+        />
+
+        <div className="relative flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
           {/* Guild Crest & Identity */}
           <div className="flex items-start sm:items-center gap-4">
-            <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-[#d99b38] via-[#a36319] to-[#63360c] border-2 border-[#f7d894]/70 shadow-lg flex items-center justify-center shrink-0">
-              <Shield className="w-8 h-8 text-[#fff6df] drop-shadow" strokeWidth={2.2} />
-            </div>
+            <a
+              href={guild.websiteUrl}
+              target="_blank"
+              rel="noreferrer"
+              title={`${guild.name} 官网`}
+              className="group relative w-16 h-16 rounded-full bg-gradient-to-br from-[#d99b38] via-[#8f5214] to-[#4e2809] p-1.5 border-2 border-[#f7d894]/80 shadow-[0_6px_18px_rgba(0,0,0,0.45),inset_0_1px_4px_rgba(255,244,214,0.45)] flex items-center justify-center shrink-0 hover:scale-105 transition-transform"
+            >
+              <img
+                src={`${import.meta.env.BASE_URL}brand/osa-logo-mono.svg`}
+                alt="HITSZ OSA 徽标"
+                className="w-full h-full object-contain drop-shadow-[0_2px_3px_rgba(32,14,4,0.65)]"
+              />
+            </a>
             <div>
               <div className="flex flex-wrap items-center gap-2">
                 <h1 className="font-guild-serif text-xl sm:text-2xl font-bold tracking-wide text-[#fff4d6]">

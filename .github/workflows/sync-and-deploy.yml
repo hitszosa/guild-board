@@ -8,6 +8,8 @@ on:
     branches: ["main"]
     paths:
       - "projects.yml"
+      - "index.html"
+      - "public/**"
       - "src/**"
       - "scripts/**"
       - "package.json"
