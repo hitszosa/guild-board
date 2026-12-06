@@ -245,8 +245,9 @@ export function ProjectDetailModal({
             ) : (
               <div className="space-y-2.5">
                 {quests.map((q) => {
-                  const isClaimed = q.status === 'claimed'
-                  const isPending = !isClaimed && Boolean(pendingClaims[q.id])
+                  const isDone = q.status === 'done' || q.state === 'closed'
+                  const isClaimed = !isDone && q.status === 'claimed'
+                  const isPending = !isDone && !isClaimed && Boolean(pendingClaims[q.id])
                   return (
                     <button
                       key={q.id}
@@ -273,7 +274,9 @@ export function ProjectDetailModal({
                       </div>
 
                       <div className="shrink-0 flex items-center gap-2">
-                        {isClaimed ? (
+                        {isDone ? (
+                          <WaxSealStamp variant="done" compact />
+                        ) : isClaimed ? (
                           <WaxSealStamp
                             variant="claimed"
                             assigneeLogin={q.assignees[0]?.login}

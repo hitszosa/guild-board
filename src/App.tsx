@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import { AnimatePresence, MotionConfig } from 'motion/react'
 import { Filter, RefreshCw, Search, Sparkles } from 'lucide-react'
 import type {
@@ -11,6 +11,7 @@ import type {
   OrgSnapshot,
 } from './types/guild'
 import { defaultGuildDataProvider } from './services/dataProvider'
+import type { LiveQuestPatch } from './services/githubLiveCheck'
 import { loadPendingClaims, removePendingClaim, savePendingClaim } from './services/localClaims'
 import { playInkCheck, playPaperLift, playStampThud } from './services/soundEffects'
 import { GuildHeader } from './components/GuildHeader'
@@ -40,8 +41,8 @@ export function App() {
   const [questProjectFilter, setQuestProjectFilter] = useState<string>('all')
 
   // Modals & Local claims
-  const [selectedProject, setSelectedProject] = useState<GuildProject | null>(null)
-  const [selectedQuest, setSelectedQuest] = useState<GuildQuest | null>(null)
+  const [selectedProjectId, setSelectedProjectId] = useState<string | null>(null)
+  const [selectedQuestId, setSelectedQuestId] = useState<string | null>(null)
   const [showGuide, setShowGuide] = useState(false)
   const [pendingClaims, setPendingClaims] = useState<Record<string, LocalPendingClaim>>(() =>
     loadPendingClaims(),
@@ -109,6 +110,16 @@ export function App() {
     })
   }, [snapshot, searchQuery, questDifficulty, questStatusFilter, questProjectFilter])
 
+  const selectedProject = useMemo(
+    () => (snapshot && selectedProjectId ? snapshot.projects.find((p) => p.id === selectedProjectId) ?? null : null),
+    [snapshot, selectedProjectId],
+  )
+
+  const selectedQuest = useMemo(
+    () => (snapshot && selectedQuestId ? snapshot.quests.find((q) => q.id === selectedQuestId) ?? null : null),
+    [snapshot, selectedQuestId],
+  )
+
   const projectQuests = useMemo(() => {
     if (!snapshot || !selectedProject) return []
     return snapshot.quests.filter((q) => q.repo === selectedProject.fullName)
@@ -116,14 +127,80 @@ export function App() {
 
   function handleSelectProject(project: GuildProject) {
     playPaperLift(soundEnabled)
-    setSelectedProject(project)
+    setSelectedProjectId(project.id)
   }
 
   function handleSelectQuest(quest: GuildQuest) {
     playPaperLift(soundEnabled)
-    setSelectedProject(null)
-    setSelectedQuest(quest)
+    setSelectedProjectId(null)
+    setSelectedQuestId(quest.id)
   }
+
+  const handleQuestLiveUpdate = useCallback((questId: string, patch: LiveQuestPatch) => {
+    setSnapshot((prev) => {
+      if (!prev) return prev
+      let changed = false
+      const nextQuests = prev.quests.map((q) => {
+        if (q.id !== questId) return q
+        const same =
+          q.state === patch.state &&
+          q.status === patch.status &&
+          q.comments === patch.comments &&
+          q.updatedAt === patch.updatedAt &&
+          q.assignees.length === patch.assignees.length &&
+          q.assignees.every((a, i) => a.login === patch.assignees[i]?.login) &&
+          q.labels.length === patch.labels.length &&
+          q.labels.every((lb, i) => lb === patch.labels[i])
+        if (same) return q
+        changed = true
+        return {
+          ...q,
+          state: patch.state,
+          status: patch.status,
+          assignees: patch.assignees,
+          labels: patch.labels,
+          comments: patch.comments,
+          updatedAt: patch.updatedAt,
+        }
+      })
+
+      if (!changed) return prev
+
+      const nextProjects = prev.projects.map((p) => {
+        const repoQuests = nextQuests.filter((q) => q.repo === p.fullName)
+        const openQuests = repoQuests.filter((q) => q.state === 'open')
+        const available = openQuests.filter((q) => q.status === 'available')
+        const claimed = openQuests.filter((q) => q.status === 'claimed')
+        return {
+          ...p,
+          questStats: {
+            total: repoQuests.length,
+            available: available.length,
+            claimed: claimed.length,
+            goodFirst: available.filter((q) => q.difficulty === 'good-first').length,
+          },
+        }
+      })
+
+      return {
+        ...prev,
+        projects: nextProjects,
+        quests: nextQuests,
+        metrics: {
+          ...prev.metrics,
+          availableQuests: nextQuests.filter((q) => q.state === 'open' && q.status === 'available').length,
+          goodFirstQuests: nextQuests.filter(
+            (q) => q.state === 'open' && q.status === 'available' && q.difficulty === 'good-first',
+          ).length,
+          claimedQuests: nextQuests.filter((q) => q.state === 'open' && q.status === 'claimed').length,
+        },
+      }
+    })
+
+    if (patch.status === 'claimed' || patch.status === 'done') {
+      setPendingClaims((prev) => (prev[questId] ? removePendingClaim(questId) : prev))
+    }
+  }, [])
 
   function handleClaimLocal(questId: string) {
     playStampThud(soundEnabled)
@@ -410,7 +487,7 @@ export function App() {
                   quests={projectQuests}
                   guild={snapshot.guild}
                   pendingClaims={pendingClaims}
-                  onClose={() => setSelectedProject(null)}
+                  onClose={() => setSelectedProjectId(null)}
                   onSelectQuest={handleSelectQuest}
                 />
               )}
@@ -422,9 +499,10 @@ export function App() {
                   key={selectedQuest.id}
                   quest={selectedQuest}
                   pendingClaim={pendingClaims[selectedQuest.id]}
-                  onClose={() => setSelectedQuest(null)}
+                  onClose={() => setSelectedQuestId(null)}
                   onClaimLocal={handleClaimLocal}
                   onReleaseLocal={handleReleaseLocal}
+                  onQuestLiveUpdate={handleQuestLiveUpdate}
                 />
               )}
             </AnimatePresence>

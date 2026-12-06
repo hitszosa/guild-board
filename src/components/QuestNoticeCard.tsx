@@ -14,8 +14,9 @@ const QUEST_TILTS = [0.9, -1.25, 1.15, -0.8, 0.75, -1.1]
 
 export function QuestNoticeCard({ quest, index, pendingClaim, onSelect }: QuestNoticeCardProps) {
   const tilt = QUEST_TILTS[index % QUEST_TILTS.length]
-  const isClaimedOnGitHub = quest.status === 'claimed'
-  const isPendingLocal = !isClaimedOnGitHub && Boolean(pendingClaim)
+  const isDoneOnGitHub = quest.status === 'done' || quest.state === 'closed'
+  const isClaimedOnGitHub = !isDoneOnGitHub && quest.status === 'claimed'
+  const isPendingLocal = !isDoneOnGitHub && !isClaimedOnGitHub && Boolean(pendingClaim)
   const firstAssignee = quest.assignees[0]
 
   return (
@@ -85,7 +86,9 @@ export function QuestNoticeCard({ quest, index, pendingClaim, onSelect }: QuestN
 
       {/* Bottom Stamp / Action Row */}
       <div className="mt-4 pt-3 border-t border-dashed border-[#b08f60]/50 flex items-end justify-between gap-2">
-        {isClaimedOnGitHub ? (
+        {isDoneOnGitHub ? (
+          <WaxSealStamp variant="done" compact />
+        ) : isClaimedOnGitHub ? (
           <WaxSealStamp
             variant="claimed"
             assigneeLogin={firstAssignee?.login}

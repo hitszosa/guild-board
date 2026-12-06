@@ -7,7 +7,9 @@ import {
   Cpu,
   ExternalLink,
   FileCode2,
+  Loader2,
   RotateCcw,
+  ShieldCheck,
   Sparkles,
   Stamp,
   Terminal,
@@ -15,6 +17,7 @@ import {
 } from 'lucide-react'
 import type { GuildQuest, LocalPendingClaim } from '../types/guild'
 import { buildQuestAgentPrompt } from '../services/agentPrompt'
+import { verifyQuestLiveStatus, type LiveQuestPatch } from '../services/githubLiveCheck'
 import { CornerOrnament, DifficultyRankPill, WaxSealStamp } from './WaxSealBadge'
 
 interface QuestDetailModalProps {
@@ -23,6 +26,7 @@ interface QuestDetailModalProps {
   onClose: () => void
   onClaimLocal: (questId: string) => void
   onReleaseLocal: (questId: string) => void
+  onQuestLiveUpdate: (questId: string, patch: LiveQuestPatch) => void
 }
 
 export function QuestDetailModal({
@@ -31,13 +35,49 @@ export function QuestDetailModal({
   onClose,
   onClaimLocal,
   onReleaseLocal,
+  onQuestLiveUpdate,
 }: QuestDetailModalProps) {
   const [justStamped, setJustStamped] = useState(false)
+  const [liveStatusChanged, setLiveStatusChanged] = useState(false)
+  const [liveCheckState, setLiveCheckState] = useState<'checking' | 'verified' | 'fallback'>('checking')
   const [copiedKey, setCopiedKey] = useState<'claim' | 'prompt' | 'verify' | null>(null)
   const [promptMode, setPromptMode] = useState<'pure' | 'cli'>('pure')
 
-  const isClaimedOnGitHub = quest.status === 'claimed'
-  const isPendingLocal = !isClaimedOnGitHub && Boolean(pendingClaim)
+  const isDoneOnGitHub = quest.status === 'done' || quest.state === 'closed'
+  const isClaimedOnGitHub = !isDoneOnGitHub && quest.status === 'claimed'
+  const isUnavailableToClaim = isDoneOnGitHub || isClaimedOnGitHub
+  const isPendingLocal = !isUnavailableToClaim && Boolean(pendingClaim)
+
+  useEffect(() => {
+    const controller = new AbortController()
+    let active = true
+    setLiveCheckState('checking')
+    setLiveStatusChanged(false)
+
+    verifyQuestLiveStatus(quest, controller.signal).then((patch) => {
+      if (!active) return
+      if (!patch) {
+        setLiveCheckState('fallback')
+        return
+      }
+      setLiveCheckState('verified')
+      const statusShifted =
+        patch.status !== quest.status ||
+        patch.state !== quest.state ||
+        (patch.assignees[0]?.login || '') !== (quest.assignees[0]?.login || '')
+      if (statusShifted && (patch.status === 'claimed' || patch.status === 'done')) {
+        setLiveStatusChanged(true)
+      }
+      onQuestLiveUpdate(quest.id, patch)
+    })
+
+    return () => {
+      active = false
+      controller.abort()
+    }
+    // Only trigger live check once per opened quest id
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [quest.id])
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -103,6 +143,18 @@ export function QuestDetailModal({
                   TaskDock 4 段式任务协议
                 </span>
               )}
+              {liveCheckState === 'checking' && (
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-sm bg-[#6b4823]/10 text-[#6d5137] text-[10px] font-medium">
+                  <Loader2 className="w-3 h-3 animate-spin" />
+                  校验 GitHub 状态…
+                </span>
+              )}
+              {liveCheckState === 'verified' && (
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-sm bg-emerald-900/10 text-emerald-900 border border-emerald-800/25 text-[10px] font-semibold">
+                  <ShieldCheck className="w-3 h-3" />
+                  已与 GitHub 实时校对
+                </span>
+              )}
             </div>
             <h2 className="font-guild-serif text-xl sm:text-2xl font-bold text-[#24150b] leading-snug">
               {quest.title}
@@ -121,8 +173,24 @@ export function QuestDetailModal({
 
         {/* Body */}
         <div className="px-6 sm:px-7 py-5 overflow-y-auto parchment-scroll space-y-5">
-          {/* Status Stamp Banner if Claimed or Locally Stamped */}
+          {/* Status Stamp Banner if Closed, Claimed, or Locally Stamped */}
           <AnimatePresence mode="wait">
+            {isDoneOnGitHub && (
+              <motion.div
+                key="gh-done"
+                initial={{ opacity: 0, y: -6 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="p-4 rounded-md bg-emerald-900/8 border border-emerald-800/35 flex flex-wrap items-center justify-between gap-3"
+              >
+                <WaxSealStamp variant="done" animateStamp={liveStatusChanged} />
+                <div className="text-xs text-emerald-950 max-w-sm">
+                  {liveStatusChanged
+                    ? '实时校验发现该 Issue 在 GitHub 上刚刚已关闭，已自动锁定避免重复开发。'
+                    : '该 Issue 在 GitHub 上已关闭/完成，你可以挑选其他开放中的任务。'}
+                </div>
+              </motion.div>
+            )}
+
             {isClaimedOnGitHub && (
               <motion.div
                 key="gh-claimed"
@@ -134,8 +202,10 @@ export function QuestDetailModal({
                   variant="claimed"
                   assigneeLogin={quest.assignees[0]?.login}
                   assigneeAvatar={quest.assignees[0]?.avatarUrl}
+                  animateStamp={liveStatusChanged}
                 />
                 <div className="text-xs text-[#691c25] max-w-sm">
+                  {liveStatusChanged ? '实时校验发现：' : ''}
                   该任务已由 <strong>@{quest.assignees[0]?.login || '社区成员'}</strong> 在 GitHub 上认领。你可以前往 Issue 参与讨论，或挑选其他可认领任务。
                 </div>
               </motion.div>
@@ -325,7 +395,7 @@ export function QuestDetailModal({
             <ExternalLink className="w-3.5 h-3.5" />
           </a>
 
-          {!isClaimedOnGitHub && !isPendingLocal && (
+          {!isUnavailableToClaim && !isPendingLocal && (
             <motion.button
               type="button"
               whileHover={{ scale: 1.03 }}
@@ -336,6 +406,17 @@ export function QuestDetailModal({
               <Stamp className="w-4 h-4" />
               认领此任务
             </motion.button>
+          )}
+
+          {isUnavailableToClaim && (
+            <button
+              type="button"
+              disabled
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-[#7c654d]/35 text-[#5c4632] font-guild-serif text-sm font-bold border border-[#8c7258]/40 cursor-not-allowed"
+            >
+              <Stamp className="w-4 h-4 opacity-60" />
+              {isDoneOnGitHub ? '任务已关闭' : '已被他人认领'}
+            </button>
           )}
 
           {isPendingLocal && (
