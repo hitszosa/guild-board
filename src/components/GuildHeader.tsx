@@ -1,4 +1,4 @@
-import { BookOpen, Flame, Github, Sun, Volume2, VolumeX, Sparkles } from 'lucide-react'
+import { BookOpen, Flame, Github, RefreshCw, Sun, Volume2, VolumeX, Sparkles } from 'lucide-react'
 import type { GuildTheme, OrgSnapshot } from '../types/guild'
 import { formatRelativeTime } from '../services/agentPrompt'
 
@@ -7,6 +7,9 @@ interface GuildHeaderProps {
   theme: GuildTheme
   soundEnabled: boolean
   pendingCount: number
+  isLiveSyncing: boolean
+  liveSyncedAt: string | null
+  onRefreshLive: () => void
   onToggleTheme: () => void
   onToggleSound: () => void
   onOpenGuide: () => void
@@ -17,6 +20,9 @@ export function GuildHeader({
   theme,
   soundEnabled,
   pendingCount,
+  isLiveSyncing,
+  liveSyncedAt,
+  onRefreshLive,
   onToggleTheme,
   onToggleSound,
   onOpenGuide,
@@ -63,7 +69,11 @@ export function GuildHeader({
                 </h1>
                 <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-[#f6d38b]/15 text-[#f7dca1] border border-[#e6b85c]/40">
                   <Sparkles className="w-3 h-3" />
-                  {snapshot.mode === 'demo' ? '演示数据预览' : `GitHub 自动同步 · ${formatRelativeTime(snapshot.generatedAt)}`}
+                  {snapshot.mode === 'demo'
+                    ? '演示数据预览'
+                    : liveSyncedAt
+                      ? `已实时同步 · ${formatRelativeTime(liveSyncedAt)}`
+                      : `快照同步 · ${formatRelativeTime(snapshot.generatedAt)}`}
                 </span>
               </div>
               <p className="text-sm text-[#e8d5b5]/90 mt-1">{guild.tagline}</p>
@@ -72,6 +82,17 @@ export function GuildHeader({
 
           {/* Guild Utility Controls */}
           <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={onRefreshLive}
+              disabled={isLiveSyncing}
+              title="向 GitHub 实时拉取组织最新仓库列表"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-[#2d180b]/80 text-[#f3dfb8] border border-[#c9922c]/35 hover:border-[#e6b85c] disabled:opacity-60 transition cursor-pointer"
+            >
+              <RefreshCw className={`w-3.5 h-3.5 text-emerald-300 ${isLiveSyncing ? 'animate-spin' : ''}`} />
+              {isLiveSyncing ? '同步中…' : '同步最新'}
+            </button>
+
             <button
               type="button"
               onClick={onOpenGuide}

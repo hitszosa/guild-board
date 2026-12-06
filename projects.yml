@@ -36,14 +36,21 @@ discovery:
   autoProbeTaskDockBranch: "taskdock-data"
   goodFirstLabels:
     - "good first issue"
-    - "help wanted"
     - "难度: 新手友好"
-    - "status: available"
-    - "documentation"
 
 # 为核心项目补充分类、招募方向或上手入口；
 # 简介默认优先读 GitHub 仓库 Description -> 仓库 README 摘要，只有显式写了 tagline 才会手动覆盖。
 overrides:
+  - repo: "hitszosa/taskdock"
+    displayName: "TaskDock"
+    category: "开发者工具"
+    pinned: true
+    recruiting: true
+    difficulty: "good-first"
+    seekingRoles: ["TypeScript / React", "Python 工作流", "开源协作治理"]
+    taskdockUrl: "https://hitszosa.github.io/taskdock/data/community-data.json"
+    quickstartUrl: "https://hitszosa.github.io/taskdock/"
+
   - repo: "hitszosa/harborline"
     displayName: "Harborline"
     category: "云原生与基础设施"

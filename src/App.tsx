@@ -11,7 +11,11 @@ import type {
   OrgSnapshot,
 } from './types/guild'
 import { defaultGuildDataProvider } from './services/dataProvider'
-import type { LiveQuestPatch } from './services/githubLiveCheck'
+import {
+  syncOrgReposLive,
+  type LiveQuestPatch,
+  type LiveRepoDetailsResult,
+} from './services/githubLiveCheck'
 import { loadPendingClaims, removePendingClaim, savePendingClaim } from './services/localClaims'
 import { playInkCheck, playPaperLift, playStampThud } from './services/soundEffects'
 import { GuildHeader } from './components/GuildHeader'
@@ -27,6 +31,8 @@ export function App() {
   const [snapshot, setSnapshot] = useState<OrgSnapshot | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [loading, setLoading] = useState(true)
+  const [isLiveSyncing, setIsLiveSyncing] = useState(false)
+  const [liveSyncedAt, setLiveSyncedAt] = useState<string | null>(null)
 
   const [theme, setTheme] = useState<GuildTheme>('day')
   const [soundEnabled, setSoundEnabled] = useState(true)
@@ -52,6 +58,30 @@ export function App() {
     document.documentElement.setAttribute('data-theme', theme)
   }, [theme])
 
+  const runOrgLiveSync = useCallback(async (baseSnapshot: OrgSnapshot, force = false) => {
+    setIsLiveSyncing(true)
+    try {
+      const result = await syncOrgReposLive(baseSnapshot, { force })
+      if (!result) return
+      setLiveSyncedAt(result.syncedAt)
+      setSnapshot((prev) => {
+        if (!prev) return prev
+        return {
+          ...prev,
+          projects: result.projects,
+          metrics: {
+            ...prev.metrics,
+            totalProjects: result.projects.length,
+            activeProjects: result.projects.filter((p) => p.activityStatus === 'active').length,
+            recruitingProjects: result.projects.filter((p) => p.recruiting).length,
+          },
+        }
+      })
+    } finally {
+      setIsLiveSyncing(false)
+    }
+  }, [])
+
   useEffect(() => {
     let alive = true
     setLoading(true)
@@ -61,6 +91,7 @@ export function App() {
         if (!alive) return
         setSnapshot(data)
         setError(null)
+        void runOrgLiveSync(data, false)
       })
       .catch((err: unknown) => {
         if (!alive) return
@@ -72,7 +103,7 @@ export function App() {
     return () => {
       alive = false
     }
-  }, [])
+  }, [runOrgLiveSync])
 
   const filteredProjects = useMemo(() => {
     if (!snapshot) return []
@@ -202,6 +233,47 @@ export function App() {
     }
   }, [])
 
+  const handleRepoDetailsLoaded = useCallback((details: LiveRepoDetailsResult) => {
+    setSnapshot((prev) => {
+      if (!prev) return prev
+      const otherQuests = prev.quests.filter((q) => q.repo !== details.projectId)
+      const nextQuests = [...details.quests, ...otherQuests].sort(
+        (a, b) => Date.parse(b.updatedAt || '0') - Date.parse(a.updatedAt || '0'),
+      )
+      const openQuests = details.quests.filter((q) => q.state === 'open')
+      const available = openQuests.filter((q) => q.status === 'available')
+      const claimed = openQuests.filter((q) => q.status === 'claimed')
+
+      const nextProjects = prev.projects.map((p) => {
+        if (p.id !== details.projectId) return p
+        return {
+          ...p,
+          maintainers: details.maintainers.length > 0 ? details.maintainers : p.maintainers,
+          questStats: {
+            total: details.quests.length,
+            available: available.length,
+            claimed: claimed.length,
+            goodFirst: available.filter((q) => q.difficulty === 'good-first').length,
+          },
+        }
+      })
+
+      return {
+        ...prev,
+        projects: nextProjects,
+        quests: nextQuests,
+        metrics: {
+          ...prev.metrics,
+          availableQuests: nextQuests.filter((q) => q.state === 'open' && q.status === 'available').length,
+          goodFirstQuests: nextQuests.filter(
+            (q) => q.state === 'open' && q.status === 'available' && q.difficulty === 'good-first',
+          ).length,
+          claimedQuests: nextQuests.filter((q) => q.state === 'open' && q.status === 'claimed').length,
+        },
+      }
+    })
+  }, [])
+
   function handleClaimLocal(questId: string) {
     playStampThud(soundEnabled)
     window.setTimeout(() => playInkCheck(soundEnabled), 170)
@@ -265,6 +337,11 @@ export function App() {
               theme={theme}
               soundEnabled={soundEnabled}
               pendingCount={Object.keys(pendingClaims).length}
+              isLiveSyncing={isLiveSyncing}
+              liveSyncedAt={liveSyncedAt}
+              onRefreshLive={() => {
+                if (snapshot) void runOrgLiveSync(snapshot, true)
+              }}
               onToggleTheme={() => setTheme((prev) => (prev === 'day' ? 'lantern' : 'day'))}
               onToggleSound={() => setSoundEnabled((prev) => !prev)}
               onOpenGuide={() => {
@@ -486,9 +563,11 @@ export function App() {
                   project={selectedProject}
                   quests={projectQuests}
                   guild={snapshot.guild}
+                  goodFirstLabels={snapshot.discovery?.goodFirstLabels || ['good first issue', '难度: 新手友好']}
                   pendingClaims={pendingClaims}
                   onClose={() => setSelectedProjectId(null)}
                   onSelectQuest={handleSelectQuest}
+                  onRepoDetailsLoaded={handleRepoDetailsLoaded}
                 />
               )}
             </AnimatePresence>

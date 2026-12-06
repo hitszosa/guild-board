@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { motion } from 'motion/react'
 import {
   BookOpen,
@@ -6,6 +6,7 @@ import {
   Cpu,
   ExternalLink,
   GitFork,
+  Loader2,
   MessageCircle,
   ScrollText,
   Star,
@@ -14,25 +15,32 @@ import {
 } from 'lucide-react'
 import type { GuildConfigMeta, GuildProject, GuildQuest, LocalPendingClaim } from '../types/guild'
 import { formatRelativeTime } from '../services/agentPrompt'
+import { fetchLiveRepoDetails, type LiveRepoDetailsResult } from '../services/githubLiveCheck'
 import { CornerOrnament, DifficultyRankPill, WaxSealStamp } from './WaxSealBadge'
 
 interface ProjectDetailModalProps {
   project: GuildProject
   quests: GuildQuest[]
   guild: GuildConfigMeta
+  goodFirstLabels: string[]
   pendingClaims: Record<string, LocalPendingClaim>
   onClose: () => void
   onSelectQuest: (quest: GuildQuest) => void
+  onRepoDetailsLoaded: (details: LiveRepoDetailsResult) => void
 }
 
 export function ProjectDetailModal({
   project,
   quests,
   guild,
+  goodFirstLabels,
   pendingClaims,
   onClose,
   onSelectQuest,
+  onRepoDetailsLoaded,
 }: ProjectDetailModalProps) {
+  const [loadingLiveDetails, setLoadingLiveDetails] = useState(false)
+
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose()
@@ -40,6 +48,26 @@ export function ProjectDetailModal({
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   }, [onClose])
+
+  useEffect(() => {
+    const needsLiveFetch = project.liveDiscovered || (project.openIssues > 0 && quests.length === 0)
+    if (!needsLiveFetch) return
+    const controller = new AbortController()
+    let active = true
+    setLoadingLiveDetails(true)
+    fetchLiveRepoDetails(project, goodFirstLabels, controller.signal)
+      .then((details) => {
+        if (active && details) onRepoDetailsLoaded(details)
+      })
+      .finally(() => {
+        if (active) setLoadingLiveDetails(false)
+      })
+    return () => {
+      active = false
+      controller.abort()
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [project.id])
 
   const showGlobalGroup = Boolean(guild.contact?.showPublicGroup)
 
@@ -238,7 +266,12 @@ export function ProjectDetailModal({
               </span>
             </div>
 
-            {quests.length === 0 ? (
+            {loadingLiveDetails ? (
+              <div className="p-5 rounded border border-dashed border-[#b69566] text-center text-xs text-[#6d5137] flex items-center justify-center gap-2">
+                <Loader2 className="w-4 h-4 animate-spin" />
+                正在从 GitHub 实时读取该仓库的开放任务…
+              </div>
+            ) : quests.length === 0 ? (
               <div className="p-5 rounded border border-dashed border-[#b69566] text-center text-sm text-[#6d5137]">
                 当前仓库暂无开放 Issue，欢迎直接去 GitHub 提交 Issue 讨论想法。
               </div>

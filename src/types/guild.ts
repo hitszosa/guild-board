@@ -38,6 +38,7 @@ export interface GuildProject {
   seekingRoles: string[]
   joinChannel: JoinChannel | null
   maintainers: GuildPerson[]
+  liveDiscovered?: boolean
   taskdock: {
     enabled: boolean
     snapshotUrl: string | null
@@ -121,11 +122,19 @@ export interface GuildConfigMeta {
   }
 }
 
+export interface GuildDiscoveryMeta {
+  includeForks: boolean
+  includeArchived: boolean
+  excludeRepos: string[]
+  goodFirstLabels: string[]
+}
+
 export interface OrgSnapshot {
   schema: number
   mode: 'live' | 'demo'
   generatedAt: string
   guild: GuildConfigMeta
+  discovery?: GuildDiscoveryMeta
   metrics: {
     totalProjects: number
     activeProjects: number

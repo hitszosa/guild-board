@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "mode": "live",
-  "generatedAt": "2026-12-06T14:13:44.966Z",
+  "generatedAt": "2026-12-06T14:41:50.547Z",
   "guild": {
     "name": "HITSZ OSA 开源项目看板",
     "shortName": "HITSZ OSA",
@@ -20,17 +20,78 @@
       "dormantDays": 180
     }
   },
+  "discovery": {
+    "includeForks": false,
+    "includeArchived": false,
+    "excludeRepos": [
+      ".github",
+      "core-meeting",
+      "mirrors-news",
+      "wanted",
+      "stickers-next",
+      "hitsz-services",
+      "osa-guild-board"
+    ],
+    "goodFirstLabels": [
+      "good first issue",
+      "难度: 新手友好"
+    ]
+  },
   "metrics": {
-    "totalProjects": 11,
-    "activeProjects": 5,
-    "recruitingProjects": 7,
-    "taskdockProjects": 0,
-    "availableQuests": 17,
-    "goodFirstQuests": 2,
+    "totalProjects": 12,
+    "activeProjects": 6,
+    "recruitingProjects": 8,
+    "taskdockProjects": 1,
+    "availableQuests": 18,
+    "goodFirstQuests": 0,
     "claimedQuests": 0,
     "adventurers": 18
   },
   "projects": [
+    {
+      "id": "hitszosa/taskdock",
+      "name": "taskdock",
+      "displayName": "TaskDock",
+      "fullName": "hitszosa/taskdock",
+      "description": "AI-native, zero-server open-source community workbench for GitHub repositories",
+      "url": "https://github.com/hitszosa/taskdock",
+      "homepageUrl": "https://hitszosa.github.io/taskdock/",
+      "category": "开发者工具",
+      "techStack": [
+        "Python"
+      ],
+      "stars": 1,
+      "forks": 1,
+      "openIssues": 1,
+      "lastPushedAt": "2026-12-06T14:33:06Z",
+      "activityStatus": "active",
+      "pinned": true,
+      "recruiting": true,
+      "difficulty": "good-first",
+      "seekingRoles": [
+        "TypeScript / React",
+        "Python 工作流",
+        "开源协作治理"
+      ],
+      "joinChannel": null,
+      "maintainers": [
+        {
+          "login": "kajimi16",
+          "avatarUrl": "https://avatars.githubusercontent.com/u/186387389?v=4",
+          "url": "https://github.com/kajimi16"
+        }
+      ],
+      "taskdock": {
+        "enabled": true,
+        "snapshotUrl": "https://hitszosa.github.io/taskdock/data/community-data.json"
+      },
+      "questStats": {
+        "total": 6,
+        "available": 1,
+        "claimed": 0,
+        "goodFirst": 0
+      }
+    },
     {
       "id": "hitszosa/harborline",
       "name": "harborline",
@@ -121,7 +182,7 @@
         "total": 3,
         "available": 3,
         "claimed": 0,
-        "goodFirst": 1
+        "goodFirst": 0
       }
     },
     {
@@ -226,7 +287,7 @@
         "total": 5,
         "available": 5,
         "claimed": 0,
-        "goodFirst": 1
+        "goodFirst": 0
       }
     },
     {
@@ -552,6 +613,43 @@
   ],
   "quests": [
     {
+      "id": "hitszosa/mcpm#37",
+      "number": 37,
+      "repo": "hitszosa/mcpm",
+      "repoShort": "mcpm",
+      "projectName": "mcpm",
+      "source": "github-issue",
+      "kind": "task",
+      "title": "feat: mcpm-web 和 mcpm-desktop",
+      "url": "https://github.com/hitszosa/mcpm/issues/37",
+      "commentUrl": "https://github.com/hitszosa/mcpm/issues/37#issuecomment-new",
+      "state": "open",
+      "status": "available",
+      "difficulty": "standard",
+      "track": "general",
+      "summary": "目前 MCPM 采用严格的前后端分离架构，`mcpm-backend` 可以完全脱离 `mcpm` 独立运行。因此，可以在不改变现有核心架构的基础上，基于 `mcpm-backend` 开发桌面端和 Web 端，为用户提供更加丰富的使用方式。",
+      "goal": "## 背景\n\n目前 MCPM 采用严格的前后端分离架构，`mcpm-backend` 可以完全脱离 `mcpm` 独立运行。因此，可以在不改变现有核心架构的基础上，基于 `mcpm-backend` 开发桌面端和 Web 端，为用户提供更加丰富的使用方式。\n\n## 功能需求\n\n### 桌面端（Desktop）\n\n- 支持多工作区的创建、切换与集中管理。\n- 提供直观、易用的图形化用户界面。\n- 复用 `mcpm-backend` 的现有功能，避免重复实现核心业务逻辑。\n- 降低 MCPM 的使用门槛，提升用户体验。\n\n### 网页端（Web）\n\n在桌面端的基础功能之上，还需考虑：\n\n- 用户认证与 Session 管理。\n- 多用户及工作区权限隔离。\n- 并发请求处理。\n- 远程访问与安全性。\n\n考虑到 Web 环境与本地环境之间的差异，可能需要基于 `mcpm-backend` 额外实现一层 `mcpm-web-backend`，负责处理 Web 场景下的用户认证、会话管理及请求调度等业务。\n\n## 设计原则\n\n- 保持现有前后端分离架构。\n- 以 `mcpm-backend` 作为各客户端共用的核心后端。\n- 尽可能复用现有业务逻辑。\n- 不影响现有 CLI 的独立使用。\n\n## 预期目标\n\n在保留现有 CLI 使用方式的同时，逐步建立 CLI、Desktop 和 Web 三种",
+      "entries": [],
+      "checklist": [],
+      "verifyCmd": "",
+      "labels": [
+        "enhancement"
+      ],
+      "assignees": [],
+      "comments": 0,
+      "createdAt": "2026-12-05T03:53:40Z",
+      "updatedAt": "2026-12-06T14:24:32Z",
+      "claimCommand": "你好，我想认领这个 Issue！",
+      "agent": {
+        "guideFiles": [
+          "README.md",
+          "CONTRIBUTING.md"
+        ],
+        "prTemplate": ".github/pull_request_template.md",
+        "defaultVerifyCmd": ""
+      }
+    },
+    {
       "id": "hitszosa/mcpm#42",
       "number": 42,
       "repo": "hitszosa/mcpm",
@@ -624,41 +722,246 @@
       }
     },
     {
-      "id": "hitszosa/mcpm#37",
-      "number": 37,
-      "repo": "hitszosa/mcpm",
-      "repoShort": "mcpm",
-      "projectName": "mcpm",
-      "source": "github-issue",
+      "id": "hitszosa/taskdock#7",
+      "number": 7,
+      "repo": "hitszosa/taskdock",
+      "repoShort": "taskdock",
+      "projectName": "TaskDock",
+      "source": "taskdock",
       "kind": "task",
-      "title": "feat: mcpm-web 和 mcpm-desktop",
-      "url": "https://github.com/hitszosa/mcpm/issues/37",
-      "commentUrl": "https://github.com/hitszosa/mcpm/issues/37#issuecomment-new",
-      "state": "open",
-      "status": "available",
+      "title": "Add compact row density view, sort controls, and shareable task deep-links to Portal",
+      "url": "https://github.com/hitszosa/taskdock/issues/7",
+      "commentUrl": "https://github.com/hitszosa/taskdock/issues/7#new_comment_field",
+      "state": "closed",
+      "status": "done",
       "difficulty": "good-first",
-      "track": "general",
-      "summary": "目前 MCPM 采用严格的前后端分离架构，`mcpm-backend` 可以完全脱离 `mcpm` 独立运行。因此，可以在不改变现有核心架构的基础上，基于 `mcpm-backend` 开发桌面端和 Web 端，为用户提供更加丰富的使用方式。",
-      "goal": "## 背景\n\n目前 MCPM 采用严格的前后端分离架构，`mcpm-backend` 可以完全脱离 `mcpm` 独立运行。因此，可以在不改变现有核心架构的基础上，基于 `mcpm-backend` 开发桌面端和 Web 端，为用户提供更加丰富的使用方式。\n\n## 功能需求\n\n### 桌面端（Desktop）\n\n- 支持多工作区的创建、切换与集中管理。\n- 提供直观、易用的图形化用户界面。\n- 复用 `mcpm-backend` 的现有功能，避免重复实现核心业务逻辑。\n- 降低 MCPM 的使用门槛，提升用户体验。\n\n### 网页端（Web）\n\n在桌面端的基础功能之上，还需考虑：\n\n- 用户认证与 Session 管理。\n- 多用户及工作区权限隔离。\n- 并发请求处理。\n- 远程访问与安全性。\n\n考虑到 Web 环境与本地环境之间的差异，可能需要基于 `mcpm-backend` 额外实现一层 `mcpm-web-backend`，负责处理 Web 场景下的用户认证、会话管理及请求调度等业务。\n\n## 设计原则\n\n- 保持现有前后端分离架构。\n- 以 `mcpm-backend` 作为各客户端共用的核心后端。\n- 尽可能复用现有业务逻辑。\n- 不影响现有 CLI 的独立使用。\n\n## 预期目标\n\n在保留现有 CLI 使用方式的同时，逐步建立 CLI、Desktop 和 Web 三种",
-      "entries": [],
-      "checklist": [],
-      "verifyCmd": "",
+      "track": "portal",
+      "summary": "Build on the redesigned editorial portal workbench (`portal/`) to improve high-density task scanning and collaboration sharing—without adding any new runtime dependencies:",
+      "goal": "Build on the redesigned editorial portal workbench (`portal/`) to improve high-density task scanning and collaboration sharing—without adding any new runtime dependencies:\n1. Add a segmented **Card / Compact Row** density toggle (persisted in `localStorage` under a `taskdock_*` store key, following `taskdock_theme_pref` / `taskdock_locale_pref`) plus **sort controls** (`Recently Updated`, `Newest`, `Most Discussed`, `Good First Priority`) and relative activity timestamps (`updatedAt`) in `TaskBoard`.\n2. Add **URL query deep-linking** (`?task=<number>` and `?track=<key>`) synced via `history.replaceState` so refreshing or sharing a portal URL opens directly into the target task's slide-over drawer, paired with a one-click **Copy Task Link** button (`Check` confirmation feedback) in `TaskDrawer`.\n\n> 外观与交互升级：在已重构的编辑风门户基础上，新增「卡片 / 紧凑列表」密度切换、任务排序与相对更新时间，以及 `?task=` / `?track=` URL 深度链接与一键复制分享链接，保持零新增依赖与中英双语/明暗主题一致。",
+      "entries": [
+        "portal/src/App.tsx",
+        "portal/src/components/TaskBoard.tsx",
+        "portal/src/components/TaskDrawer.tsx",
+        "portal/src/i18n.ts",
+        "portal/src/index.css"
+      ],
+      "checklist": [
+        "Add a segmented Card / Compact Row layout toggle in `TaskBoard.tsx` persisted in `localStorage` (avoid `*_KEY` / `*_TOKEN` constant names for `gitleaks` hygiene)",
+        "Add task sorting (`Recently Updated`, `Newest`, `Most Discussed`, `Good First Priority`) and clean bilingual relative timestamps from `task.updatedAt`",
+        "Sync `?task=<number>` (disambiguating `?repo=<owner/repo>` if multi-repo) and `?track=<key>` query parameters in `App.tsx` via `history.replaceState`",
+        "Add a one-click `Copy Task Link` action with `Check` confirmation state in `TaskDrawer.tsx`",
+        "Maintain full `zh-CN` / `en` copy parity, light/dark token consistency, and responsive mobile layout with zero new dependencies"
+      ],
+      "verifyCmd": "cd portal && npx tsc --noEmit && VITE_BASE_PATH=/taskdock/ npm run build",
       "labels": [
-        "enhancement",
-        "good first issue"
+        "good first issue",
+        "track: portal"
       ],
       "assignees": [],
       "comments": 0,
-      "createdAt": "2026-12-05T03:53:40Z",
-      "updatedAt": "2026-12-05T03:54:33Z",
-      "claimCommand": "你好，我想认领这个 Issue！",
+      "createdAt": "2026-12-03T18:15:20Z",
+      "updatedAt": "2026-12-04T01:15:50Z",
+      "claimCommand": "/claim",
       "agent": {
         "guideFiles": [
-          "README.md",
+          "AGENTS.md",
           "CONTRIBUTING.md"
         ],
         "prTemplate": ".github/pull_request_template.md",
-        "defaultVerifyCmd": ""
+        "defaultVerifyCmd": "python3 -B -m unittest discover -s engine/tests -v"
+      }
+    },
+    {
+      "id": "hitszosa/taskdock#8",
+      "number": 8,
+      "repo": "hitszosa/taskdock",
+      "repoShort": "taskdock",
+      "projectName": "TaskDock",
+      "source": "taskdock",
+      "kind": "task",
+      "title": "Extract resilient GitHub API client with Link-header pagination, retry/backoff, and ETag caching",
+      "url": "https://github.com/hitszosa/taskdock/issues/8",
+      "commentUrl": "https://github.com/hitszosa/taskdock/issues/8#new_comment_field",
+      "state": "closed",
+      "status": "done",
+      "difficulty": "advanced",
+      "track": "engine",
+      "summary": "Unify and harden the engine's GitHub REST layer by extracting a shared, zero-dependency `engine/github_client.py` module used by both `engine/generate.py` and `engine/reconcile.py`. Currently both modules duplicate bare ",
+      "goal": "Unify and harden the engine's GitHub REST layer by extracting a shared, zero-dependency `engine/github_client.py` module used by both `engine/generate.py` and `engine/reconcile.py`. Currently both modules duplicate bare `urllib.request` calls, do not paginate closed PRs (`per_page=100`) or contributors (`per_page=30`), do not follow RFC 8288 `Link: rel=\"next\"` headers, lack retry/backoff for `429`/`5xx`/rate-limit responses, and re-fetch full payloads without `ETag` (`If-None-Match`) caching.\n\n> 代码与架构升级：抽离零依赖的共享 `engine/github_client.py` 模块，统一 `generate.py` 与 `reconcile.py` 的 GitHub API 调用，补齐全量 `Link` 分页（含历史 PR 与贡献者）、限流/5xx 指数退避重试与可选 `ETag` 条件缓存。",
+      "entries": [
+        "engine/generate.py",
+        "engine/reconcile.py",
+        "engine/tests/test_engine.py",
+        ".github/workflows/reusable-portal-publish.yml"
+      ],
+      "checklist": [
+        "Create `engine/github_client.py` (Python stdlib only) providing shared request, RFC 8288 `Link`-header pagination, and structured error handling",
+        "Implement bounded exponential backoff honoring `Retry-After` / `X-RateLimit-Reset` on transient `429`, `502`/`503`/`504`, and secondary rate-limit `403` responses",
+        "Paginate closed PRs and contributors (not just issues) in `engine/generate.py` so repositories with >100 PRs or >30 contributors keep accurate badges and metrics",
+        "Add optional on-disk `ETag` / `If-None-Match` (`304 Not Modified`) cache support (`--cache-dir` flag) usable by scheduled portal refreshes",
+        "Refactor `engine/generate.py` and `engine/reconcile.py` to use `engine/github_client.py` and add unit tests with mocked HTTP responses in `engine/tests/test_engine.py`"
+      ],
+      "verifyCmd": "python3 -B -m unittest discover -s engine/tests -v && python3 -B engine/pii_guard.py --all --config taskdock.yml",
+      "labels": [
+        "difficulty: advanced",
+        "track: engine"
+      ],
+      "assignees": [],
+      "comments": 0,
+      "createdAt": "2026-12-03T18:15:23Z",
+      "updatedAt": "2026-12-04T00:46:17Z",
+      "claimCommand": "/claim",
+      "agent": {
+        "guideFiles": [
+          "AGENTS.md",
+          "CONTRIBUTING.md"
+        ],
+        "prTemplate": ".github/pull_request_template.md",
+        "defaultVerifyCmd": "python3 -B -m unittest discover -s engine/tests -v"
+      }
+    },
+    {
+      "id": "hitszosa/taskdock#9",
+      "number": 9,
+      "repo": "hitszosa/taskdock",
+      "repoShort": "taskdock",
+      "projectName": "TaskDock",
+      "source": "taskdock",
+      "kind": "task",
+      "title": "Add one-command GitHub bootstrap and doctor diagnostics for 60-second deployment",
+      "url": "https://github.com/hitszosa/taskdock/issues/9",
+      "commentUrl": "https://github.com/hitszosa/taskdock/issues/9#new_comment_field",
+      "state": "closed",
+      "status": "done",
+      "difficulty": "standard",
+      "track": "cli",
+      "summary": "Reduce new-repository adoption from manual multi-step Settings configuration to a single 60-second command by adding **`taskdock init --github`** (GitHub-side bootstrap) and **`taskdock doctor`** (end-to-end deployment d",
+      "goal": "Reduce new-repository adoption from manual multi-step Settings configuration to a single 60-second command by adding **`taskdock init --github`** (GitHub-side bootstrap) and **`taskdock doctor`** (end-to-end deployment diagnostics) to the zero-dependency CLI (`cli/bin/taskdock.mjs`), with matching support in the Python fallback (`scripts/init_taskdock.py`). Today `taskdock init` only writes local files, leaving adopters to manually create `status:*`/`track:*` labels, enable GitHub Pages (`GitHub Actions` build type), seed a first task, and debug broken deployments on their own.\n\n> 快速部署升级：为 `taskdock init` 增加 `--github` 一键云端初始化（幂等同步标签、自动开启 GitHub Pages Actions 模式、可选创建首个示例任务）并新增 `taskdock doctor` 体检命令，让新仓库 1 分钟完成上线与健康校验。",
+      "entries": [
+        "cli/bin/taskdock.mjs",
+        "cli/test_cli.mjs",
+        "scripts/init_taskdock.py",
+        "docs/cli-reference.md",
+        "README.md"
+      ],
+      "checklist": [
+        "Add `taskdock init --github` (plus `--dry-run`, `--seed-task`, and optional `--with-bug-triage` workflow scaffold) using `gh api` with graceful fallback instructions when `gh` is missing",
+        "Idempotently create/sync canonical `status: available`, `status: claimed`, `status: blocked`, `difficulty: advanced`, and `track:*` labels derived from `taskdock.yml`",
+        "Automatically enable GitHub Pages with `build_type: \"workflow\"` via `gh api` (printing actionable recovery steps if repository permissions restrict it)",
+        "Add `taskdock doctor [--dir <path>] [--offline]` to validate `taskdock.yml`, verify required workflows & `AGENTS.md`, check GitHub labels/Pages status, and probe live `community-data.json` schema v1 health",
+        "Add automated offline tests in `cli/test_cli.mjs` (covering `--dry-run`, missing `gh` fallback, and `doctor` pass/fail cases) and update `docs/cli-reference.md` and `README.md`"
+      ],
+      "verifyCmd": "node cli/test_cli.mjs && python3 -B -m unittest discover -s engine/tests -v",
+      "labels": [
+        "track: cli"
+      ],
+      "assignees": [],
+      "comments": 0,
+      "createdAt": "2026-12-03T18:15:26Z",
+      "updatedAt": "2026-12-04T00:46:16Z",
+      "claimCommand": "/claim",
+      "agent": {
+        "guideFiles": [
+          "AGENTS.md",
+          "CONTRIBUTING.md"
+        ],
+        "prTemplate": ".github/pull_request_template.md",
+        "defaultVerifyCmd": "python3 -B -m unittest discover -s engine/tests -v"
+      }
+    },
+    {
+      "id": "hitszosa/taskdock#1",
+      "number": 1,
+      "repo": "hitszosa/taskdock",
+      "repoShort": "taskdock",
+      "projectName": "TaskDock",
+      "source": "taskdock",
+      "kind": "task",
+      "title": "Optional Bug-to-Task triage reusable workflow",
+      "url": "https://github.com/hitszosa/taskdock/issues/1",
+      "commentUrl": "https://github.com/hitszosa/taskdock/issues/1#new_comment_field",
+      "state": "closed",
+      "status": "done",
+      "difficulty": "standard",
+      "track": "engine",
+      "summary": "Add an opt-in reusable workflow (`reusable-bug-triage.yml`) for TaskDock v0.2 so bug reports can be triaged into structured TaskDock tasks or displayed directly on the portal task board.",
+      "goal": "Add an opt-in reusable workflow (`reusable-bug-triage.yml`) for TaskDock v0.2 so bug reports can be triaged into structured TaskDock tasks or displayed directly on the portal task board.",
+      "entries": [
+        ".github/workflows/reusable-bug-triage.yml",
+        "engine/generate.py",
+        "engine/config.py",
+        "README.md"
+      ],
+      "checklist": [
+        "Design configurable triage label / command triggers in `taskdock.yml`",
+        "Add `.github/workflows/reusable-bug-triage.yml` using `GITHUB_TOKEN` only (zero server dependencies)",
+        "Keep bug-to-task conversion idempotent and compatible with `reusable-reconcile.yml`",
+        "Add unit tests in `engine/tests/test_engine.py`"
+      ],
+      "verifyCmd": "python3 -B -m unittest discover -s engine/tests -v && python3 -B engine/config.py --check taskdock.yml",
+      "labels": [
+        "track: engine"
+      ],
+      "assignees": [],
+      "comments": 0,
+      "createdAt": "2026-12-03T16:18:48Z",
+      "updatedAt": "2026-12-03T17:56:10Z",
+      "claimCommand": "/claim",
+      "agent": {
+        "guideFiles": [
+          "AGENTS.md",
+          "CONTRIBUTING.md"
+        ],
+        "prTemplate": ".github/pull_request_template.md",
+        "defaultVerifyCmd": "python3 -B -m unittest discover -s engine/tests -v"
+      }
+    },
+    {
+      "id": "hitszosa/taskdock#2",
+      "number": 2,
+      "repo": "hitszosa/taskdock",
+      "repoShort": "taskdock",
+      "projectName": "TaskDock",
+      "source": "taskdock",
+      "kind": "task",
+      "title": "Standalone CLI for listing, claiming and generating AI task packs",
+      "url": "https://github.com/hitszosa/taskdock/issues/2",
+      "commentUrl": "https://github.com/hitszosa/taskdock/issues/2#new_comment_field",
+      "state": "closed",
+      "status": "done",
+      "difficulty": "good-first",
+      "track": "cli",
+      "summary": "Extend `cli/bin/taskdock.mjs` (zero runtime dependencies, Node >= 18) with read/helper subcommands: `taskdock list`, `taskdock claim <issue>`, and `taskdock prompt <issue>` for contributors working directly in terminals ",
+      "goal": "Extend `cli/bin/taskdock.mjs` (zero runtime dependencies, Node >= 18) with read/helper subcommands: `taskdock list`, `taskdock claim <issue>`, and `taskdock prompt <issue>` for contributors working directly in terminals or AI coding agents.",
+      "entries": [
+        "cli/bin/taskdock.mjs",
+        "cli/test_cli.mjs",
+        "portal/src/utils/agentPrompt.ts",
+        "README.md"
+      ],
+      "checklist": [
+        "Fetch `community-data.json` from the repository's configured Pages URL or local build",
+        "Render filtered available tasks in `taskdock list`",
+        "Print AI context pack in `taskdock prompt <issue>` matching `portal/src/utils/agentPrompt.ts`",
+        "Add automated tests covering offline fixture inputs in `cli/test_cli.mjs`"
+      ],
+      "verifyCmd": "node cli/test_cli.mjs",
+      "labels": [
+        "good first issue",
+        "track: cli"
+      ],
+      "assignees": [],
+      "comments": 0,
+      "createdAt": "2026-12-03T16:18:51Z",
+      "updatedAt": "2026-12-03T17:52:21Z",
+      "claimCommand": "/claim",
+      "agent": {
+        "guideFiles": [
+          "AGENTS.md",
+          "CONTRIBUTING.md"
+        ],
+        "prTemplate": ".github/pull_request_template.md",
+        "defaultVerifyCmd": "python3 -B -m unittest discover -s engine/tests -v"
       }
     },
     {
@@ -694,6 +997,54 @@
         ],
         "prTemplate": ".github/pull_request_template.md",
         "defaultVerifyCmd": ""
+      }
+    },
+    {
+      "id": "hitszosa/taskdock#3",
+      "number": 3,
+      "repo": "hitszosa/taskdock",
+      "repoShort": "taskdock",
+      "projectName": "TaskDock",
+      "source": "taskdock",
+      "kind": "task",
+      "title": "Migrate OH-MY-HITA as TaskDock Showcase #1",
+      "url": "https://github.com/hitszosa/taskdock/issues/3",
+      "commentUrl": "https://github.com/hitszosa/taskdock/issues/3#new_comment_field",
+      "state": "open",
+      "status": "available",
+      "difficulty": "advanced",
+      "track": "portal",
+      "summary": "Migrate `kajimi16/OH-MY-HITA` as the first real-world adoption showcase on top of `kajimi16/taskdock@v0.1` (`taskdock.yml` + reusable workflows), verifying zero duplication of workflow scripts in downstream repositories.",
+      "goal": "Migrate `kajimi16/OH-MY-HITA` as the first real-world adoption showcase on top of `kajimi16/taskdock@v0.1` (`taskdock.yml` + reusable workflows), verifying zero duplication of workflow scripts in downstream repositories.",
+      "entries": [
+        "taskdock.yml",
+        ".github/workflows/reusable-portal-publish.yml",
+        "docs/data-contract.md",
+        "README.md"
+      ],
+      "checklist": [
+        "Validate multi-repo / bilingual `taskdock.yml` compatibility against real `OH-MY-HITA` issue & PR history",
+        "Document migration checklist and add `OH-MY-HITA` showcase link in README",
+        "Verify end-to-end reusable portal publish and claim reconciliation against a test repository or fork"
+      ],
+      "verifyCmd": "python3 -B -m unittest discover -s engine/tests -v && python3 -B engine/pii_guard.py --all --config taskdock.yml",
+      "labels": [
+        "status: available",
+        "difficulty: advanced",
+        "track: portal"
+      ],
+      "assignees": [],
+      "comments": 2,
+      "createdAt": "2026-12-03T16:18:56Z",
+      "updatedAt": "2026-12-03T16:46:56Z",
+      "claimCommand": "/claim",
+      "agent": {
+        "guideFiles": [
+          "AGENTS.md",
+          "CONTRIBUTING.md"
+        ],
+        "prTemplate": ".github/pull_request_template.md",
+        "defaultVerifyCmd": "python3 -B -m unittest discover -s engine/tests -v"
       }
     },
     {
@@ -884,7 +1235,7 @@
       "commentUrl": "https://github.com/hitszosa/universal-hit-thesis/issues/20#issuecomment-new",
       "state": "open",
       "status": "available",
-      "difficulty": "good-first",
+      "difficulty": "standard",
       "track": "general",
       "summary": "字体家族名：`TimesSong`",
       "goal": "字体家族名：`TimesSong`\n\n相比与单独的 Times New Roman 和 SimSun 的组合，该字体具备以下特点：\n- 具备与 Word 加粗算法相仿的粗体（Bold）样式\n- 具备与 GB/T7714-2015 原文（原文使用的应该是某种方正字体）相仿的半角方括号，由 SimSun 的全角方括号改进，使用半角方括号位点\n- 优化过的 metrics，优化兼容性和完整性，能在 Typst 中顺利使用\n\nGB/T7714-2015 原文：<http://journal.ustc.edu.cn/uploadfile/yjsjy/20161108/GB%20T%207714-2015信息与文献-参考文献著录规则.pdf>\n\n下载链接（**该字体仅可用于学术用途**）：<http://static.rewired.moe/uid/times_song_d0ab0830-1359-45c7-8dfc-80f8fb3b3b17.tar.xz>",
@@ -1308,6 +1659,23 @@
       ]
     },
     {
+      "login": "kajimi16",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/186387389?v=4",
+      "url": "https://github.com/kajimi16",
+      "commits": 19,
+      "mergedPrs": 5,
+      "projects": [
+        "TaskDock"
+      ],
+      "maintains": [
+        "TaskDock"
+      ],
+      "badges": [
+        "first-merge",
+        "quest-mentor"
+      ]
+    },
+    {
       "login": "0702hjj",
       "avatarUrl": "https://avatars.githubusercontent.com/u/206080543?v=4",
       "url": "https://github.com/0702hjj",
@@ -1457,18 +1825,6 @@
       ],
       "maintains": [],
       "badges": []
-    },
-    {
-      "login": "JustinLiii",
-      "avatarUrl": "https://avatars.githubusercontent.com/u/23692148?v=4",
-      "url": "https://github.com/JustinLiii",
-      "commits": 2,
-      "mergedPrs": 0,
-      "projects": [
-        "HIT Typst 论文模板"
-      ],
-      "maintains": [],
-      "badges": []
     }
   ],
   "chronicle": [
@@ -1573,6 +1929,76 @@
       "timestamp": "2026-12-04T15:47:30Z"
     },
     {
+      "id": "pr-hitszosa/taskdock#10",
+      "type": "pr-merged",
+      "repo": "hitszosa/taskdock",
+      "projectName": "TaskDock",
+      "title": "feat(portal): add compact row view, sort controls, and task deep-links",
+      "url": "https://github.com/hitszosa/taskdock/pull/10",
+      "actor": {
+        "login": "kajimi16",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/186387389?v=4",
+        "url": "https://github.com/kajimi16"
+      },
+      "timestamp": "2026-12-04T01:04:05Z"
+    },
+    {
+      "id": "pr-hitszosa/taskdock#12",
+      "type": "pr-merged",
+      "repo": "hitszosa/taskdock",
+      "projectName": "TaskDock",
+      "title": "feat(cli): add GitHub bootstrap flags and doctor diagnostics",
+      "url": "https://github.com/hitszosa/taskdock/pull/12",
+      "actor": {
+        "login": "kajimi16",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/186387389?v=4",
+        "url": "https://github.com/kajimi16"
+      },
+      "timestamp": "2026-12-04T00:45:59Z"
+    },
+    {
+      "id": "pr-hitszosa/taskdock#11",
+      "type": "pr-merged",
+      "repo": "hitszosa/taskdock",
+      "projectName": "TaskDock",
+      "title": "feat(engine): add resilient paginated GitHub API client with ETag cache",
+      "url": "https://github.com/hitszosa/taskdock/pull/11",
+      "actor": {
+        "login": "kajimi16",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/186387389?v=4",
+        "url": "https://github.com/kajimi16"
+      },
+      "timestamp": "2026-12-04T00:41:15Z"
+    },
+    {
+      "id": "pr-hitszosa/taskdock#6",
+      "type": "pr-merged",
+      "repo": "hitszosa/taskdock",
+      "projectName": "TaskDock",
+      "title": "feat(portal): elevate workbench visual design and editorial polish",
+      "url": "https://github.com/hitszosa/taskdock/pull/6",
+      "actor": {
+        "login": "kajimi16",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/186387389?v=4",
+        "url": "https://github.com/kajimi16"
+      },
+      "timestamp": "2026-12-03T18:12:06Z"
+    },
+    {
+      "id": "pr-hitszosa/taskdock#5",
+      "type": "pr-merged",
+      "repo": "hitszosa/taskdock",
+      "projectName": "TaskDock",
+      "title": "feat(engine): add optional bug-to-task triage reusable workflow",
+      "url": "https://github.com/hitszosa/taskdock/pull/5",
+      "actor": {
+        "login": "kajimi16",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/186387389?v=4",
+        "url": "https://github.com/kajimi16"
+      },
+      "timestamp": "2026-12-03T17:55:57Z"
+    },
+    {
       "id": "pr-hitszosa/wiki#84",
       "type": "pr-merged",
       "repo": "hitszosa/wiki",
@@ -1599,76 +2025,6 @@
         "url": "https://github.com/0702hjj"
       },
       "timestamp": "2026-11-01T11:46:13Z"
-    },
-    {
-      "id": "pr-hitszosa/Campus-Network-Login-Discovery#3",
-      "type": "pr-merged",
-      "repo": "hitszosa/Campus-Network-Login-Discovery",
-      "projectName": "CNLD 校园网节点发现",
-      "title": "feat: 增加可信状态订阅与 MQTT 故障集成测试",
-      "url": "https://github.com/hitszosa/Campus-Network-Login-Discovery/pull/3",
-      "actor": {
-        "login": "0702hjj",
-        "avatarUrl": "https://avatars.githubusercontent.com/u/206080543?v=4",
-        "url": "https://github.com/0702hjj"
-      },
-      "timestamp": "2026-11-01T11:38:18Z"
-    },
-    {
-      "id": "pr-hitszosa/Campus-Network-Login-Discovery#2",
-      "type": "pr-merged",
-      "repo": "hitszosa/Campus-Network-Login-Discovery",
-      "projectName": "CNLD 校园网节点发现",
-      "title": "feat: 实现独立 HTTP 探测与 MQTT Agent",
-      "url": "https://github.com/hitszosa/Campus-Network-Login-Discovery/pull/2",
-      "actor": {
-        "login": "0702hjj",
-        "avatarUrl": "https://avatars.githubusercontent.com/u/206080543?v=4",
-        "url": "https://github.com/0702hjj"
-      },
-      "timestamp": "2026-11-01T11:18:12Z"
-    },
-    {
-      "id": "pr-hitszosa/Campus-Network-Login-Discovery#1",
-      "type": "pr-merged",
-      "repo": "hitszosa/Campus-Network-Login-Discovery",
-      "projectName": "CNLD 校园网节点发现",
-      "title": "feat: 实现纯判定 core 与 Go CI",
-      "url": "https://github.com/hitszosa/Campus-Network-Login-Discovery/pull/1",
-      "actor": {
-        "login": "0702hjj",
-        "avatarUrl": "https://avatars.githubusercontent.com/u/206080543?v=4",
-        "url": "https://github.com/0702hjj"
-      },
-      "timestamp": "2026-11-01T11:12:25Z"
-    },
-    {
-      "id": "pr-hitszosa/frontend#19",
-      "type": "pr-merged",
-      "repo": "hitszosa/frontend",
-      "projectName": "HITSZ OSA Frontend",
-      "title": "feat(landing): 统一 Linux101 系列课次、录播与首页展示",
-      "url": "https://github.com/hitszosa/frontend/pull/19",
-      "actor": {
-        "login": "ZreXoc",
-        "avatarUrl": "https://avatars.githubusercontent.com/u/61901461?v=4",
-        "url": "https://github.com/ZreXoc"
-      },
-      "timestamp": "2026-10-23T10:33:20Z"
-    },
-    {
-      "id": "pr-hitszosa/frontend#18",
-      "type": "pr-merged",
-      "repo": "hitszosa/frontend",
-      "projectName": "HITSZ OSA Frontend",
-      "title": "feat(landing): add series activities and grouped updates",
-      "url": "https://github.com/hitszosa/frontend/pull/18",
-      "actor": {
-        "login": "iiChole",
-        "avatarUrl": "https://avatars.githubusercontent.com/u/230967553?v=4",
-        "url": "https://github.com/iiChole"
-      },
-      "timestamp": "2026-10-14T15:39:04Z"
     }
   ]
 }

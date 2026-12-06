@@ -1,4 +1,12 @@
-import type { GuildPerson, GuildQuest, QuestStatus } from '../types/guild'
+import type {
+  ActivityStatus,
+  DifficultyLevel,
+  GuildPerson,
+  GuildProject,
+  GuildQuest,
+  OrgSnapshot,
+  QuestStatus,
+} from '../types/guild'
 
 export interface LiveQuestPatch {
   state: 'open' | 'closed'
@@ -9,8 +17,25 @@ export interface LiveQuestPatch {
   updatedAt: string
 }
 
+export interface LiveOrgSyncResult {
+  projects: GuildProject[]
+  addedCount: number
+  syncedAt: string
+}
+
+export interface LiveRepoDetailsResult {
+  projectId: string
+  quests: GuildQuest[]
+  maintainers: GuildPerson[]
+}
+
 interface GitHubIssueApiResponse {
+  number?: number
+  title?: string
+  body?: string | null
+  html_url?: string
   state?: string
+  pull_request?: unknown
   assignees?: Array<{
     login?: string
     avatar_url?: string
@@ -18,17 +43,55 @@ interface GitHubIssueApiResponse {
   }>
   labels?: Array<string | { name?: string }>
   comments?: number
+  created_at?: string
   updated_at?: string
 }
 
+interface GitHubRepoApiResponse {
+  name: string
+  full_name: string
+  description: string | null
+  html_url: string
+  homepage: string | null
+  language: string | null
+  topics?: string[]
+  stargazers_count: number
+  forks_count: number
+  open_issues_count: number
+  pushed_at: string | null
+  archived: boolean
+  fork: boolean
+  has_pages?: boolean
+}
+
+interface GitHubContributorApiResponse {
+  login?: string
+  avatar_url?: string
+  html_url?: string
+}
+
 const CACHE_TTL_MS = 45_000
+const ORG_CACHE_TTL_MS = 60_000
 const FALLBACK_COOLDOWN_MS = 5 * 60 * 1000
 
 const liveCache = new Map<string, { patch: LiveQuestPatch; fetchedAt: number }>()
+const repoDetailsCache = new Map<string, { data: LiveRepoDetailsResult; fetchedAt: number }>()
+let lastOrgSync: { org: string; repos: GitHubRepoApiResponse[]; fetchedAt: number } | null = null
 let rateLimitedUntil = 0
 
 const CLAIMED_LABELS = new Set(['status: claimed', '状态: 开发中'])
 const BLOCKED_LABELS = new Set(['status: blocked', 'status: discussing', '状态: 阻塞', '状态: 待讨论', 'blocked'])
+
+function handleRateLimitHeaders(res: Response, now: number): boolean {
+  if (res.status !== 403 && res.status !== 429) return false
+  const remaining = res.headers.get('x-ratelimit-remaining')
+  const resetSec = Number(res.headers.get('x-ratelimit-reset'))
+  if (res.status === 429 || remaining === '0') {
+    rateLimitedUntil =
+      Number.isFinite(resetSec) && resetSec > 0 ? resetSec * 1000 : now + FALLBACK_COOLDOWN_MS
+  }
+  return true
+}
 
 function inferLiveStatus(state: 'open' | 'closed', labels: string[], assignees: GuildPerson[]): QuestStatus {
   if (state === 'closed') return 'done'
@@ -36,6 +99,85 @@ function inferLiveStatus(state: 'open' | 'closed', labels: string[], assignees: 
   if (lower.some((lb) => BLOCKED_LABELS.has(lb))) return 'blocked'
   if (assignees.length > 0 || lower.some((lb) => CLAIMED_LABELS.has(lb))) return 'claimed'
   return 'available'
+}
+
+function classifyLiveActivity(pushedAt: string | null, archived: boolean): ActivityStatus {
+  if (archived) return 'archived'
+  if (!pushedAt) return 'dormant'
+  const diffDays = (Date.now() - Date.parse(pushedAt)) / (1000 * 60 * 60 * 24)
+  if (Number.isNaN(diffDays)) return 'dormant'
+  if (diffDays <= 60) return 'active'
+  if (diffDays <= 180) return 'steady'
+  return 'dormant'
+}
+
+function normalizeLiveIssue(
+  issue: GitHubIssueApiResponse,
+  project: GuildProject,
+  goodFirstLabels: string[],
+): GuildQuest | null {
+  if (!issue.number || !issue.html_url || issue.pull_request) return null
+  const labels = (Array.isArray(issue.labels) ? issue.labels : [])
+    .map((lb) => (typeof lb === 'string' ? lb : lb?.name || ''))
+    .filter(Boolean)
+  const lower = labels.map((lb) => lb.toLowerCase())
+  const gfSet = new Set(goodFirstLabels.map((l) => l.toLowerCase()))
+
+  const assignees: GuildPerson[] = (Array.isArray(issue.assignees) ? issue.assignees : [])
+    .filter((a): a is { login: string; avatar_url?: string; html_url?: string } => Boolean(a?.login))
+    .map((a) => ({
+      login: a.login,
+      avatarUrl: a.avatar_url || `https://github.com/${a.login}.png?size=96`,
+      url: a.html_url || `https://github.com/${a.login}`,
+    }))
+
+  const state: 'open' | 'closed' = issue.state === 'closed' ? 'closed' : 'open'
+  let difficulty: DifficultyLevel = 'standard'
+  if (lower.some((l) => gfSet.has(l) || l.includes('good first') || l.includes('新手'))) {
+    difficulty = 'good-first'
+  } else if (lower.some((l) => l.includes('advanced') || l.includes('hard') || l.includes('进阶'))) {
+    difficulty = 'advanced'
+  }
+
+  const cleanBody = String(issue.body || '').replace(/\r\n/g, '\n').trim()
+  const summary =
+    cleanBody
+      .split('\n')
+      .find((line) => line.trim() && !line.trim().startsWith('#'))
+      ?.slice(0, 160) || ''
+
+  return {
+    id: `${project.fullName}#${issue.number}`,
+    number: issue.number,
+    repo: project.fullName,
+    repoShort: project.name,
+    projectName: project.displayName,
+    source: 'github-issue',
+    kind: lower.includes('bug') ? 'bug' : 'task',
+    title: issue.title || `Issue #${issue.number}`,
+    url: issue.html_url,
+    commentUrl: `${issue.html_url}#issuecomment-new`,
+    state,
+    status: inferLiveStatus(state, labels, assignees),
+    difficulty,
+    track: 'general',
+    summary,
+    goal: cleanBody.slice(0, 600),
+    entries: [],
+    checklist: [],
+    verifyCmd: '',
+    labels,
+    assignees,
+    comments: typeof issue.comments === 'number' ? issue.comments : 0,
+    createdAt: issue.created_at || new Date().toISOString(),
+    updatedAt: issue.updated_at || new Date().toISOString(),
+    claimCommand: '你好，我想认领这个 Issue！',
+    agent: {
+      guideFiles: ['README.md', 'CONTRIBUTING.md'],
+      prTemplate: '.github/pull_request_template.md',
+      defaultVerifyCmd: '',
+    },
+  }
 }
 
 /**
@@ -74,17 +216,7 @@ export async function verifyQuestLiveStatus(
       signal,
     })
 
-    if (res.status === 403 || res.status === 429) {
-      const remaining = res.headers.get('x-ratelimit-remaining')
-      const resetSec = Number(res.headers.get('x-ratelimit-reset'))
-      if (res.status === 429 || remaining === '0') {
-        rateLimitedUntil =
-          Number.isFinite(resetSec) && resetSec > 0 ? resetSec * 1000 : now + FALLBACK_COOLDOWN_MS
-      }
-      return null
-    }
-
-    if (!res.ok) {
+    if (handleRateLimitHeaders(res, now) || !res.ok) {
       return null
     }
 
@@ -118,7 +250,201 @@ export async function verifyQuestLiveStatus(
     liveCache.set(quest.id, { patch, fetchedAt: Date.now() })
     return patch
   } catch {
-    // AbortError or offline/CORS/network failure -> silent fallback to static snapshot
+    return null
+  }
+}
+
+/**
+ * Single-request live Org repo check: immediately surfaces newly transferred/created repos
+ * and refreshes stars, open issue counts, and recent push times without a backend server.
+ */
+export async function syncOrgReposLive(
+  snapshot: OrgSnapshot,
+  options: { force?: boolean; signal?: AbortSignal } = {},
+): Promise<LiveOrgSyncResult | null> {
+  const org = snapshot.guild?.org
+  if (!org || snapshot.mode === 'demo') return null
+
+  const now = Date.now()
+  if (now < rateLimitedUntil) return null
+
+  let liveRepos: GitHubRepoApiResponse[]
+  if (!options.force && lastOrgSync && lastOrgSync.org === org && now - lastOrgSync.fetchedAt < ORG_CACHE_TTL_MS) {
+    liveRepos = lastOrgSync.repos
+  } else {
+    try {
+      const res = await fetch(
+        `https://api.github.com/orgs/${encodeURIComponent(org)}/repos?type=public&sort=pushed&per_page=100`,
+        {
+          method: 'GET',
+          headers: { Accept: 'application/vnd.github+json' },
+          cache: 'no-store',
+          signal: options.signal,
+        },
+      )
+      if (handleRateLimitHeaders(res, now) || !res.ok) {
+        return null
+      }
+      const data = (await res.json()) as GitHubRepoApiResponse[]
+      if (!Array.isArray(data)) return null
+      liveRepos = data
+      lastOrgSync = { org, repos: liveRepos, fetchedAt: Date.now() }
+    } catch {
+      return null
+    }
+  }
+
+  const discovery = snapshot.discovery || {
+    includeForks: false,
+    includeArchived: false,
+    excludeRepos: ['.github', 'core-meeting', 'mirrors-news', 'wanted', 'stickers-next', 'hitsz-services', 'osa-guild-board'],
+    goodFirstLabels: ['good first issue', '难度: 新手友好'],
+  }
+  const excludeSet = new Set(discovery.excludeRepos.map((r) => r.toLowerCase()))
+  const existingMap = new Map(snapshot.projects.map((p) => [p.fullName.toLowerCase(), p]))
+  const seenKeys = new Set<string>()
+  const merged: GuildProject[] = []
+  let addedCount = 0
+
+  for (const repo of liveRepos) {
+    const shortLower = repo.name.toLowerCase()
+    const fullLower = repo.full_name.toLowerCase()
+    if (excludeSet.has(shortLower) || excludeSet.has(fullLower)) continue
+    if (!discovery.includeForks && repo.fork) continue
+    if (!discovery.includeArchived && repo.archived) continue
+
+    seenKeys.add(fullLower)
+    const activityStatus = classifyLiveActivity(repo.pushed_at, repo.archived)
+    const liveTech = Array.from(
+      new Set([...(repo.language ? [repo.language] : []), ...(Array.isArray(repo.topics) ? repo.topics.slice(0, 4) : [])]),
+    )
+
+    const existing = existingMap.get(fullLower)
+    if (existing) {
+      merged.push({
+        ...existing,
+        stars: repo.stargazers_count,
+        forks: repo.forks_count,
+        openIssues: repo.open_issues_count,
+        lastPushedAt: repo.pushed_at || existing.lastPushedAt,
+        activityStatus,
+        techStack: liveTech.length > 0 ? liveTech : existing.techStack,
+        description: existing.description || repo.description || '开源技术协会项目，欢迎查看仓库 README 了解详情。',
+      })
+    } else {
+      addedCount += 1
+      merged.push({
+        id: repo.full_name,
+        name: repo.name,
+        displayName: repo.name,
+        fullName: repo.full_name,
+        description: repo.description || '刚刚同步到组织的新项目，点击查看详情或前往仓库了解。',
+        url: repo.html_url,
+        homepageUrl: repo.homepage || `${repo.html_url}#readme`,
+        category: '开源项目',
+        techStack: liveTech,
+        stars: repo.stargazers_count,
+        forks: repo.forks_count,
+        openIssues: repo.open_issues_count,
+        lastPushedAt: repo.pushed_at,
+        activityStatus,
+        pinned: false,
+        recruiting: activityStatus === 'active',
+        difficulty: 'standard',
+        seekingRoles: [],
+        joinChannel: null,
+        maintainers: [],
+        liveDiscovered: true,
+        taskdock: {
+          enabled: false,
+          snapshotUrl: null,
+        },
+        questStats: {
+          total: repo.open_issues_count,
+          available: repo.open_issues_count,
+          claimed: 0,
+          goodFirst: 0,
+        },
+      })
+    }
+  }
+
+  // Keep any explicitly overridden external repos that don't belong to this org
+  for (const p of snapshot.projects) {
+    const key = p.fullName.toLowerCase()
+    if (!seenKeys.has(key) && !key.startsWith(`${org.toLowerCase()}/`)) {
+      merged.push(p)
+    }
+  }
+
+  merged.sort(
+    (a, b) =>
+      Number(b.pinned) - Number(a.pinned) ||
+      Number(Boolean(b.liveDiscovered)) - Number(Boolean(a.liveDiscovered)) ||
+      Date.parse(b.lastPushedAt || '0') - Date.parse(a.lastPushedAt || '0'),
+  )
+
+  return {
+    projects: merged,
+    addedCount,
+    syncedAt: new Date().toISOString(),
+  }
+}
+
+/**
+ * On-demand live fetch for a newly discovered repo's open issues and maintainers
+ * when the user opens its ProjectDetailModal.
+ */
+export async function fetchLiveRepoDetails(
+  project: GuildProject,
+  goodFirstLabels: string[],
+  signal?: AbortSignal,
+): Promise<LiveRepoDetailsResult | null> {
+  const now = Date.now()
+  const cached = repoDetailsCache.get(project.id)
+  if (cached && now - cached.fetchedAt < CACHE_TTL_MS) {
+    return cached.data
+  }
+  if (now < rateLimitedUntil || !project.fullName.includes('/')) return null
+
+  const [owner, repoName] = project.fullName.split('/')
+  const base = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repoName)}`
+  const headers = { Accept: 'application/vnd.github+json' }
+
+  try {
+    const [issuesRes, contribRes] = await Promise.all([
+      fetch(`${base}/issues?state=open&per_page=15`, { headers, cache: 'no-store', signal }),
+      fetch(`${base}/contributors?per_page=4`, { headers, cache: 'no-store', signal }),
+    ])
+
+    if (handleRateLimitHeaders(issuesRes, now) || handleRateLimitHeaders(contribRes, now)) {
+      return null
+    }
+
+    const issuesRaw = issuesRes.ok ? ((await issuesRes.json()) as GitHubIssueApiResponse[]) : []
+    const contribRaw = contribRes.ok ? ((await contribRes.json()) as GitHubContributorApiResponse[]) : []
+
+    const quests = (Array.isArray(issuesRaw) ? issuesRaw : [])
+      .map((it) => normalizeLiveIssue(it, project, goodFirstLabels))
+      .filter((q): q is GuildQuest => Boolean(q))
+
+    const maintainers: GuildPerson[] = (Array.isArray(contribRaw) ? contribRaw : [])
+      .filter((c): c is { login: string; avatar_url?: string; html_url?: string } => Boolean(c?.login && !c.login.endsWith('[bot]')))
+      .slice(0, 3)
+      .map((c) => ({
+        login: c.login,
+        avatarUrl: c.avatar_url || `https://github.com/${c.login}.png?size=96`,
+        url: c.html_url || `https://github.com/${c.login}`,
+      }))
+
+    const result: LiveRepoDetailsResult = {
+      projectId: project.id,
+      quests,
+      maintainers,
+    }
+    repoDetailsCache.set(project.id, { data: result, fetchedAt: Date.now() })
+    return result
+  } catch {
     return null
   }
 }

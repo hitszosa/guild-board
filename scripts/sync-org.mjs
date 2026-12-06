@@ -222,11 +222,15 @@ async function fetchJson(url, headers = {}) {
   return res.json()
 }
 
-async function tryFetchTaskDockSnapshot(repoFullName, override, probeBranch) {
+async function tryFetchTaskDockSnapshot(repoFullName, override, probeBranch, hasPages = false) {
   const candidates = []
   if (override?.taskdockUrl) candidates.push(override.taskdockUrl)
   if (probeBranch) {
     candidates.push(`https://raw.githubusercontent.com/${repoFullName}/${probeBranch}/data/community-data.json`)
+  }
+  if (hasPages && repoFullName.includes('/')) {
+    const [owner, repoName] = repoFullName.split('/')
+    candidates.push(`https://${owner.toLowerCase()}.github.io/${repoName}/data/community-data.json`)
   }
   for (const url of candidates) {
     try {
@@ -314,7 +318,7 @@ async function syncFromGitHub(cfg) {
     const activityStatus = classifyActivity(repo.pushed_at, repo.archived, thresholds)
 
     const [tdResult, contributorsRaw, pullsRaw, releasesRaw, readmeSummary] = await Promise.all([
-      tryFetchTaskDockSnapshot(fullName, ov, discovery.autoProbeTaskDockBranch || 'taskdock-data'),
+      tryFetchTaskDockSnapshot(fullName, ov, discovery.autoProbeTaskDockBranch || 'taskdock-data', Boolean(repo.has_pages)),
       fetchJson(`https://api.github.com/repos/${fullName}/contributors?per_page=8`, headers).catch(() => []),
       fetchJson(`https://api.github.com/repos/${fullName}/pulls?state=closed&sort=updated&direction=desc&per_page=5`, headers).catch(() => []),
       fetchJson(`https://api.github.com/repos/${fullName}/releases?per_page=2`, headers).catch(() => []),
@@ -493,6 +497,12 @@ async function syncFromGitHub(cfg) {
     mode: 'live',
     generatedAt: new Date().toISOString(),
     guild: cfg.guild,
+    discovery: {
+      includeForks: Boolean(discovery.includeForks),
+      includeArchived: Boolean(discovery.includeArchived),
+      excludeRepos: Array.isArray(discovery.excludeRepos) ? discovery.excludeRepos.map(String) : [],
+      goodFirstLabels: Array.isArray(discovery.goodFirstLabels) ? discovery.goodFirstLabels.map(String) : [],
+    },
     metrics: {
       totalProjects: projects.length,
       activeProjects: projects.filter((p) => p.activityStatus === 'active').length,

@@ -73,6 +73,11 @@ export function ProjectNoticeCard({ project, index, onSelect }: ProjectNoticeCar
               TaskDock
             </span>
           )}
+          {project.liveDiscovered && (
+            <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-sm bg-emerald-900/12 text-emerald-900 border border-emerald-800/30 text-[10px] font-semibold">
+              实时发现
+            </span>
+          )}
         </div>
 
         {/* Project Title */}
