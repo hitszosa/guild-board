@@ -66,14 +66,21 @@ export function App() {
       setLiveSyncedAt(result.syncedAt)
       setSnapshot((prev) => {
         if (!prev) return prev
+        const nextQuests = result.quests ?? prev.quests
         return {
           ...prev,
           projects: result.projects,
+          quests: nextQuests,
           metrics: {
             ...prev.metrics,
             totalProjects: result.projects.length,
             activeProjects: result.projects.filter((p) => p.activityStatus === 'active').length,
             recruitingProjects: result.projects.filter((p) => p.recruiting).length,
+            availableQuests: nextQuests.filter((q) => q.state === 'open' && q.status === 'available').length,
+            goodFirstQuests: nextQuests.filter(
+              (q) => q.state === 'open' && q.status === 'available' && q.difficulty === 'good-first',
+            ).length,
+            claimedQuests: nextQuests.filter((q) => q.state === 'open' && q.status === 'claimed').length,
           },
         }
       })
