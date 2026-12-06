@@ -20,14 +20,14 @@ export function HeroesAndChronicle({ adventurers, chronicle }: HeroesAndChronicl
           <div>
             <h2 className="font-guild-serif text-xl font-bold text-[#24150b] flex items-center gap-2">
               <Award className="w-5 h-5 text-[#9e470c]" />
-              公会冒险者名录（英雄榜）
+              贡献者与维护者
             </h2>
             <p className="text-xs text-[#694d34] mt-0.5">
-              遇到问题可以直接找对应项目的委托导师与活跃学长交流
+              遇到问题可以直接联系对应项目的维护者与活跃贡献者
             </p>
           </div>
           <span className="font-guild-mono text-xs px-2 py-1 rounded bg-[#5c3c1e]/10 text-[#4f3218]">
-            {adventurers.length} 位在册
+            {adventurers.length} 位贡献者
           </span>
         </div>
 
@@ -98,10 +98,10 @@ export function HeroesAndChronicle({ adventurers, chronicle }: HeroesAndChronicl
           <div>
             <h2 className="font-guild-serif text-xl font-bold text-[#24150b] flex items-center gap-2">
               <Flame className="w-5 h-5 text-[#9e1b2a]" />
-              酒馆捷报 · 近期动态
+              近期动态
             </h2>
             <p className="text-xs text-[#694d34] mt-0.5">
-              实时记录协会最新合入的 PR 与版本发布，见证项目脉搏
+              自动同步协会各项目最新合入的 PR 与版本发布
             </p>
           </div>
         </div>
@@ -141,7 +141,7 @@ export function HeroesAndChronicle({ adventurers, chronicle }: HeroesAndChronicl
                     className="w-4 h-4 rounded-full object-cover bg-[#5c432e]"
                   />
                   <span className="font-guild-mono">@{ev.actor.login}</span>
-                  <span>· {ev.type === 'release' ? '发布了新版本' : '完成了委托合入'}</span>
+                  <span>· {ev.type === 'release' ? '发布了新版本' : '合入了 PR'}</span>
                 </div>
               </a>
             </li>

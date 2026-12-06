@@ -1,13 +1,13 @@
-# HITSZ Open Source Association (hitszosa) · 开源冒险者公会委托板配置
+# HITSZ Open Source Association (hitszosa) · 开源项目看板配置
 # 90% 的项目信息由 GitHub Org API + TaskDock 自动发现与同步，
-# 此文件仅需维护极少数“社团元数据覆盖项”（置顶/隐藏、招新方向、联系方式、TaskDock 数据源）。
+# 此文件仅需维护极少数“社团元数据覆盖项”（置顶/隐藏、招募方向、联系方式、TaskDock 数据源）。
 
 schema: 1
 
 guild:
-  name: "HITSZ OSA 开源冒险者公会"
+  name: "HITSZ OSA 开源项目看板"
   shortName: "HITSZ OSA"
-  tagline: "哈尔滨工业大学（深圳）开源技术协会 · 挑一张顺眼的委托单，从第一行 PR 开始你的开源冒险"
+  tagline: "哈尔滨工业大学（深圳）开源技术协会 · 浏览活跃项目与开放任务，从第一个 PR 开始参与开源共建"
   org: "hitszosa"
   websiteUrl: "https://osa.moe"
   githubUrl: "https://github.com/hitszosa"

@@ -137,7 +137,7 @@ export function ProjectDetailModal({
             <div className="flex items-center justify-between gap-2 flex-wrap">
               <h3 className="font-guild-serif text-base font-bold text-[#24150b] flex items-center gap-2">
                 <Users className="w-4 h-4 text-[#9e1b2a]" />
-                如何加入这个项目？（双通道指南）
+                如何参与该项目
               </h3>
               <div className="flex flex-wrap gap-2">
                 <a
@@ -178,7 +178,7 @@ export function ProjectDetailModal({
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
               {/* Maintainers */}
               <div className="p-3 rounded bg-[#f5e7c9]/65 border border-[#c8ab7b]/55">
-                <div className="text-[11px] font-semibold text-[#7a542b] mb-2">项目导师 / 负责人</div>
+                <div className="text-[11px] font-semibold text-[#7a542b] mb-2">项目维护者</div>
                 <div className="flex flex-wrap gap-2">
                   {project.maintainers.map((m) => (
                     <a
@@ -209,7 +209,7 @@ export function ProjectDetailModal({
                   {project.joinChannel?.value ||
                     (showGlobalGroup
                       ? `群号：${guild.contact?.groupNumber}`
-                      : '欢迎直接前往 GitHub Discussions 报到')}
+                      : '欢迎直接前往 GitHub Issues / Discussions 交流')}
                 </div>
                 {(project.joinChannel?.url || guild.contact?.discussionsUrl) && (
                   <a
@@ -218,7 +218,7 @@ export function ProjectDetailModal({
                     rel="noreferrer"
                     className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#8f3f06] hover:underline mt-1.5"
                   >
-                    前往讨论区报到
+                    前往 GitHub 讨论区
                     <ExternalLink className="w-3 h-3" />
                   </a>
                 )}
@@ -231,16 +231,16 @@ export function ProjectDetailModal({
             <div className="flex items-center justify-between gap-2 mb-3">
               <h3 className="font-guild-serif text-lg font-bold text-[#24150b] flex items-center gap-2">
                 <ScrollText className="w-5 h-5 text-[#8f3f06]" />
-                本项目悬赏委托（{quests.length}）
+                本项目开放任务（{quests.length}）
               </h3>
               <span className="text-xs text-[#6d5137]">
-                点击任意委托可直接展开并盖章揭榜
+                点击任意任务查看详情并认领
               </span>
             </div>
 
             {quests.length === 0 ? (
               <div className="p-5 rounded border border-dashed border-[#b69566] text-center text-sm text-[#6d5137]">
-                当前仓库暂无公开悬赏委托，可以直接去 GitHub 提 Issue 讨论你的想法！
+                当前仓库暂无开放 Issue，欢迎直接去 GitHub 提交 Issue 讨论想法。
               </div>
             ) : (
               <div className="space-y-2.5">
@@ -284,7 +284,7 @@ export function ProjectDetailModal({
                           <WaxSealStamp variant="pending" compact />
                         ) : (
                           <span className="px-2.5 py-1 rounded-sm bg-[#9e1b2a] text-[#fff6e5] font-guild-serif text-xs font-bold">
-                            揭榜接取 →
+                            查看并认领 →
                           </span>
                         )}
                       </div>

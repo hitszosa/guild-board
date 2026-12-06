@@ -3,7 +3,7 @@ import type { GuildQuest } from '../types/guild'
 export type PromptMode = 'pure' | 'cli'
 
 /**
- * Generates a TaskDock-compatible BYO-Agent quest prompt ("AI 吟唱任务包").
+ * Generates a TaskDock-compatible BYO-Agent prompt for a community task.
  */
 export function buildQuestAgentPrompt(quest: GuildQuest, mode: PromptMode = 'pure'): string {
   const guides = quest.agent.guideFiles.length > 0 ? quest.agent.guideFiles.join(', ') : 'README.md'
@@ -15,7 +15,7 @@ export function buildQuestAgentPrompt(quest: GuildQuest, mode: PromptMode = 'pur
   const checklist =
     quest.checklist.length > 0
       ? quest.checklist.map((c) => `   - [ ] ${c}`).join('\n')
-      : '   - [ ] 完成委托目标并补充相应验证或测试'
+      : '   - [ ] 完成任务目标并补充相应验证或测试'
 
   const verifyRaw = (quest.verifyCmd || quest.agent.defaultVerifyCmd || '').trim() || '# 运行项目本地构建与测试'
   const verify = verifyRaw
@@ -25,8 +25,8 @@ export function buildQuestAgentPrompt(quest: GuildQuest, mode: PromptMode = 'pur
 
   const head =
     quest.kind === 'bug'
-      ? `请帮我修复 ${quest.repo} 的公会 Bug 委托 #${quest.number}：${quest.title}`
-      : `请帮我完成 ${quest.repo} 的公会委托 #${quest.number}：${quest.title}`
+      ? `请帮我修复 ${quest.repo} 的社区 Bug 任务 #${quest.number}：${quest.title}`
+      : `请帮我完成 ${quest.repo} 的社区任务 #${quest.number}：${quest.title}`
 
   const steps = [
     `1. 先阅读仓库根目录规范文档（${guides}），遵守架构边界与隐私红线。`,

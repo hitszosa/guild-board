@@ -78,24 +78,24 @@ export function GuildHeader({
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#f5e3be] text-[#351f0f] hover:bg-[#fff2d6] transition shadow cursor-pointer"
             >
               <BookOpen className="w-3.5 h-3.5" />
-              新人冒险指南
+              新人上手指南
             </button>
 
             <button
               type="button"
               onClick={onToggleTheme}
-              title={theme === 'day' ? '切换至夜间酒馆油灯模式' : '切换至日间木厅模式'}
+              title={theme === 'day' ? '切换至夜间模式' : '切换至日间模式'}
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-[#2d180b]/80 text-[#f3dfb8] border border-[#c9922c]/35 hover:border-[#e6b85c] transition cursor-pointer"
             >
               {theme === 'day' ? (
                 <>
                   <Flame className="w-3.5 h-3.5 text-amber-400" />
-                  酒馆夜灯
+                  夜间模式
                 </>
               ) : (
                 <>
                   <Sun className="w-3.5 h-3.5 text-amber-300" />
-                  日间木厅
+                  日间模式
                 </>
               )}
             </button>
@@ -103,7 +103,7 @@ export function GuildHeader({
             <button
               type="button"
               onClick={onToggleSound}
-              title={soundEnabled ? '静音盖章与纸张音效' : '开启盖章与纸张音效'}
+              title={soundEnabled ? '静音交互音效' : '开启交互音效'}
               className="inline-flex items-center justify-center p-1.5 rounded-lg bg-[#2d180b]/80 text-[#f3dfb8] border border-[#c9922c]/35 hover:border-[#e6b85c] transition cursor-pointer"
               aria-label={soundEnabled ? '关闭音效' : '开启音效'}
             >
@@ -132,28 +132,28 @@ export function GuildHeader({
             </div>
           </div>
           <div className="px-3 py-2 rounded-lg bg-[#241309]/55 border border-[#c9922c]/20">
-            <div className="text-[11px] text-[#d8be94]">正在招新</div>
+            <div className="text-[11px] text-[#d8be94]">招募中</div>
             <div className="font-guild-mono text-lg font-bold text-[#f8c164] mt-0.5">
               {metrics.recruitingProjects}
               <span className="text-xs font-normal text-[#c8aa7a] ml-1">个项目</span>
             </div>
           </div>
           <div className="px-3 py-2 rounded-lg bg-[#241309]/55 border border-[#c9922c]/20">
-            <div className="text-[11px] text-[#d8be94]">可接取委托</div>
+            <div className="text-[11px] text-[#d8be94]">可认领任务</div>
             <div className="font-guild-mono text-lg font-bold text-[#8ce0a8] mt-0.5">
               {metrics.availableQuests}
               <span className="text-xs font-normal text-[#c8aa7a] ml-1">
-                ({metrics.goodFirstQuests} 新手)
+                ({metrics.goodFirstQuests} 新手友好)
               </span>
             </div>
           </div>
           <div className="px-3 py-2 rounded-lg bg-[#241309]/55 border border-[#c9922c]/20">
-            <div className="text-[11px] text-[#d8be94]">公会冒险者</div>
+            <div className="text-[11px] text-[#d8be94]">活跃贡献者</div>
             <div className="font-guild-mono text-lg font-bold text-[#fff4d6] mt-0.5">
               {metrics.adventurers}
               {pendingCount > 0 && (
                 <span className="text-[11px] font-sans font-semibold text-amber-300 ml-2">
-                  · 你已揭榜 {pendingCount}
+                  · 已标记 {pendingCount}
                 </span>
               )}
             </div>

@@ -26,22 +26,22 @@ export function WaxSealStamp({
           inner: '#B22435',
           ring: '#F4C59B',
           text: '已认领',
-          sub: assigneeLogin ? `@${assigneeLogin}` : '冒险进行中',
+          sub: assigneeLogin ? `@${assigneeLogin}` : '进行中',
         }
       : variant === 'pending'
         ? {
             outer: '#B45309',
             inner: '#D97706',
             ring: '#FEF3C7',
-            text: '已揭榜',
-            sub: '待去 GitHub 签契',
+            text: '待认领',
+            sub: '请前往 GitHub 评论',
           }
         : {
             outer: '#1E5B45',
             inner: '#2A7B5D',
             ring: '#D1FAE5',
             text: '已完成',
-            sub: '委托归档',
+            sub: '已关闭',
           }
 
   const SealBody = (
@@ -127,20 +127,20 @@ export function WaxSealStamp({
 export function DifficultyRankPill({ difficulty }: { difficulty: DifficultyLevel }) {
   const cfg = {
     'good-first': {
-      label: '铜级 · 新手友好',
-      short: '新手委托',
+      label: '新手友好',
+      short: '新手友好',
       className: 'bg-[#b45309]/12 text-[#8f3f06] border-[#b45309]/40',
       dot: 'bg-[#c2610c]',
     },
     standard: {
-      label: '银级 · 常规委托',
-      short: '常规委托',
+      label: '常规任务',
+      short: '常规任务',
       className: 'bg-[#475569]/12 text-[#334155] border-[#475569]/35',
       dot: 'bg-[#64748b]',
     },
     advanced: {
-      label: '金级 · 悬赏进阶',
-      short: '进阶悬赏',
+      label: '进阶挑战',
+      short: '进阶挑战',
       className: 'bg-[#a16207]/15 text-[#713f12] border-[#ca8a04]/50',
       dot: 'bg-[#ca8a04]',
     },
@@ -158,10 +158,10 @@ export function DifficultyRankPill({ difficulty }: { difficulty: DifficultyLevel
 
 export function GuildBadgeChip({ badge }: { badge: AdventurerBadge }) {
   const map: Record<AdventurerBadge, { label: string; style: string }> = {
-    'first-merge': { label: '首杀合入', style: 'bg-emerald-900/12 text-emerald-900 border-emerald-800/30' },
-    'cross-repo': { label: '跨域游侠', style: 'bg-indigo-900/12 text-indigo-900 border-indigo-800/30' },
-    'quest-mentor': { label: '委托导师', style: 'bg-amber-900/15 text-amber-950 border-amber-800/35' },
-    'core-builder': { label: '核心铸造师', style: 'bg-rose-900/15 text-rose-950 border-rose-800/35' },
+    'first-merge': { label: '首次合入', style: 'bg-emerald-900/12 text-emerald-900 border-emerald-800/30' },
+    'cross-repo': { label: '跨仓贡献', style: 'bg-indigo-900/12 text-indigo-900 border-indigo-800/30' },
+    'quest-mentor': { label: '项目维护者', style: 'bg-amber-900/15 text-amber-950 border-amber-800/35' },
+    'core-builder': { label: '核心贡献者', style: 'bg-rose-900/15 text-rose-950 border-rose-800/35' },
   }
   const item = map[badge]
   return (

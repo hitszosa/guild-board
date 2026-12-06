@@ -57,7 +57,7 @@ export function ProjectNoticeCard({ project, index, onSelect }: ProjectNoticeCar
       {/* Recruiting crimson corner ribbon */}
       {project.recruiting && (
         <div className="absolute top-3.5 right-3.5 px-2 py-0.5 rounded-sm bg-[#9e1b2a] text-[#fff6e5] font-guild-serif text-[11px] font-bold tracking-wider shadow-sm rotate-2">
-          招募冒险者
+          招募贡献者
         </div>
       )}
 
@@ -101,7 +101,7 @@ export function ProjectNoticeCard({ project, index, onSelect }: ProjectNoticeCar
         {/* Seeking roles */}
         {project.seekingRoles.length > 0 && (
           <div className="mt-3 pt-2.5 border-t border-dashed border-[#b08f60]/45">
-            <div className="text-[11px] font-semibold text-[#7a542b] mb-1">急需同行角色：</div>
+            <div className="text-[11px] font-semibold text-[#7a542b] mb-1">招募方向：</div>
             <div className="flex flex-wrap gap-1">
               {project.seekingRoles.slice(0, 3).map((role) => (
                 <span
@@ -161,7 +161,7 @@ export function ProjectNoticeCard({ project, index, onSelect }: ProjectNoticeCar
               }`}
             >
               <ScrollText className="w-3 h-3" />
-              {project.questStats.available} 可接委托
+              {project.questStats.available} 可认领
             </span>
           </div>
         </div>

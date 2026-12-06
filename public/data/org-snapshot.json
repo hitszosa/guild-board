@@ -3,9 +3,9 @@
   "mode": "live",
   "generatedAt": "2026-12-06T13:36:32.171Z",
   "guild": {
-    "name": "HITSZ OSA 开源冒险者公会",
+    "name": "HITSZ OSA 开源项目看板",
     "shortName": "HITSZ OSA",
-    "tagline": "哈尔滨工业大学（深圳）开源技术协会 · 挑一张顺眼的委托单，从第一行 PR 开始你的开源冒险",
+    "tagline": "哈尔滨工业大学（深圳）开源技术协会 · 浏览活跃项目与开放任务，从第一个 PR 开始参与开源共建",
     "org": "hitszosa",
     "websiteUrl": "https://osa.moe",
     "githubUrl": "https://github.com/hitszosa",

@@ -15,9 +15,9 @@ const TABS: Array<{
   subtitle: string
   icon: typeof Compass
 }> = [
-  { id: 'projects', label: '项目公会榜', subtitle: '挑选想加入的项目', icon: Compass },
-  { id: 'quests', label: '新手委托板', subtitle: '跨项目直接领活', icon: ScrollText },
-  { id: 'heroes', label: '英雄榜 & 捷报', subtitle: '寻找学长与最新动态', icon: Trophy },
+  { id: 'projects', label: '项目列表', subtitle: '浏览协会开源项目', icon: Compass },
+  { id: 'quests', label: '任务广场', subtitle: '跨项目认领开放 Issue', icon: ScrollText },
+  { id: 'heroes', label: '贡献者 & 动态', subtitle: '维护者名录与近期进展', icon: Trophy },
 ]
 
 export function SignpostTabs({
@@ -35,7 +35,7 @@ export function SignpostTabs({
 
   return (
     <nav
-      aria-label="公会委托板区域切换"
+      aria-label="项目看板视图切换"
       className="flex flex-wrap items-center justify-center sm:justify-start gap-3 mb-6"
     >
       {TABS.map((tab) => {

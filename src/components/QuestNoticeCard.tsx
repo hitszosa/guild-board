@@ -67,7 +67,7 @@ export function QuestNoticeCard({ quest, index, pendingClaim, onSelect }: QuestN
           {quest.kind === 'bug' && (
             <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-sm bg-rose-900/12 text-rose-900 border border-rose-900/30 text-[10px] font-semibold">
               <Bug className="w-3 h-3" />
-              除虫悬赏
+              Bug 修复
             </span>
           )}
         </div>
@@ -79,7 +79,7 @@ export function QuestNoticeCard({ quest, index, pendingClaim, onSelect }: QuestN
 
         {/* Summary */}
         <p className="text-[13px] leading-relaxed text-[#4f3825] mt-2 line-clamp-3">
-          {quest.summary || quest.goal || '点击揭下委托书查看完整目标与验收标准。'}
+          {quest.summary || quest.goal || '点击查看任务详情、参与指南与验收标准。'}
         </p>
       </div>
 
@@ -97,7 +97,7 @@ export function QuestNoticeCard({ quest, index, pendingClaim, onSelect }: QuestN
         ) : (
           <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-900 bg-emerald-900/10 border border-emerald-800/25 px-2 py-1 rounded-sm">
             <Sparkles className="w-3.5 h-3.5" />
-            待揭榜
+            可认领
           </span>
         )}
 
@@ -106,7 +106,7 @@ export function QuestNoticeCard({ quest, index, pendingClaim, onSelect }: QuestN
             <MessageSquare className="w-3 h-3" />
             {quest.comments}
           </span>
-          <span className="font-semibold text-[#8f3f06]">展开详单 →</span>
+          <span className="font-semibold text-[#8f3f06]">查看详情 →</span>
         </div>
       </div>
     </motion.article>

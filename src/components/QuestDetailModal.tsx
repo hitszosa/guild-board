@@ -112,7 +112,7 @@ export function QuestDetailModal({
           <button
             type="button"
             onClick={onClose}
-            aria-label="关闭委托详单"
+            aria-label="关闭任务详情"
             className="p-2 rounded-full bg-[#4a2c17]/12 hover:bg-[#4a2c17]/22 text-[#3c2312] transition cursor-pointer shrink-0"
           >
             <X className="w-5 h-5" />
@@ -136,7 +136,7 @@ export function QuestDetailModal({
                   assigneeAvatar={quest.assignees[0]?.avatarUrl}
                 />
                 <div className="text-xs text-[#691c25] max-w-sm">
-                  该委托已由 <strong>@{quest.assignees[0]?.login || '公会成员'}</strong> 在 GitHub 上正式认领。你可以前往 Issue 围观讨论或挑一张新的空白委托单。
+                  该任务已由 <strong>@{quest.assignees[0]?.login || '社区成员'}</strong> 在 GitHub 上认领。你可以前往 Issue 参与讨论，或挑选其他可认领任务。
                 </div>
               </motion.div>
             )}
@@ -159,17 +159,17 @@ export function QuestDetailModal({
                     className="inline-flex items-center gap-1 text-[11px] font-medium text-[#7c4d19] hover:text-[#4e2f0e] cursor-pointer"
                   >
                     <RotateCcw className="w-3.5 h-3.5" />
-                    撤销本地揭榜印记
+                    取消本地标记
                   </button>
                 </div>
 
                 <div className="text-xs text-[#4f3112] leading-relaxed bg-[#fff9ec]/80 rounded p-3 border border-amber-800/20">
-                  <strong className="text-[#8f3f06]">第二步 · 去 GitHub 签下正式契约：</strong>
-                  你已在公会木板打勾揭榜！接下来前往 Issue 评论发送{' '}
+                  <strong className="text-[#8f3f06]">下一步 · 前往 GitHub 完成正式认领：</strong>
+                  已在本地标记该任务。请前往 GitHub Issue 评论发送{' '}
                   <code className="font-guild-mono px-1.5 py-0.5 rounded bg-amber-900/10 font-semibold">
                     {quest.claimCommand}
                   </code>{' '}
-                  即可正式锁定委托（下次快照同步后将自动换成带本人头像的正式红色火漆徽章）。
+                  以正式锁定认领（下次快照同步后将自动展示你的认领状态与头像）。
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2">
@@ -179,7 +179,7 @@ export function QuestDetailModal({
                     className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded text-xs font-semibold bg-[#f5e3be] text-[#3a2110] border border-[#b48b53] hover:bg-[#fff0ce] transition cursor-pointer"
                   >
                     {copiedKey === 'claim' ? <Check className="w-3.5 h-3.5 text-emerald-700" /> : <Copy className="w-3.5 h-3.5" />}
-                    {copiedKey === 'claim' ? '已复制认领口令' : `复制口令「${quest.claimCommand}」`}
+                    {copiedKey === 'claim' ? '已复制认领评论' : `复制评论「${quest.claimCommand}」`}
                   </button>
 
                   <a
@@ -199,7 +199,7 @@ export function QuestDetailModal({
           {/* Goal */}
           <section>
             <h3 className="font-guild-serif text-sm font-bold text-[#6e4722] uppercase tracking-wider mb-1.5">
-              一、委托背景与目标
+              背景与目标
             </h3>
             <p className="text-sm leading-relaxed text-[#2f1e11] whitespace-pre-line">
               {quest.goal || quest.summary || '请前往 GitHub Issue 查看完整描述。'}
@@ -211,7 +211,7 @@ export function QuestDetailModal({
             <section>
               <h3 className="font-guild-serif text-sm font-bold text-[#6e4722] uppercase tracking-wider mb-2 flex items-center gap-1.5">
                 <FileCode2 className="w-4 h-4" />
-                二、推荐入口文件
+                推荐入口文件
               </h3>
               <div className="flex flex-wrap gap-1.5">
                 {quest.entries.map((file) => (
@@ -231,7 +231,7 @@ export function QuestDetailModal({
             <section>
               <h3 className="font-guild-serif text-sm font-bold text-[#6e4722] uppercase tracking-wider mb-2 flex items-center gap-1.5">
                 <CheckSquare className="w-4 h-4" />
-                三、验收清单
+                验收标准
               </h3>
               <ul className="space-y-1.5">
                 {quest.checklist.map((item) => (
@@ -250,7 +250,7 @@ export function QuestDetailModal({
               <div className="flex items-center justify-between gap-2 mb-1.5">
                 <h3 className="font-guild-serif text-sm font-bold text-[#6e4722] uppercase tracking-wider flex items-center gap-1.5">
                   <Terminal className="w-4 h-4" />
-                  四、本地验证命令
+                  本地验证命令
                 </h3>
                 <button
                   type="button"
@@ -273,7 +273,7 @@ export function QuestDetailModal({
               <div className="flex items-center gap-2">
                 <Sparkles className="w-4 h-4 text-[#8f3f06]" />
                 <span className="font-guild-serif text-sm font-bold text-[#24150b]">
-                  AI 吟唱任务包（可直接粘贴给 Antigravity / Claude Code / Cursor）
+                  AI 协作提示词（可直接粘贴给 Antigravity / Claude Code / Cursor）
                 </span>
               </div>
               <div className="inline-flex rounded border border-[#b48f5a]/60 overflow-hidden text-[11px]">
@@ -308,7 +308,7 @@ export function QuestDetailModal({
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded text-xs font-semibold bg-[#4c2e19] text-[#fff4d6] hover:bg-[#663e22] transition cursor-pointer"
             >
               {copiedKey === 'prompt' ? <Check className="w-3.5 h-3.5 text-emerald-300" /> : <Copy className="w-3.5 h-3.5" />}
-              {copiedKey === 'prompt' ? '已复制完整 AI 任务包！' : '一键复制 AI 任务包'}
+              {copiedKey === 'prompt' ? '已复制完整 AI 提示词' : '一键复制 AI 协作提示词'}
             </button>
           </section>
         </div>
@@ -334,7 +334,7 @@ export function QuestDetailModal({
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-gradient-to-b from-[#b52233] to-[#871422] text-[#fff6e5] font-guild-serif text-sm font-bold tracking-wide shadow-[0_6px_16px_rgba(135,20,34,0.42)] border border-[#f5c08d]/45 cursor-pointer"
             >
               <Stamp className="w-4 h-4" />
-              盖章接取委托
+              认领此任务
             </motion.button>
           )}
 
@@ -346,7 +346,7 @@ export function QuestDetailModal({
               className="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-[#1e5b45] text-[#ecfdf5] font-guild-serif text-sm font-bold shadow cursor-pointer hover:bg-[#256f54] transition"
             >
               <Check className="w-4 h-4" />
-              去 GitHub 完成正式签契 →
+              前往 GitHub 评论认领 →
             </a>
           )}
         </div>

@@ -10,11 +10,11 @@ export class StaticSnapshotProvider implements GuildDataProvider {
   async loadSnapshot(): Promise<OrgSnapshot> {
     const res = await fetch(this.snapshotUrl, { cache: 'no-cache' })
     if (!res.ok) {
-      throw new Error(`无法读取公会委托板快照 (${res.status})`)
+      throw new Error(`无法读取项目看板快照 (${res.status})`)
     }
     const data = (await res.json()) as OrgSnapshot
     if (!data || !Array.isArray(data.projects) || !Array.isArray(data.quests)) {
-      throw new Error('公会快照格式无效')
+      throw new Error('项目看板快照格式无效')
     }
     return data
   }

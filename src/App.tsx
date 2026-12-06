@@ -161,14 +161,14 @@ export function App() {
         {loading && (
           <div className="min-h-screen flex flex-col items-center justify-center text-[#f5e3be] gap-3">
             <RefreshCw className="w-7 h-7 animate-spin text-amber-400" />
-            <div className="font-guild-serif text-lg">正在擦拭公会木板并整理委托书…</div>
+            <div className="font-guild-serif text-lg">正在加载项目看板数据…</div>
           </div>
         )}
 
         {!loading && error && (
           <div className="min-h-screen flex items-center justify-center p-6">
             <div className="parchment-sheet rounded-md p-6 max-w-md text-center space-y-3">
-              <h2 className="font-guild-serif text-xl font-bold text-[#9e1b2a]">公会卷轴读取受阻</h2>
+              <h2 className="font-guild-serif text-xl font-bold text-[#9e1b2a]">数据加载失败</h2>
               <p className="text-sm text-[#4f3520]">{error}</p>
               <button
                 type="button"
@@ -224,8 +224,8 @@ export function App() {
                           onChange={(e) => setSearchQuery(e.target.value)}
                           placeholder={
                             activeTab === 'projects'
-                              ? '检索项目名、技术栈（React / Rust / AI）或招新方向…'
-                              : '检索委托标题、项目或标签…'
+                              ? '搜索项目名称、技术栈（Go / Rust / Typst）或招募方向…'
+                              : '搜索任务标题、所属项目或标签…'
                           }
                           className="w-full pl-9 pr-3 py-2 rounded-lg bg-[#fbf2dd] text-[#2b1a0e] placeholder:text-[#8c6e4c] text-sm border border-[#c3a270] focus:outline-none focus:ring-2 focus:ring-amber-400"
                         />
@@ -247,7 +247,7 @@ export function App() {
                                 : 'bg-[#3c2313]/80 text-[#ebd6b2] border-[#c9922c]/30 hover:border-[#e6b85c]'
                             }`}
                           >
-                            仅看招新中
+                            仅看招募中
                           </button>
                           <button
                             type="button"
@@ -283,21 +283,21 @@ export function App() {
                             onChange={(e) => setQuestDifficulty(e.target.value as 'all' | DifficultyLevel)}
                             className="px-2.5 py-1.5 rounded-lg bg-[#3c2313] text-[#f5e3be] border border-[#c9922c]/40 focus:outline-none cursor-pointer"
                           >
-                            <option value="all">全部等级</option>
-                            <option value="good-first">铜级 · 新手友好</option>
-                            <option value="standard">银级 · 常规委托</option>
-                            <option value="advanced">金级 · 进阶悬赏</option>
+                            <option value="all">全部难度</option>
+                            <option value="good-first">新手友好</option>
+                            <option value="standard">常规任务</option>
+                            <option value="advanced">进阶挑战</option>
                           </select>
 
                           <select
-                            aria-label="按状态筛选委托"
+                            aria-label="按状态筛选任务"
                             value={questStatusFilter}
                             onChange={(e) => setQuestStatusFilter(e.target.value as 'all' | 'available' | 'claimed')}
                             className="px-2.5 py-1.5 rounded-lg bg-[#3c2313] text-[#f5e3be] border border-[#c9922c]/40 focus:outline-none cursor-pointer"
                           >
                             <option value="all">全部状态</option>
-                            <option value="available">待揭榜（可认领）</option>
-                            <option value="claimed">已盖章认领</option>
+                            <option value="available">可认领</option>
+                            <option value="claimed">已认领</option>
                           </select>
                         </div>
                       )}
@@ -310,7 +310,7 @@ export function App() {
                       {filteredProjects.length === 0 ? (
                         <div className="parchment-sheet rounded-md p-10 text-center max-w-md mx-auto my-12">
                           <p className="font-guild-serif text-lg font-bold text-[#2b1a0e]">
-                            木板上暂未找到匹配的项目委托
+                            未找到匹配的项目
                           </p>
                           <p className="text-xs text-[#694d34] mt-1">
                             试试清空搜索词或取消筛选条件
@@ -336,7 +336,7 @@ export function App() {
                       {filteredQuests.length === 0 ? (
                         <div className="parchment-sheet rounded-md p-10 text-center max-w-md mx-auto my-12">
                           <p className="font-guild-serif text-lg font-bold text-[#2b1a0e]">
-                            当前条件下没有挂出的委托单
+                            当前筛选条件下暂无任务
                           </p>
                           <button
                             type="button"
