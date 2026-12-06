@@ -483,8 +483,13 @@ async function syncFromGitHub(cfg) {
     allQuests.push(...repoQuests)
   }
 
+  const statusOrder = { available: 0, claimed: 1, blocked: 2, done: 3 }
   projects.sort((a, b) => Number(b.pinned) - Number(a.pinned) || Date.parse(b.lastPushedAt || 0) - Date.parse(a.lastPushedAt || 0))
-  allQuests.sort((a, b) => Date.parse(b.updatedAt || 0) - Date.parse(a.updatedAt || 0))
+  allQuests.sort(
+    (a, b) =>
+      (statusOrder[a.status] ?? 9) - (statusOrder[b.status] ?? 9) ||
+      Date.parse(b.updatedAt || 0) - Date.parse(a.updatedAt || 0),
+  )
   chronicle.sort((a, b) => Date.parse(b.timestamp || 0) - Date.parse(a.timestamp || 0))
 
   const adventurers = Array.from(adventurerMap.values())

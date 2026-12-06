@@ -12,6 +12,7 @@ import type {
 } from './types/guild'
 import { defaultGuildDataProvider } from './services/dataProvider'
 import {
+  compareQuestsByPriority,
   syncOrgReposLive,
   type LiveQuestPatch,
   type LiveRepoDetailsResult,
@@ -136,16 +137,18 @@ export function App() {
   const filteredQuests = useMemo(() => {
     if (!snapshot) return []
     const q = searchQuery.trim().toLowerCase()
-    return snapshot.quests.filter((item) => {
-      if (questDifficulty !== 'all' && item.difficulty !== questDifficulty) return false
-      if (questStatusFilter !== 'all' && item.status !== questStatusFilter) return false
-      if (questProjectFilter !== 'all' && item.repo !== questProjectFilter) return false
-      if (!q) return true
-      const haystack = [item.title, item.summary, item.projectName, item.repo, ...item.labels]
-        .join(' ')
-        .toLowerCase()
-      return haystack.includes(q)
-    })
+    return snapshot.quests
+      .filter((item) => {
+        if (questDifficulty !== 'all' && item.difficulty !== questDifficulty) return false
+        if (questStatusFilter !== 'all' && item.status !== questStatusFilter) return false
+        if (questProjectFilter !== 'all' && item.repo !== questProjectFilter) return false
+        if (!q) return true
+        const haystack = [item.title, item.summary, item.projectName, item.repo, ...item.labels]
+          .join(' ')
+          .toLowerCase()
+        return haystack.includes(q)
+      })
+      .sort(compareQuestsByPriority)
   }, [snapshot, searchQuery, questDifficulty, questStatusFilter, questProjectFilter])
 
   const selectedProject = useMemo(
@@ -160,7 +163,9 @@ export function App() {
 
   const projectQuests = useMemo(() => {
     if (!snapshot || !selectedProject) return []
-    return snapshot.quests.filter((q) => q.repo === selectedProject.fullName)
+    return snapshot.quests
+      .filter((q) => q.repo === selectedProject.fullName)
+      .sort(compareQuestsByPriority)
   }, [snapshot, selectedProject])
 
   function handleSelectProject(project: GuildProject) {
@@ -244,9 +249,7 @@ export function App() {
     setSnapshot((prev) => {
       if (!prev) return prev
       const otherQuests = prev.quests.filter((q) => q.repo !== details.projectId)
-      const nextQuests = [...details.quests, ...otherQuests].sort(
-        (a, b) => Date.parse(b.updatedAt || '0') - Date.parse(a.updatedAt || '0'),
-      )
+      const nextQuests = [...details.quests, ...otherQuests].sort(compareQuestsByPriority)
       const openQuests = details.quests.filter((q) => q.state === 'open')
       const available = openQuests.filter((q) => q.status === 'available')
       const claimed = openQuests.filter((q) => q.status === 'claimed')

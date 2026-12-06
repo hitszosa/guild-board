@@ -94,6 +94,20 @@ let rateLimitedUntil = 0
 const CLAIMED_LABELS = new Set(['status: claimed', '状态: 开发中'])
 const BLOCKED_LABELS = new Set(['status: blocked', 'status: discussing', '状态: 阻塞', '状态: 待讨论', 'blocked'])
 
+const QUEST_STATUS_ORDER: Record<QuestStatus, number> = {
+  available: 0,
+  claimed: 1,
+  blocked: 2,
+  done: 3,
+}
+
+export function compareQuestsByPriority(a: GuildQuest, b: GuildQuest): number {
+  const rankA = a.state === 'closed' ? 3 : (QUEST_STATUS_ORDER[a.status] ?? 9)
+  const rankB = b.state === 'closed' ? 3 : (QUEST_STATUS_ORDER[b.status] ?? 9)
+  if (rankA !== rankB) return rankA - rankB
+  return Date.parse(b.updatedAt || '0') - Date.parse(a.updatedAt || '0')
+}
+
 function handleRateLimitHeaders(res: Response, now: number): boolean {
   if (res.status !== 403 && res.status !== 429) return false
   const remaining = res.headers.get('x-ratelimit-remaining')
@@ -488,7 +502,7 @@ export async function syncOrgReposLive(
       if (created) updatedQuests.push(created)
     }
 
-    updatedQuests.sort((a, b) => Date.parse(b.updatedAt || '0') - Date.parse(a.updatedAt || '0'))
+    updatedQuests.sort(compareQuestsByPriority)
     mergedQuests = updatedQuests
 
     // Recompute per-project questStats accurately from merged quests
