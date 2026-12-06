@@ -1,0 +1,33 @@
+{
+  "name": "osa-guild-board",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "开源技术协会冒险者公会委托板 — 基于 GitHub Org + TaskDock 引擎的零服务器项目发现与任务认领门户",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "sync": "node scripts/sync-org.mjs --config projects.yml --output public/data/org-snapshot.json",
+    "sync:demo": "node scripts/sync-org.mjs --demo --output public/data/org-snapshot.json",
+    "test:sync": "node --test scripts/sync-org.test.mjs"
+  },
+  "dependencies": {
+    "lucide-react": "^0.511.0",
+    "motion": "^12.12.1",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.8",
+    "@types/react": "^19.1.2",
+    "@types/react-dom": "^19.1.2",
+    "@vitejs/plugin-react": "^4.4.1",
+    "tailwindcss": "^4.1.8",
+    "typescript": "~5.8.3",
+    "vite": "^6.3.5"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

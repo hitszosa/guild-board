@@ -1,0 +1,243 @@
+@import "tailwindcss";
+
+:root,
+[data-theme="day"] {
+  --wood-frame-dark: #3b2314;
+  --wood-frame-mid: #5a3720;
+  --wood-frame-light: #7c4d2d;
+  --board-base: #8a5a36;
+  --board-plank-a: #7b4d2b;
+  --board-plank-b: #8f5e39;
+  --board-seam: rgba(41, 22, 10, 0.42);
+  --lantern-glow: radial-gradient(ellipse 80% 55% at 50% 0%, rgba(255, 232, 185, 0.22), transparent 70%);
+  --parchment-bg: linear-gradient(155deg, #fbf4e2 0%, #f4e6c7 52%, #ead6b0 100%);
+  --parchment-border: #cbb184;
+  --ink-primary: #2b1d12;
+  --ink-secondary: #5c432e;
+  --ink-muted: #7e654b;
+  --brass-gold: #c9922c;
+  --crimson-wax: #9e1b2a;
+}
+
+[data-theme="lantern"] {
+  --wood-frame-dark: #180d07;
+  --wood-frame-mid: #2c190e;
+  --wood-frame-light: #432717;
+  --board-base: #362013;
+  --board-plank-a: #2c190f;
+  --board-plank-b: #3d2416;
+  --board-seam: rgba(10, 5, 2, 0.65);
+  --lantern-glow: radial-gradient(ellipse 75% 58% at 50% 4%, rgba(255, 174, 66, 0.28), rgba(214, 114, 34, 0.1) 42%, transparent 74%);
+  --parchment-bg: linear-gradient(155deg, #f3e4c3 0%, #e7d1a5 55%, #d9be8b 100%);
+  --parchment-border: #a58554;
+  --ink-primary: #25170c;
+  --ink-secondary: #4e3621;
+  --ink-muted: #6f5338;
+  --brass-gold: #e3a73b;
+  --crimson-wax: #a61c2c;
+}
+
+@layer base {
+  html {
+    font-family: "Noto Sans SC", system-ui, -apple-system, sans-serif;
+    color: var(--ink-primary);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--wood-frame-dark);
+    overflow-x: hidden;
+  }
+}
+
+.font-guild-serif {
+  font-family: "Noto Serif SC", "Cinzel", Georgia, serif;
+}
+
+.font-guild-mono {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Outer guild wall timber background */
+.guild-wall {
+  background-color: var(--wood-frame-dark);
+  background-image:
+    var(--lantern-glow),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.015) 0px,
+      rgba(255, 255, 255, 0.015) 2px,
+      transparent 2px,
+      transparent 48px
+    ),
+    repeating-linear-gradient(
+      180deg,
+      rgba(0, 0, 0, 0.18) 0px,
+      rgba(0, 0, 0, 0.18) 2px,
+      transparent 2px,
+      transparent 96px
+    );
+  transition: background-color 0.45s ease;
+}
+
+/* Framed wooden noticeboard with horizontal cedar planks & tactile wood grain */
+.guild-board-frame {
+  background: linear-gradient(145deg, var(--wood-frame-light), var(--wood-frame-mid) 45%, var(--wood-frame-dark));
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.55),
+    inset 0 2px 3px rgba(255, 224, 178, 0.25),
+    inset 0 -3px 6px rgba(0, 0, 0, 0.5);
+  border: 2px solid rgba(28, 14, 6, 0.75);
+}
+
+.guild-board-surface {
+  position: relative;
+  background-color: var(--board-base);
+  background-image:
+    var(--lantern-glow),
+    /* Subtle wood plank horizontal seams */
+    repeating-linear-gradient(
+      180deg,
+      var(--board-seam) 0px,
+      var(--board-seam) 2px,
+      rgba(255, 224, 180, 0.08) 2px,
+      rgba(255, 224, 180, 0.08) 4px,
+      transparent 4px,
+      transparent 138px
+    ),
+    /* Organic plank color variation */
+    repeating-linear-gradient(
+      180deg,
+      var(--board-plank-a) 0px,
+      var(--board-plank-a) 138px,
+      var(--board-plank-b) 138px,
+      var(--board-plank-b) 276px
+    ),
+    /* Fine vertical wood grain fibers */
+    repeating-linear-gradient(
+      90deg,
+      rgba(30, 14, 5, 0.04) 0px,
+      rgba(30, 14, 5, 0.04) 1px,
+      transparent 1px,
+      transparent 7px,
+      rgba(255, 235, 200, 0.03) 7px,
+      rgba(255, 235, 200, 0.03) 9px
+    );
+  box-shadow:
+    inset 0 12px 28px rgba(15, 7, 2, 0.52),
+    inset 0 -10px 24px rgba(15, 7, 2, 0.42),
+    inset 10px 0 20px rgba(15, 7, 2, 0.34),
+    inset -10px 0 20px rgba(15, 7, 2, 0.34);
+  transition: background-color 0.45s ease;
+}
+
+/* Parchment quest notice sheet */
+.parchment-sheet {
+  position: relative;
+  background: var(--parchment-bg);
+  border: 1px solid var(--parchment-border);
+  box-shadow:
+    0 10px 22px -6px rgba(18, 9, 3, 0.46),
+    0 3px 6px rgba(18, 9, 3, 0.25),
+    inset 0 0 26px rgba(139, 98, 45, 0.14),
+    inset 0 1px 0 rgba(255, 252, 242, 0.72);
+  color: var(--ink-primary);
+}
+
+.parchment-sheet::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.32;
+  background-image:
+    radial-gradient(rgba(120, 82, 34, 0.12) 1px, transparent 0),
+    radial-gradient(rgba(120, 82, 34, 0.08) 1px, transparent 0);
+  background-size: 22px 22px;
+  background-position: 0 0, 11px 11px;
+  border-radius: inherit;
+}
+
+.parchment-sheet-hover:hover {
+  box-shadow:
+    0 20px 34px -8px rgba(14, 6, 2, 0.58),
+    0 8px 14px rgba(14, 6, 2, 0.28),
+    inset 0 0 28px rgba(139, 98, 45, 0.18),
+    inset 0 1px 0 rgba(255, 252, 242, 0.85);
+}
+
+/* Wooden carved plaque / signpost button */
+.wood-plaque {
+  background: linear-gradient(180deg, #694126 0%, #4b2c18 55%, #3a2112 100%);
+  border: 1.5px solid #241208;
+  box-shadow:
+    0 5px 12px rgba(0, 0, 0, 0.42),
+    inset 0 1px 1px rgba(255, 214, 158, 0.28),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.45);
+  color: #f6e7c8;
+}
+
+.wood-plaque-active {
+  background: linear-gradient(180deg, #915c34 0%, #6d4121 55%, #553017 100%);
+  border: 1.5px solid #e6b85c;
+  box-shadow:
+    0 8px 18px rgba(0, 0, 0, 0.48),
+    0 0 14px rgba(230, 184, 92, 0.24),
+    inset 0 1px 2px rgba(255, 234, 186, 0.45);
+  color: #fff6df;
+}
+
+/* Brass pushpin cast shadow */
+.brass-pin {
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 34% 30%, #fff2c2 0%, #dca038 42%, #8c5712 85%, #4a2a07 100%);
+  box-shadow:
+    0 4px 5px rgba(24, 11, 3, 0.58),
+    0 1px 2px rgba(0, 0, 0, 0.5),
+    inset 0 -1px 2px rgba(56, 28, 4, 0.55);
+}
+
+.linen-tape {
+  background: linear-gradient(90deg, rgba(239, 224, 188, 0.72), rgba(248, 238, 212, 0.88), rgba(232, 214, 173, 0.72));
+  border-top: 1px solid rgba(162, 134, 88, 0.35);
+  border-bottom: 1px solid rgba(162, 134, 88, 0.35);
+  box-shadow: 0 2px 5px rgba(28, 16, 6, 0.22);
+}
+
+/* Gentle lantern flicker in night mode */
+@keyframes lanternBreath {
+  0%,
+  100% {
+    opacity: 0.92;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.lantern-ambient {
+  animation: lanternBreath 4.6s ease-in-out infinite;
+}
+
+/* Custom warm scrollbar inside expanded parchment modals */
+.parchment-scroll::-webkit-scrollbar {
+  width: 8px;
+}
+
+.parchment-scroll::-webkit-scrollbar-track {
+  background: rgba(139, 98, 45, 0.1);
+  border-radius: 999px;
+}
+
+.parchment-scroll::-webkit-scrollbar-thumb {
+  background: rgba(122, 82, 42, 0.42);
+  border-radius: 999px;
+}
+
+.parchment-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(122, 82, 42, 0.65);
+}

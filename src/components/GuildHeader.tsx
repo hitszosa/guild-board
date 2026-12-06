@@ -1,0 +1,147 @@
+import { BookOpen, Flame, Github, Shield, Sun, Volume2, VolumeX, Sparkles } from 'lucide-react'
+import type { GuildTheme, OrgSnapshot } from '../types/guild'
+import { formatRelativeTime } from '../services/agentPrompt'
+
+interface GuildHeaderProps {
+  snapshot: OrgSnapshot
+  theme: GuildTheme
+  soundEnabled: boolean
+  pendingCount: number
+  onToggleTheme: () => void
+  onToggleSound: () => void
+  onOpenGuide: () => void
+}
+
+export function GuildHeader({
+  snapshot,
+  theme,
+  soundEnabled,
+  pendingCount,
+  onToggleTheme,
+  onToggleSound,
+  onOpenGuide,
+}: GuildHeaderProps) {
+  const { guild, metrics } = snapshot
+
+  return (
+    <header className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 pt-6 pb-4">
+      <div className="wood-plaque rounded-xl px-5 py-4 sm:px-7 sm:py-5 relative overflow-hidden">
+        {/* Decorative brass corner rivets */}
+        <span className="absolute top-2.5 left-2.5 w-2.5 h-2.5 rounded-full bg-gradient-to-br from-[#ffe8a3] to-[#7c4f13] shadow" />
+        <span className="absolute top-2.5 right-2.5 w-2.5 h-2.5 rounded-full bg-gradient-to-br from-[#ffe8a3] to-[#7c4f13] shadow" />
+        <span className="absolute bottom-2.5 left-2.5 w-2.5 h-2.5 rounded-full bg-gradient-to-br from-[#ffe8a3] to-[#7c4f13] shadow" />
+        <span className="absolute bottom-2.5 right-2.5 w-2.5 h-2.5 rounded-full bg-gradient-to-br from-[#ffe8a3] to-[#7c4f13] shadow" />
+
+        <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+          {/* Guild Crest & Identity */}
+          <div className="flex items-start sm:items-center gap-4">
+            <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-[#d99b38] via-[#a36319] to-[#63360c] border-2 border-[#f7d894]/70 shadow-lg flex items-center justify-center shrink-0">
+              <Shield className="w-8 h-8 text-[#fff6df] drop-shadow" strokeWidth={2.2} />
+            </div>
+            <div>
+              <div className="flex flex-wrap items-center gap-2">
+                <h1 className="font-guild-serif text-xl sm:text-2xl font-bold tracking-wide text-[#fff4d6]">
+                  {guild.name}
+                </h1>
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-[#f6d38b]/15 text-[#f7dca1] border border-[#e6b85c]/40">
+                  <Sparkles className="w-3 h-3" />
+                  {snapshot.mode === 'demo' ? '演示数据预览' : `GitHub 自动同步 · ${formatRelativeTime(snapshot.generatedAt)}`}
+                </span>
+              </div>
+              <p className="text-sm text-[#e8d5b5]/90 mt-1">{guild.tagline}</p>
+            </div>
+          </div>
+
+          {/* Guild Utility Controls */}
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={onOpenGuide}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#f5e3be] text-[#351f0f] hover:bg-[#fff2d6] transition shadow cursor-pointer"
+            >
+              <BookOpen className="w-3.5 h-3.5" />
+              新人冒险指南
+            </button>
+
+            <button
+              type="button"
+              onClick={onToggleTheme}
+              title={theme === 'day' ? '切换至夜间酒馆油灯模式' : '切换至日间木厅模式'}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-[#2d180b]/80 text-[#f3dfb8] border border-[#c9922c]/35 hover:border-[#e6b85c] transition cursor-pointer"
+            >
+              {theme === 'day' ? (
+                <>
+                  <Flame className="w-3.5 h-3.5 text-amber-400" />
+                  酒馆夜灯
+                </>
+              ) : (
+                <>
+                  <Sun className="w-3.5 h-3.5 text-amber-300" />
+                  日间木厅
+                </>
+              )}
+            </button>
+
+            <button
+              type="button"
+              onClick={onToggleSound}
+              title={soundEnabled ? '静音盖章与纸张音效' : '开启盖章与纸张音效'}
+              className="inline-flex items-center justify-center p-1.5 rounded-lg bg-[#2d180b]/80 text-[#f3dfb8] border border-[#c9922c]/35 hover:border-[#e6b85c] transition cursor-pointer"
+              aria-label={soundEnabled ? '关闭音效' : '开启音效'}
+            >
+              {soundEnabled ? <Volume2 className="w-4 h-4 text-amber-300" /> : <VolumeX className="w-4 h-4 opacity-60" />}
+            </button>
+
+            <a
+              href={guild.githubUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-[#2d180b]/80 text-[#f3dfb8] border border-[#c9922c]/35 hover:border-[#e6b85c] transition"
+            >
+              <Github className="w-3.5 h-3.5" />
+              GitHub Org
+            </a>
+          </div>
+        </div>
+
+        {/* Bottom Guild Status Ledger */}
+        <div className="mt-4 pt-3.5 border-t border-[#e6b85c]/20 grid grid-cols-2 sm:grid-cols-4 gap-3 text-center sm:text-left">
+          <div className="px-3 py-2 rounded-lg bg-[#241309]/55 border border-[#c9922c]/20">
+            <div className="text-[11px] text-[#d8be94]">活跃项目</div>
+            <div className="font-guild-mono text-lg font-bold text-[#fff4d6] mt-0.5">
+              {metrics.activeProjects}
+              <span className="text-xs font-normal text-[#c8aa7a] ml-1">/ {metrics.totalProjects}</span>
+            </div>
+          </div>
+          <div className="px-3 py-2 rounded-lg bg-[#241309]/55 border border-[#c9922c]/20">
+            <div className="text-[11px] text-[#d8be94]">正在招新</div>
+            <div className="font-guild-mono text-lg font-bold text-[#f8c164] mt-0.5">
+              {metrics.recruitingProjects}
+              <span className="text-xs font-normal text-[#c8aa7a] ml-1">个项目</span>
+            </div>
+          </div>
+          <div className="px-3 py-2 rounded-lg bg-[#241309]/55 border border-[#c9922c]/20">
+            <div className="text-[11px] text-[#d8be94]">可接取委托</div>
+            <div className="font-guild-mono text-lg font-bold text-[#8ce0a8] mt-0.5">
+              {metrics.availableQuests}
+              <span className="text-xs font-normal text-[#c8aa7a] ml-1">
+                ({metrics.goodFirstQuests} 新手)
+              </span>
+            </div>
+          </div>
+          <div className="px-3 py-2 rounded-lg bg-[#241309]/55 border border-[#c9922c]/20">
+            <div className="text-[11px] text-[#d8be94]">公会冒险者</div>
+            <div className="font-guild-mono text-lg font-bold text-[#fff4d6] mt-0.5">
+              {metrics.adventurers}
+              {pendingCount > 0 && (
+                <span className="text-[11px] font-sans font-semibold text-amber-300 ml-2">
+                  · 你已揭榜 {pendingCount}
+                </span>
+              )}
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+  )
+}

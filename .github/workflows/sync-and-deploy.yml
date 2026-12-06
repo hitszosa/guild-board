@@ -1,0 +1,71 @@
+name: Sync Guild Snapshot & Deploy
+
+on:
+  schedule:
+    # 每 2 小时自动同步一次 GitHub Org 与各仓库 TaskDock 快照
+    - cron: "0 */2 * * *"
+  push:
+    branches: ["main"]
+    paths:
+      - "projects.yml"
+      - "src/**"
+      - "scripts/**"
+      - "package.json"
+  repository_dispatch:
+    types: [taskdock-updated, org-sync]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages-guild-board"
+  cancel-in-progress: true
+
+jobs:
+  build-and-sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Sync GitHub Org & TaskDock snapshots
+        env:
+          # 如需更高配额或跨仓库读取，可在 Secrets 中配置 OSA_SYNC_TOKEN
+          GITHUB_TOKEN: ${{ secrets.OSA_SYNC_TOKEN || github.token }}
+        run: npm run sync
+
+      - name: Run sync tests
+        run: npm run test:sync
+
+      - name: Build static guild board
+        env:
+          VITE_BASE_PATH: "./"
+        run: npm run build
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build-and-sync
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

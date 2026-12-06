@@ -1,0 +1,138 @@
+# HITSZ Open Source Association (hitszosa) · 开源冒险者公会委托板配置
+# 90% 的项目信息由 GitHub Org API + TaskDock 自动发现与同步，
+# 此文件仅需维护极少数“社团元数据覆盖项”（置顶/隐藏、招新方向、联系方式、TaskDock 数据源）。
+
+schema: 1
+
+guild:
+  name: "HITSZ OSA 开源冒险者公会"
+  shortName: "HITSZ OSA"
+  tagline: "哈尔滨工业大学（深圳）开源技术协会 · 挑一张顺眼的委托单，从第一行 PR 开始你的开源冒险"
+  org: "hitszosa"
+  websiteUrl: "https://osa.moe"
+  githubUrl: "https://github.com/hitszosa"
+  # 如需在页面公开展示招新 QQ 群，将 showPublicGroup 改为 true 并填入真实群号即可
+  contact:
+    showPublicGroup: false
+    groupName: "HITSZ OSA 新人交流群"
+    groupNumber: ""
+    discussionsUrl: "https://github.com/hitszosa"
+  thresholds:
+    activeDays: 60
+    dormantDays: 180
+
+discovery:
+  autoDiscover: true
+  includeForks: false
+  includeArchived: false
+  excludeRepos:
+    - ".github"
+    - "core-meeting"
+    - "mirrors-news"
+    - "wanted"
+    - "stickers-next"
+    - "hitsz-services"
+    - "osa-guild-board"
+  autoProbeTaskDockBranch: "taskdock-data"
+  goodFirstLabels:
+    - "good first issue"
+    - "help wanted"
+    - "难度: 新手友好"
+    - "status: available"
+    - "documentation"
+
+# 为核心项目补充招新标签、分类与上手入口；接入 TaskDock 后只需补一行 taskdockUrl 或推送 taskdock-data 分支
+overrides:
+  - repo: "hitszosa/harborline"
+    displayName: "Harborline"
+    category: "云原生与基础设施"
+    pinned: true
+    recruiting: true
+    difficulty: "standard"
+    seekingRoles: ["Go 开发", "Kubernetes Operator", "网络与运维"]
+    quickstartUrl: "https://github.com/hitszosa/harborline#readme"
+
+  - repo: "hitszosa/mcpm"
+    displayName: "MCPM"
+    tagline: "Rust 编写的现代 MCP 工具链与包管理项目（协会近期高频推进中）"
+    category: "AI 与基础设施"
+    pinned: true
+    recruiting: true
+    difficulty: "standard"
+    seekingRoles: ["Rust CLI", "MCP 协议", "测试与文档"]
+    quickstartUrl: "https://github.com/hitszosa/mcpm#readme"
+
+  - repo: "hitszosa/wiki"
+    displayName: "HITSZ OSA Wiki"
+    tagline: "哈尔滨工业大学（深圳）开源技术协会百科与校园技术指南，最适合萌新提交第一个 PR！"
+    category: "文档与知识库"
+    pinned: true
+    recruiting: true
+    difficulty: "good-first"
+    seekingRoles: ["文档编辑", "新生指南补充", "图文排版"]
+    quickstartUrl: "https://osa.moe"
+
+  - repo: "hitszosa/universal-hit-thesis"
+    displayName: "HIT Typst 论文模板"
+    category: "校园学术工具"
+    pinned: true
+    recruiting: true
+    difficulty: "good-first"
+    seekingRoles: ["Typst 排版", "模板样式修复", "使用示例"]
+    quickstartUrl: "https://github.com/hitszosa/universal-hit-thesis#readme"
+
+  - repo: "hitszosa/Campus-Network-Login-Discovery"
+    displayName: "CNLD 校园网节点发现"
+    category: "网络与运维工具"
+    pinned: false
+    recruiting: true
+    difficulty: "standard"
+    seekingRoles: ["Go Agent", "网络探测", "部署脚本"]
+    quickstartUrl: "https://github.com/hitszosa/Campus-Network-Login-Discovery#readme"
+
+  - repo: "hitszosa/frontend"
+    displayName: "OSA 统一前端架构"
+    tagline: "HITSZ OSA 前端 Monorepo：统一官网、镜像站与社团 Web 应用基础设施"
+    category: "前端与架构"
+    pinned: false
+    recruiting: true
+    difficulty: "good-first"
+    seekingRoles: ["前端开发", "Nix 环境", "UI 交互"]
+    quickstartUrl: "https://github.com/hitszosa/frontend#readme"
+
+  - repo: "hitszosa/ui"
+    displayName: "OSA 共用 UI 组件库"
+    category: "前端与设计系统"
+    pinned: false
+    recruiting: true
+    difficulty: "good-first"
+    seekingRoles: ["Astro / 前端组件", "视觉资产", "设计规范"]
+    quickstartUrl: "https://github.com/hitszosa/ui#readme"
+
+  - repo: "hitszosa/awesome-hitsz"
+    displayName: "Awesome HITSZ"
+    category: "校园资源合集"
+    pinned: false
+    recruiting: false
+    difficulty: "good-first"
+    seekingRoles: ["课程资源整理", "实用脚本收录"]
+    quickstartUrl: "https://github.com/hitszosa/awesome-hitsz#readme"
+
+  - repo: "hitszosa/hitsz-osa-stickers"
+    displayName: "OSA 贴纸与周边设计"
+    category: "设计与创意"
+    pinned: false
+    recruiting: false
+    difficulty: "good-first"
+    seekingRoles: ["平面设计", "SVG 贴纸投稿"]
+    quickstartUrl: "https://github.com/hitszosa/hitsz-osa-stickers#readme"
+
+  - repo: "hitszosa/Mirrors"
+    displayName: "HITSZ 开源软件镜像站"
+    tagline: "校园开源镜像站配置与问题追踪仓库"
+    category: "运维与基础设施"
+    pinned: false
+    recruiting: false
+    difficulty: "standard"
+    seekingRoles: ["Linux 运维", "镜像同步配置"]
+    quickstartUrl: "https://github.com/hitszosa/Mirrors#readme"
