@@ -134,6 +134,84 @@ export function computeAdventurerBadges(adv) {
   return badges
 }
 
+const GENERIC_HEADING_RE = /^(?:安装|快速开始|参与建设|依赖|目录|许可|协议|致谢|install|installation|usage|getting started|contributing|license|gallery|table of contents|dependencies|naming convention)\b/i
+
+export function extractReadmeSummary(markdown) {
+  if (!markdown) return ''
+  const lines = String(markdown).replace(/\r\n/g, '\n').split('\n')
+  let inCodeFence = false
+  let seenH1 = false
+
+  for (const raw of lines) {
+    const line = raw.trim()
+    if (line.startsWith('```')) {
+      inCodeFence = !inCodeFence
+      continue
+    }
+    if (inCodeFence || !line) continue
+    if (/^<\/?(?:div|p|img|a|br|center|details|summary|table|tr|td|th|picture|source|h1)\b/i.test(line)) continue
+    if (/^<!--/.test(line) || /^[-*_]{3,}$/.test(line)) continue
+    if (/^!\[/.test(line) || /^\[!\[/.test(line)) continue
+    if (/^\[[^\]]+\]\([^)]+\)(?:\s*[·|•/]\s*\[[^\]]+\]\([^)]+\))+$/i.test(line)) continue
+    if (/^\|.*\|$/.test(line) || /^>/.test(line)) continue
+
+    if (/^#\s+/.test(line)) {
+      seenH1 = true
+      continue
+    }
+
+    const subHeading = line.match(/^#{2,3}\s+(.+)$/)
+    if (subHeading) {
+      const headingText = subHeading[1].trim()
+      if (seenH1 && !GENERIC_HEADING_RE.test(headingText) && headingText.length >= 10) {
+        return headingText.replace(/`([^`]+)`/g, '$1').slice(0, 160)
+      }
+      continue
+    }
+
+    if (/^[-*+]\s+/.test(line)) continue
+
+    const cleaned = line
+      .replace(/!\[[^\]]*\]\([^)]+\)/g, '')
+      .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+      .replace(/`([^`]+)`/g, '$1')
+      .replace(/[*_~]+/g, '')
+      .replace(/\s+/g, ' ')
+      .trim()
+
+    if (cleaned.length >= 8) {
+      return cleaned.slice(0, 160)
+    }
+  }
+
+  return ''
+}
+
+async function fetchText(url, headers = {}) {
+  const res = await fetch(url, { headers })
+  if (!res.ok) return null
+  return res.text()
+}
+
+async function tryFetchReadmeSummary(repoFullName, headers) {
+  const rawHeaders = { ...headers, Accept: 'application/vnd.github.raw' }
+  const candidates = [
+    `https://api.github.com/repos/${repoFullName}/contents/README-zh.md`,
+    `https://api.github.com/repos/${repoFullName}/contents/README.zh-CN.md`,
+    `https://api.github.com/repos/${repoFullName}/readme`,
+  ]
+  for (const url of candidates) {
+    try {
+      const md = await fetchText(url, rawHeaders)
+      const summary = extractReadmeSummary(md)
+      if (summary) return summary
+    } catch {
+      // ignore missing localized readme
+    }
+  }
+  return ''
+}
+
 async function fetchJson(url, headers = {}) {
   const res = await fetch(url, { headers })
   if (!res.ok) {
@@ -235,11 +313,12 @@ async function syncFromGitHub(cfg) {
     const displayName = ov.displayName || repo.name
     const activityStatus = classifyActivity(repo.pushed_at, repo.archived, thresholds)
 
-    const [tdResult, contributorsRaw, pullsRaw, releasesRaw] = await Promise.all([
+    const [tdResult, contributorsRaw, pullsRaw, releasesRaw, readmeSummary] = await Promise.all([
       tryFetchTaskDockSnapshot(fullName, ov, discovery.autoProbeTaskDockBranch || 'taskdock-data'),
       fetchJson(`https://api.github.com/repos/${fullName}/contributors?per_page=8`, headers).catch(() => []),
       fetchJson(`https://api.github.com/repos/${fullName}/pulls?state=closed&sort=updated&direction=desc&per_page=5`, headers).catch(() => []),
       fetchJson(`https://api.github.com/repos/${fullName}/releases?per_page=2`, headers).catch(() => []),
+      !ov.tagline && !repo.description ? tryFetchReadmeSummary(fullName, headers) : Promise.resolve(''),
     ])
 
     let repoQuests = []
@@ -369,7 +448,7 @@ async function syncFromGitHub(cfg) {
       name: repo.name,
       displayName,
       fullName,
-      description: ov.tagline || repo.description || '开源技术协会孵化项目，欢迎新同学一同共建。',
+      description: ov.tagline || repo.description || readmeSummary || '开源技术协会项目，欢迎查看仓库 README 了解详情。',
       url: repo.html_url,
       homepageUrl: ov.quickstartUrl || repo.homepage || repo.html_url,
       category: ov.category || '开源项目',

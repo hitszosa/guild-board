@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "mode": "live",
-  "generatedAt": "2026-12-06T13:36:32.171Z",
+  "generatedAt": "2026-12-06T14:13:44.966Z",
   "guild": {
     "name": "HITSZ OSA 开源项目看板",
     "shortName": "HITSZ OSA",
@@ -78,12 +78,12 @@
     {
       "id": "hitszosa/mcpm",
       "name": "mcpm",
-      "displayName": "MCPM",
+      "displayName": "mcpm",
       "fullName": "hitszosa/mcpm",
-      "description": "Rust 编写的现代 MCP 工具链与包管理项目（协会近期高频推进中）",
+      "description": "mc package manager — 命令行 / TUI Minecraft 服务器与 Mod 管理工具",
       "url": "https://github.com/hitszosa/mcpm",
-      "homepageUrl": "https://github.com/hitszosa/mcpm#readme",
-      "category": "AI 与基础设施",
+      "homepageUrl": "https://github.com/hitszosa/mcpm/blob/main/README-zh.md",
+      "category": "CLI / TUI 工具",
       "techStack": [
         "Rust"
       ],
@@ -96,9 +96,9 @@
       "recruiting": true,
       "difficulty": "standard",
       "seekingRoles": [
-        "Rust CLI",
-        "MCP 协议",
-        "测试与文档"
+        "Rust CLI / TUI",
+        "Minecraft 服务端管理",
+        "Mod 依赖分析"
       ],
       "joinChannel": null,
       "maintainers": [
@@ -129,9 +129,9 @@
       "name": "wiki",
       "displayName": "HITSZ OSA Wiki",
       "fullName": "hitszosa/wiki",
-      "description": "哈尔滨工业大学（深圳）开源技术协会百科与校园技术指南，最适合萌新提交第一个 PR！",
+      "description": "Repository of HITSZ OSA Wiki",
       "url": "https://github.com/hitszosa/wiki",
-      "homepageUrl": "https://osa.moe",
+      "homepageUrl": "https://wiki.hitsz.org",
       "category": "文档与知识库",
       "techStack": [
         "hit",
@@ -276,11 +276,11 @@
     {
       "id": "hitszosa/frontend",
       "name": "frontend",
-      "displayName": "OSA 统一前端架构",
+      "displayName": "HITSZ OSA Frontend",
       "fullName": "hitszosa/frontend",
-      "description": "HITSZ OSA 前端 Monorepo：统一官网、镜像站与社团 Web 应用基础设施",
+      "description": "Monorepo of our frontend.",
       "url": "https://github.com/hitszosa/frontend",
-      "homepageUrl": "https://github.com/hitszosa/frontend#readme",
+      "homepageUrl": "https://www.osa.moe",
       "category": "前端与架构",
       "techStack": [
         "Nix"
@@ -294,9 +294,9 @@
       "recruiting": true,
       "difficulty": "good-first",
       "seekingRoles": [
-        "前端开发",
-        "Nix 环境",
-        "UI 交互"
+        "Astro 前端",
+        "Tailwind / UI",
+        "内容维护"
       ],
       "joinChannel": null,
       "maintainers": [
@@ -325,7 +325,7 @@
     {
       "id": "hitszosa/ui",
       "name": "ui",
-      "displayName": "OSA 共用 UI 组件库",
+      "displayName": "@hitszosa/ui",
       "fullName": "hitszosa/ui",
       "description": "前端共用ui组件、资产",
       "url": "https://github.com/hitszosa/ui",
@@ -343,9 +343,9 @@
       "recruiting": true,
       "difficulty": "good-first",
       "seekingRoles": [
-        "Astro / 前端组件",
+        "Astro 组件",
         "视觉资产",
-        "设计规范"
+        "主题样式"
       ],
       "joinChannel": null,
       "maintainers": [
@@ -418,9 +418,9 @@
     {
       "id": "hitszosa/hitsz-osa-stickers",
       "name": "hitsz-osa-stickers",
-      "displayName": "OSA 贴纸与周边设计",
+      "displayName": "HITSZ OSA Stickers",
       "fullName": "hitszosa/hitsz-osa-stickers",
-      "description": "开源技术协会孵化项目，欢迎新同学一同共建。",
+      "description": "e.g.: [gumball-and-darwin]-square-89.png means a square sticker named 'Gumball and Darwin' of 8.9 centimetres.",
       "url": "https://github.com/hitszosa/hitsz-osa-stickers",
       "homepageUrl": "https://github.com/hitszosa/hitsz-osa-stickers#readme",
       "category": "设计与创意",
@@ -519,9 +519,9 @@
       "name": "Mirrors",
       "displayName": "HITSZ 开源软件镜像站",
       "fullName": "hitszosa/Mirrors",
-      "description": "校园开源镜像站配置与问题追踪仓库",
+      "description": "HITSZ 开源软件镜像站问题追踪仓库",
       "url": "https://github.com/hitszosa/Mirrors",
-      "homepageUrl": "https://github.com/hitszosa/Mirrors#readme",
+      "homepageUrl": "https://mirrors.osa.moe",
       "category": "运维与基础设施",
       "techStack": [],
       "stars": 12,
@@ -556,7 +556,7 @@
       "number": 42,
       "repo": "hitszosa/mcpm",
       "repoShort": "mcpm",
-      "projectName": "MCPM",
+      "projectName": "mcpm",
       "source": "github-issue",
       "kind": "task",
       "title": "Velocity服务器集群的管理",
@@ -628,7 +628,7 @@
       "number": 37,
       "repo": "hitszosa/mcpm",
       "repoShort": "mcpm",
-      "projectName": "MCPM",
+      "projectName": "mcpm",
       "source": "github-issue",
       "kind": "task",
       "title": "feat: mcpm-web 和 mcpm-desktop",
@@ -736,7 +736,7 @@
       "number": 2,
       "repo": "hitszosa/mcpm",
       "repoShort": "mcpm",
-      "projectName": "MCPM",
+      "projectName": "mcpm",
       "source": "github-issue",
       "kind": "task",
       "title": "mod info / mod deps：让 --parallelism 支持多个独立文件输入",
@@ -841,7 +841,7 @@
       "number": 8,
       "repo": "hitszosa/hitsz-osa-stickers",
       "repoShort": "hitsz-osa-stickers",
-      "projectName": "OSA 贴纸与周边设计",
+      "projectName": "HITSZ OSA Stickers",
       "source": "github-issue",
       "kind": "task",
       "title": "README 图片 404",
@@ -1164,10 +1164,10 @@
       "commits": 364,
       "mergedPrs": 5,
       "projects": [
-        "MCPM"
+        "mcpm"
       ],
       "maintains": [
-        "MCPM"
+        "mcpm"
       ],
       "badges": [
         "first-merge",
@@ -1183,12 +1183,12 @@
       "mergedPrs": 4,
       "projects": [
         "HITSZ OSA Wiki",
-        "OSA 贴纸与周边设计",
+        "HITSZ OSA Stickers",
         "weekly"
       ],
       "maintains": [
         "HITSZ OSA Wiki",
-        "OSA 贴纸与周边设计",
+        "HITSZ OSA Stickers",
         "weekly"
       ],
       "badges": [
@@ -1224,7 +1224,7 @@
       "mergedPrs": 0,
       "projects": [
         "HITSZ OSA Wiki",
-        "OSA 统一前端架构",
+        "HITSZ OSA Frontend",
         "HIT Typst 论文模板",
         "Awesome HITSZ",
         "weekly"
@@ -1248,13 +1248,13 @@
       "commits": 74,
       "mergedPrs": 3,
       "projects": [
-        "OSA 统一前端架构",
+        "HITSZ OSA Frontend",
         "HIT Typst 论文模板",
-        "OSA 共用 UI 组件库"
+        "@hitszosa/ui"
       ],
       "maintains": [
-        "OSA 统一前端架构",
-        "OSA 共用 UI 组件库"
+        "HITSZ OSA Frontend",
+        "@hitszosa/ui"
       ],
       "badges": [
         "first-merge",
@@ -1272,12 +1272,12 @@
       "projects": [
         "HITSZ OSA Wiki",
         "HIT Typst 论文模板",
-        "OSA 贴纸与周边设计",
+        "HITSZ OSA Stickers",
         "weekly"
       ],
       "maintains": [
         "HITSZ OSA Wiki",
-        "OSA 贴纸与周边设计"
+        "HITSZ OSA Stickers"
       ],
       "badges": [
         "first-merge",
@@ -1293,11 +1293,11 @@
       "commits": 58,
       "mergedPrs": 0,
       "projects": [
-        "OSA 统一前端架构",
+        "HITSZ OSA Frontend",
         "Awesome HITSZ"
       ],
       "maintains": [
-        "OSA 统一前端架构",
+        "HITSZ OSA Frontend",
         "Awesome HITSZ"
       ],
       "badges": [
@@ -1315,7 +1315,7 @@
       "mergedPrs": 5,
       "projects": [
         "CNLD 校园网节点发现",
-        "OSA 统一前端架构"
+        "HITSZ OSA Frontend"
       ],
       "maintains": [
         "CNLD 校园网节点发现"
@@ -1381,7 +1381,7 @@
       "commits": 2,
       "mergedPrs": 1,
       "projects": [
-        "OSA 统一前端架构"
+        "HITSZ OSA Frontend"
       ],
       "maintains": [],
       "badges": [
@@ -1423,7 +1423,7 @@
       "commits": 5,
       "mergedPrs": 0,
       "projects": [
-        "OSA 统一前端架构"
+        "HITSZ OSA Frontend"
       ],
       "maintains": [],
       "badges": [
@@ -1437,10 +1437,10 @@
       "commits": 3,
       "mergedPrs": 0,
       "projects": [
-        "MCPM"
+        "mcpm"
       ],
       "maintains": [
-        "MCPM"
+        "mcpm"
       ],
       "badges": [
         "quest-mentor"
@@ -1453,7 +1453,7 @@
       "commits": 2,
       "mergedPrs": 0,
       "projects": [
-        "MCPM"
+        "mcpm"
       ],
       "maintains": [],
       "badges": []
@@ -1476,7 +1476,7 @@
       "id": "pr-hitszosa/mcpm#41",
       "type": "pr-merged",
       "repo": "hitszosa/mcpm",
-      "projectName": "MCPM",
+      "projectName": "mcpm",
       "title": "feat(node): add Velocity proxy node workspace, multi-profile shim, and CLI support",
       "url": "https://github.com/hitszosa/mcpm/pull/41",
       "actor": {
@@ -1490,7 +1490,7 @@
       "id": "pr-hitszosa/mcpm#40",
       "type": "pr-merged",
       "repo": "hitszosa/mcpm",
-      "projectName": "MCPM",
+      "projectName": "mcpm",
       "title": "refactor(kacco): rename backend crates to kacco/kaccod and decouple from mcpm",
       "url": "https://github.com/hitszosa/mcpm/pull/40",
       "actor": {
@@ -1504,7 +1504,7 @@
       "id": "rel-hitszosa/mcpm@v0.1.5",
       "type": "release",
       "repo": "hitszosa/mcpm",
-      "projectName": "MCPM",
+      "projectName": "mcpm",
       "title": "v0.1.5",
       "tag": "v0.1.5",
       "url": "https://github.com/hitszosa/mcpm/releases/tag/v0.1.5",
@@ -1519,7 +1519,7 @@
       "id": "pr-hitszosa/mcpm#39",
       "type": "pr-merged",
       "repo": "hitszosa/mcpm",
-      "projectName": "MCPM",
+      "projectName": "mcpm",
       "title": "feat: unified mirrors v2, rich broadcast, JVM tuning import refactor, and v0.1.5",
       "url": "https://github.com/hitszosa/mcpm/pull/39",
       "actor": {
@@ -1533,7 +1533,7 @@
       "id": "pr-hitszosa/mcpm#38",
       "type": "pr-merged",
       "repo": "hitszosa/mcpm",
-      "projectName": "MCPM",
+      "projectName": "mcpm",
       "title": "feat(mods): 完善 Mod 命令族生命周期、依赖检查/依赖图、CLI 契约与全命令富文本帮助",
       "url": "https://github.com/hitszosa/mcpm/pull/38",
       "actor": {
@@ -1547,7 +1547,7 @@
       "id": "rel-hitszosa/mcpm@v0.1.4",
       "type": "release",
       "repo": "hitszosa/mcpm",
-      "projectName": "MCPM",
+      "projectName": "mcpm",
       "title": "v0.1.4",
       "tag": "v0.1.4",
       "url": "https://github.com/hitszosa/mcpm/releases/tag/v0.1.4",
@@ -1562,7 +1562,7 @@
       "id": "pr-hitszosa/mcpm#36",
       "type": "pr-merged",
       "repo": "hitszosa/mcpm",
-      "projectName": "MCPM",
+      "projectName": "mcpm",
       "title": "ci(release): 改为发布草稿 Release 并默认预勾选 v0.* Pre-release",
       "url": "https://github.com/hitszosa/mcpm/pull/36",
       "actor": {
@@ -1646,7 +1646,7 @@
       "id": "pr-hitszosa/frontend#19",
       "type": "pr-merged",
       "repo": "hitszosa/frontend",
-      "projectName": "OSA 统一前端架构",
+      "projectName": "HITSZ OSA Frontend",
       "title": "feat(landing): 统一 Linux101 系列课次、录播与首页展示",
       "url": "https://github.com/hitszosa/frontend/pull/19",
       "actor": {
@@ -1660,7 +1660,7 @@
       "id": "pr-hitszosa/frontend#18",
       "type": "pr-merged",
       "repo": "hitszosa/frontend",
-      "projectName": "OSA 统一前端架构",
+      "projectName": "HITSZ OSA Frontend",
       "title": "feat(landing): add series activities and grouped updates",
       "url": "https://github.com/hitszosa/frontend/pull/18",
       "actor": {

@@ -8,6 +8,7 @@ import {
   buildDemoSnapshot,
   classifyActivity,
   computeAdventurerBadges,
+  extractReadmeSummary,
   normalizeGitHubIssue,
   normalizeTaskDockTask,
 } from './sync-org.mjs'
@@ -77,6 +78,21 @@ test('normalizeTaskDockTask and normalizeGitHubIssue produce unified quest schem
 test('computeAdventurerBadges awards badges accurately', () => {
   const badges = computeAdventurerBadges({ commits: 50, mergedPrs: 12, projects: ['A', 'B'], maintains: ['A'] })
   assert.deepEqual(badges, ['first-merge', 'cross-repo', 'quest-mentor', 'core-builder'])
+})
+
+test('extractReadmeSummary extracts subtitle or first paragraph and skips badges/HTML', () => {
+  const md = [
+    '<div align="center">',
+    '# mcpm',
+    '### mc package manager — 命令行 / TUI Minecraft 服务器与 Mod 管理工具',
+    '[![CI](https://example.com/ci.svg)](https://example.com)',
+    '[English](./README.md) · [安装](#安装)',
+    '</div>',
+  ].join('\n')
+  assert.equal(extractReadmeSummary(md), 'mc package manager — 命令行 / TUI Minecraft 服务器与 Mod 管理工具')
+
+  const prose = '# @hitszosa/ui\n\n面向 Astro 的 HITSZ OSA [共享 UI 包](https://osa.moe)。\n\n## 安装\n'
+  assert.equal(extractReadmeSummary(prose), '面向 Astro 的 HITSZ OSA 共享 UI 包。')
 })
 
 test('buildDemoSnapshot returns valid metrics and rich guild dataset', () => {
