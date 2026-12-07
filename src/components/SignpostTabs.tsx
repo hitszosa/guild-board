@@ -17,7 +17,7 @@ const TABS: Array<{
 }> = [
   { id: 'projects', label: '项目列表', subtitle: '浏览协会开源项目', icon: Compass },
   { id: 'quests', label: '任务广场', subtitle: '跨项目认领开放 Issue', icon: ScrollText },
-  { id: 'heroes', label: '贡献者 & 动态', subtitle: '维护者名录与近期进展', icon: Trophy },
+  { id: 'heroes', label: '贡献者 & 动态', subtitle: '等级榜与近期进展', icon: Trophy },
 ]
 
 export function SignpostTabs({

@@ -3,6 +3,7 @@ import { AnimatePresence, MotionConfig } from 'motion/react'
 import { Filter, RefreshCw, Search, Sparkles } from 'lucide-react'
 import type {
   DifficultyLevel,
+  GuildAdventurer,
   GuildProject,
   GuildQuest,
   GuildTab,
@@ -27,6 +28,7 @@ import { HeroesAndChronicle } from './components/HeroesAndChronicle'
 import { ProjectDetailModal } from './components/ProjectDetailModal'
 import { QuestDetailModal } from './components/QuestDetailModal'
 import { NewcomerScrollModal } from './components/NewcomerScrollModal'
+import { ContributorProfileModal } from './components/ContributorProfileModal'
 
 export function App() {
   const [snapshot, setSnapshot] = useState<OrgSnapshot | null>(null)
@@ -50,6 +52,7 @@ export function App() {
   // Modals & Local claims
   const [selectedProjectId, setSelectedProjectId] = useState<string | null>(null)
   const [selectedQuestId, setSelectedQuestId] = useState<string | null>(null)
+  const [selectedAdventurer, setSelectedAdventurer] = useState<GuildAdventurer | null>(null)
   const [showGuide, setShowGuide] = useState(false)
   const [pendingClaims, setPendingClaims] = useState<Record<string, LocalPendingClaim>>(() =>
     loadPendingClaims(),
@@ -379,7 +382,7 @@ export function App() {
                   />
 
                   {/* Search & Filter Wooden Tray (for Projects & Quests tabs) */}
-                  {activeTab !== 'heroes' && (
+                  {(activeTab === 'projects' || activeTab === 'quests') && (
                     <div className="mb-7 p-3.5 rounded-xl bg-[#27150a]/55 border border-[#e6b85c]/22 backdrop-blur-[2px] flex flex-col md:flex-row md:items-center justify-between gap-3">
                       {/* Search parchment box */}
                       <div className="relative flex-1 max-w-md">
@@ -537,6 +540,10 @@ export function App() {
                     <HeroesAndChronicle
                       adventurers={snapshot.adventurers}
                       chronicle={snapshot.chronicle}
+                      onSelectAdventurer={(adv) => {
+                        playPaperLift(soundEnabled)
+                        setSelectedAdventurer(adv)
+                      }}
                     />
                   )}
                 </div>
@@ -594,6 +601,16 @@ export function App() {
                   onClaimLocal={handleClaimLocal}
                   onReleaseLocal={handleReleaseLocal}
                   onQuestLiveUpdate={handleQuestLiveUpdate}
+                />
+              )}
+            </AnimatePresence>
+
+            <AnimatePresence>
+              {selectedAdventurer && (
+                <ContributorProfileModal
+                  key={selectedAdventurer.login}
+                  adventurer={selectedAdventurer}
+                  onClose={() => setSelectedAdventurer(null)}
                 />
               )}
             </AnimatePresence>
