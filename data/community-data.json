@@ -1,0 +1,262 @@
+{
+  "schema": 1,
+  "generatedAt": "2026-12-09T11:08:29Z",
+  "project": {
+    "name": "OSA 开源项目看板",
+    "tagline": {
+      "zh-CN": "HITSZ OSA 开源项目发现与任务认领看板",
+      "en": "HITSZ OSA open-source project discovery and task-claiming dashboard"
+    },
+    "locale": "zh-CN",
+    "accentColor": "#2563EB",
+    "basePath": "/guild-board/",
+    "logo": null,
+    "repos": [
+      "hitszosa/guild-board"
+    ],
+    "primaryRepo": "hitszosa/guild-board",
+    "links": {
+      "docs": "https://github.com/hitszosa/guild-board#readme",
+      "discussions": "https://github.com/hitszosa/guild-board/issues",
+      "releases": "https://github.com/hitszosa/guild-board/releases"
+    }
+  },
+  "governance": {
+    "claimCommands": [
+      "/认领",
+      "/领",
+      "/claim"
+    ],
+    "unclaimCommands": [
+      "/unclaim",
+      "/取消认领",
+      "/释放",
+      "/放弃"
+    ],
+    "remindAfterDays": 7,
+    "releaseAfterDays": 10,
+    "labels": {
+      "available": [
+        "status: available",
+        "状态: 可认领",
+        "help wanted",
+        "good first issue"
+      ],
+      "claimed": [
+        "status: claimed",
+        "状态: 开发中"
+      ],
+      "blocked": [
+        "status: blocked",
+        "status: discussing",
+        "状态: 阻塞",
+        "状态: 待讨论"
+      ],
+      "goodFirst": [
+        "good first issue",
+        "难度: 新手友好"
+      ],
+      "advanced": [
+        "difficulty: advanced",
+        "难度: 进阶"
+      ],
+      "bug": [
+        "bug"
+      ],
+      "ignore": [
+        "duplicate",
+        "invalid",
+        "wontfix"
+      ]
+    },
+    "bugTriage": {
+      "enabled": false,
+      "triggerLabels": [
+        "bug"
+      ],
+      "triageCommands": [
+        "/triage",
+        "/转任务"
+      ],
+      "targetLabel": "status: available",
+      "includeInPortal": true
+    },
+    "prGuard": {
+      "enabled": true,
+      "mode": "warn",
+      "autoClose": false,
+      "exemptMaintainers": true,
+      "exemptLabels": [
+        "guard: exempt",
+        "bypass-guard"
+      ],
+      "exemptBots": [
+        "dependabot[bot]",
+        "renovate[bot]",
+        "github-actions[bot]"
+      ],
+      "smallDocsExempt": {
+        "enabled": true,
+        "paths": [
+          "*.md",
+          "docs/**",
+          "LICENSE",
+          ".github/ISSUE_TEMPLATE/**"
+        ],
+        "maxFiles": 3,
+        "maxLines": 60
+      },
+      "claim": {
+        "enabled": true,
+        "requireLinkedIssue": true,
+        "allowNonClosingRefs": false,
+        "allowCommentGrace": true
+      },
+      "scope": {
+        "enabled": true,
+        "allowCompanionTests": true,
+        "allowCompanionDocs": true,
+        "maxChangedFiles": 30,
+        "driftWarnThreshold": 3,
+        "highRiskPaths": [
+          ".github/workflows/**",
+          "package-lock.json",
+          "pnpm-lock.yaml",
+          "yarn.lock",
+          "poetry.lock",
+          "Cargo.lock",
+          "gradle/libs.versions.toml",
+          "taskdock.yml",
+          "VOUCHED.td",
+          ".github/VOUCHED.td",
+          "CODEOWNERS",
+          "AGENTS.md",
+          "engine/pii_guard.py",
+          "scripts/verify_no_pii.py"
+        ]
+      },
+      "verification": {
+        "enabled": true,
+        "minEvidenceLength": 20,
+        "requireCheckedBoxes": false
+      },
+      "vouch": {
+        "enabled": false,
+        "file": ".github/VOUCHED.td",
+        "unvouchedPolicy": "require-claim",
+        "denouncedPolicy": "block"
+      }
+    },
+    "taskLint": {
+      "enabled": true,
+      "mode": "warn",
+      "lintLabels": [
+        "status: available",
+        "状态: 可认领"
+      ],
+      "checkEntryPaths": true,
+      "allowNewMarker": "(new)",
+      "maxGoodFirstEntries": 5
+    }
+  },
+  "agent": {
+    "guideFiles": [
+      "AGENTS.md",
+      "README.md"
+    ],
+    "issueTemplate": ".github/ISSUE_TEMPLATE/taskdock-task.yml",
+    "prTemplate": ".github/pull_request_template.md",
+    "defaultVerifyCmd": "npm run test:sync && npm run build"
+  },
+  "metrics": {
+    "totalTasks": 0,
+    "available": 0,
+    "claimed": 0,
+    "blocked": 0,
+    "done": 0,
+    "contributors": 1
+  },
+  "tracks": [
+    {
+      "key": "frontend",
+      "label": {
+        "zh-CN": "前端与交互",
+        "en": "Frontend & UI"
+      },
+      "description": {
+        "zh-CN": "React 看板界面、木板卡片动效、筛选与主题体验",
+        "en": "React dashboard UI, noticeboard animations, filtering, and themes"
+      },
+      "total": 0,
+      "available": 0,
+      "claimed": 0,
+      "done": 0
+    },
+    {
+      "key": "sync",
+      "label": {
+        "zh-CN": "同步引擎与数据源",
+        "en": "Sync Engine & Sources"
+      },
+      "description": {
+        "zh-CN": "GitHub Org / TaskDock / 多源同步脚本与实时状态校验",
+        "en": "GitHub Org, TaskDock, multi-source sync scripts and live freshness checks"
+      },
+      "total": 0,
+      "available": 0,
+      "claimed": 0,
+      "done": 0
+    },
+    {
+      "key": "docs",
+      "label": {
+        "zh-CN": "文档与配置",
+        "en": "Docs & Config"
+      },
+      "description": {
+        "zh-CN": "项目文档、新人上手指南与协会项目元数据维护",
+        "en": "Documentation, onboarding guides, and project metadata"
+      },
+      "total": 0,
+      "available": 0,
+      "claimed": 0,
+      "done": 0
+    }
+  ],
+  "stages": [
+    {
+      "id": "v0-1",
+      "tag": "v0.1",
+      "title": {
+        "zh-CN": "OSA 项目发现与任务认领门户",
+        "en": "OSA Project Discovery & Task Portal"
+      },
+      "description": {
+        "zh-CN": "零服务器 GitHub Org + TaskDock 聚合看板、6 阶贡献者印章与多源同步演进",
+        "en": "Zero-server GitHub Org + TaskDock portal, contributor ranks, and multi-source sync"
+      },
+      "status": "active",
+      "tracks": [
+        "docs",
+        "frontend",
+        "sync"
+      ],
+      "done": 0,
+      "total": 0
+    }
+  ],
+  "tasks": [],
+  "contributors": [
+    {
+      "login": "kajimi16",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/186387389?v=4",
+      "url": "https://github.com/kajimi16",
+      "commits": 12,
+      "mergedPrs": 1,
+      "tracks": [],
+      "badges": [
+        "first-merge"
+      ]
+    }
+  ]
+}
