@@ -1,0 +1,38 @@
+name: "[Task] Community Task"
+description: "Create a structured AI-friendly community task tracked by TaskDock"
+title: "[Task] "
+labels: ["status: available"]
+body:
+  - type: dropdown
+    id: track
+    attributes:
+      label: Track / 所属赛道
+      description: "Synced from tracks in taskdock.yml"
+      options:
+        - "track: frontend"
+        - "track: sync"
+        - "track: docs"
+    validations:
+      required: false
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+      description: "Clear objective and acceptance criteria"
+      value: |
+        ### Goal
+        Describe what should be implemented or fixed.
+
+        ### Entry Files
+        - path/to/file
+
+        ### Checklist
+        - [ ] Implement the change
+        - [ ] Add or update tests
+
+        ### Verify Command
+        ```sh
+        npm run test:sync && npm run build
+        ```
+    validations:
+      required: true

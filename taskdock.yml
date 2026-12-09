@@ -1,0 +1,128 @@
+schema: 1
+
+mode: headless
+
+snapshot:
+  outputPath: data/community-data.json
+  branch: taskdock-data
+  publicUrl: "https://raw.githubusercontent.com/hitszosa/guild-board/taskdock-data/data/community-data.json"
+
+project:
+  name: "OSA 开源项目看板"
+  tagline:
+    zh-CN: "HITSZ OSA 开源项目发现与任务认领看板"
+    en: "HITSZ OSA open-source project discovery and task-claiming dashboard"
+  locale: zh-CN
+  repos:
+    - hitszosa/guild-board
+  links:
+    docs: https://github.com/hitszosa/guild-board#readme
+    discussions: https://github.com/hitszosa/guild-board/issues
+    releases: https://github.com/hitszosa/guild-board/releases
+
+governance:
+  claimCommands:
+    - /认领
+    - /领
+    - /claim
+  unclaimCommands:
+    - /unclaim
+    - /取消认领
+    - /释放
+    - /放弃
+  remindAfterDays: 7
+  releaseAfterDays: 10
+  labels:
+    available:
+      - "status: available"
+      - "状态: 可认领"
+      - "help wanted"
+      - "good first issue"
+    claimed:
+      - "status: claimed"
+      - "状态: 开发中"
+    blocked:
+      - "status: blocked"
+      - "status: discussing"
+      - "状态: 阻塞"
+      - "状态: 待讨论"
+    goodFirst:
+      - "good first issue"
+      - "难度: 新手友好"
+    advanced:
+      - "difficulty: advanced"
+      - "难度: 进阶"
+    bug:
+      - "bug"
+  prGuard:
+    enabled: true
+    mode: warn
+    autoClose: false
+    exemptMaintainers: true
+  taskLint:
+    enabled: true
+    mode: warn
+    checkEntryPaths: true
+    allowNewMarker: "(new)"
+
+agent:
+  guideFiles:
+    - AGENTS.md
+    - README.md
+  prTemplate: .github/pull_request_template.md
+  defaultVerifyCmd: "npm run test:sync && npm run build"
+
+tracks:
+  - key: frontend
+    label:
+      zh-CN: "前端与交互"
+      en: "Frontend & UI"
+    description:
+      zh-CN: "React 看板界面、木板卡片动效、筛选与主题体验"
+      en: "React dashboard UI, noticeboard animations, filtering, and themes"
+    labels:
+      - "track: frontend"
+    keywords:
+      - "src/"
+      - "index.html"
+  - key: sync
+    label:
+      zh-CN: "同步引擎与数据源"
+      en: "Sync Engine & Sources"
+    description:
+      zh-CN: "GitHub Org / TaskDock / 多源同步脚本与实时状态校验"
+      en: "GitHub Org, TaskDock, multi-source sync scripts and live freshness checks"
+    labels:
+      - "track: sync"
+    keywords:
+      - "scripts/"
+      - "projects.yml"
+      - "src/services/"
+  - key: docs
+    label:
+      zh-CN: "文档与配置"
+      en: "Docs & Config"
+    description:
+      zh-CN: "项目文档、新人上手指南与协会项目元数据维护"
+      en: "Documentation, onboarding guides, and project metadata"
+    labels:
+      - "track: docs"
+    keywords:
+      - "README.md"
+      - "AGENTS.md"
+      - "projects.yml"
+
+roadmap:
+  - id: v0-1
+    tag: v0.1
+    title:
+      zh-CN: "OSA 项目发现与任务认领门户"
+      en: "OSA Project Discovery & Task Portal"
+    description:
+      zh-CN: "零服务器 GitHub Org + TaskDock 聚合看板、6 阶贡献者印章与多源同步演进"
+      en: "Zero-server GitHub Org + TaskDock portal, contributor ranks, and multi-source sync"
+    status: active
+    tracks:
+      - frontend
+      - sync
+      - docs

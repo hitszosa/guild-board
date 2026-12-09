@@ -1,0 +1,27 @@
+name: TaskDock Headless Snapshot
+
+on:
+  issues:
+    types: [ opened, edited, closed, reopened, labeled, unlabeled, assigned, unassigned ]
+  schedule:
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: read
+  pull-requests: read
+
+concurrency:
+  group: taskdock-snapshot-${{ github.repository }}
+  cancel-in-progress: false
+
+jobs:
+  snapshot:
+    uses: hitszosa/taskdock/.github/workflows/reusable-snapshot.yml@v0.3
+    with:
+      taskdock_ref: v0.3
+      output: branch
+      output_path: data/community-data.json
+      branch: taskdock-data
+    secrets: inherit
