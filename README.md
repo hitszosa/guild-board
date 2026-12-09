@@ -1,9 +1,9 @@
-# HITSZ OSA 开源项目看板 (`osa-guild-board`)
+# HITSZ OSA 开源项目看板 (`hitszosa/guild-board`)
 
 > 面向 **HITSZ Open Source Association ([`hitszosa`](https://github.com/hitszosa))** 的开源项目发现与任务认领看板。  
-> 以 **TaskDock** 作为底层任务引擎、以 **GitHub Organization** 作为唯一数据源——**零服务器、低人工维护、换届不荒废**。
+> 以 **TaskDock** 作为底层任务引擎、以 **GitHub Organization** 作为数据源——**零服务器、低人工维护、换届不荒废**。
 >
-> **在线体验**：https://kajimi16.github.io/osa-guild-board/
+> **在线体验**：https://hitszosa.github.io/guild-board/
 
 ## 核心特性
 
@@ -14,11 +14,11 @@
 - **三大功能视图**
   1. **项目列表**：展示全协会公开项目、活跃度、招募方向、技术栈、TaskDock 接入标识与维护者，点击展开项目详情与开放任务
   2. **任务广场**：跨项目聚合所有 TaskDock 标准化任务与普通仓库的 `good first issue`，按项目/难度/状态筛选
-  3. **贡献者 & 动态**：全协会维护者与贡献者名录 + 最新合入 PR / Release 近期动态
+  3. **贡献者 & 动态**：全协会维护者与贡献者名录（含 6 阶 OSA 印章等级与个人贡献档案）+ 最新合入 PR / Release 近期动态
 - **极低维护成本（防荒废架构）**
   - 90% 数据由 [`scripts/sync-org.mjs`](./scripts/sync-org.mjs) 通过 GitHub API + 自动探测仓库 `taskdock-data` 分支拉取
   - 仅需维护一份极简 [`projects.yml`](./projects.yml) 覆盖置顶/隐藏、招新角色、负责人与交流群开关
-  - 已内置 [`.github/workflows/sync-and-deploy.yml`](./.github/workflows/sync-and-deploy.yml)，每 2 小时自动同步并部署到 GitHub Pages（同样兼容 Cloudflare Pages）
+  - 已内置 [`.github/workflows/sync-and-deploy.yml`](./.github/workflows/sync-and-deploy.yml)，每 30 分钟自动同步并部署到 GitHub Pages（同样兼容 Cloudflare Pages）
   - 前端数据访问通过 [`src/services/dataProvider.ts`](./src/services/dataProvider.ts) 抽象，二期可无缝切换至 Serverless API / GitHub OAuth
 
 ## 本地快速启动

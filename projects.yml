@@ -32,7 +32,6 @@ discovery:
     - "wanted"
     - "stickers-next"
     - "hitsz-services"
-    - "osa-guild-board"
   autoProbeTaskDockBranch: "taskdock-data"
   goodFirstLabels:
     - "good first issue"
@@ -41,6 +40,15 @@ discovery:
 # 为核心项目补充分类、招募方向或上手入口；
 # 简介默认优先读 GitHub 仓库 Description -> 仓库 README 摘要，只有显式写了 tagline 才会手动覆盖。
 overrides:
+  - repo: "hitszosa/guild-board"
+    displayName: "OSA 开源项目看板"
+    category: "社区基础设施"
+    pinned: true
+    recruiting: true
+    difficulty: "good-first"
+    seekingRoles: ["React / TypeScript", "UI 交互设计", "多源同步引擎"]
+    quickstartUrl: "https://hitszosa.github.io/guild-board/"
+
   - repo: "hitszosa/taskdock"
     displayName: "TaskDock"
     category: "开发者工具"

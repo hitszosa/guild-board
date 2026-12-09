@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "mode": "live",
-  "generatedAt": "2026-12-06T18:24:42.859Z",
+  "generatedAt": "2026-12-09T10:58:00.537Z",
   "guild": {
     "name": "HITSZ OSA 开源项目看板",
     "shortName": "HITSZ OSA",
@@ -29,8 +29,7 @@
       "mirrors-news",
       "wanted",
       "stickers-next",
-      "hitsz-services",
-      "osa-guild-board"
+      "hitsz-services"
     ],
     "goodFirstLabels": [
       "good first issue",
@@ -38,16 +37,161 @@
     ]
   },
   "metrics": {
-    "totalProjects": 12,
-    "activeProjects": 6,
-    "recruitingProjects": 8,
+    "totalProjects": 13,
+    "activeProjects": 7,
+    "recruitingProjects": 9,
     "taskdockProjects": 1,
-    "availableQuests": 15,
+    "availableQuests": 14,
     "goodFirstQuests": 0,
     "claimedQuests": 2,
     "adventurers": 18
   },
   "projects": [
+    {
+      "id": "hitszosa/wiki",
+      "name": "wiki",
+      "displayName": "HITSZ OSA Wiki",
+      "fullName": "hitszosa/wiki",
+      "description": "Repository of HITSZ OSA Wiki",
+      "url": "https://github.com/hitszosa/wiki",
+      "homepageUrl": "https://wiki.hitsz.org",
+      "category": "文档与知识库",
+      "techStack": [
+        "hit",
+        "hitsz",
+        "hitszlug",
+        "linux"
+      ],
+      "stars": 43,
+      "forks": 3,
+      "openIssues": 4,
+      "lastPushedAt": "2026-12-09T10:52:30Z",
+      "activityStatus": "active",
+      "pinned": true,
+      "recruiting": true,
+      "difficulty": "good-first",
+      "seekingRoles": [
+        "文档编辑",
+        "新生指南补充",
+        "图文排版"
+      ],
+      "joinChannel": null,
+      "maintainers": [
+        {
+          "login": "Origami404",
+          "avatarUrl": "https://avatars.githubusercontent.com/u/29816865?v=4",
+          "url": "https://github.com/Origami404"
+        },
+        {
+          "login": "rewired-gh",
+          "avatarUrl": "https://avatars.githubusercontent.com/u/39949564?v=4",
+          "url": "https://github.com/rewired-gh"
+        }
+      ],
+      "taskdock": {
+        "enabled": false,
+        "snapshotUrl": null
+      },
+      "questStats": {
+        "total": 3,
+        "available": 3,
+        "claimed": 0,
+        "goodFirst": 0
+      }
+    },
+    {
+      "id": "hitszosa/guild-board",
+      "name": "guild-board",
+      "displayName": "OSA 开源项目看板",
+      "fullName": "hitszosa/guild-board",
+      "description": "HITSZ OSA 开源项目看板 — 基于 GitHub Org + TaskDock 引擎的零服务器项目发现与任务认领门户",
+      "url": "https://github.com/hitszosa/guild-board",
+      "homepageUrl": "https://hitszosa.github.io/guild-board/",
+      "category": "社区基础设施",
+      "techStack": [
+        "TypeScript"
+      ],
+      "stars": 0,
+      "forks": 0,
+      "openIssues": 0,
+      "lastPushedAt": "2026-12-09T10:48:09Z",
+      "activityStatus": "active",
+      "pinned": true,
+      "recruiting": true,
+      "difficulty": "good-first",
+      "seekingRoles": [
+        "React / TypeScript",
+        "UI 交互设计",
+        "多源同步引擎"
+      ],
+      "joinChannel": null,
+      "maintainers": [
+        {
+          "login": "kajimi16",
+          "avatarUrl": "https://avatars.githubusercontent.com/u/186387389?v=4",
+          "url": "https://github.com/kajimi16"
+        }
+      ],
+      "taskdock": {
+        "enabled": false,
+        "snapshotUrl": null
+      },
+      "questStats": {
+        "total": 0,
+        "available": 0,
+        "claimed": 0,
+        "goodFirst": 0
+      }
+    },
+    {
+      "id": "hitszosa/mcpm",
+      "name": "mcpm",
+      "displayName": "mcpm",
+      "fullName": "hitszosa/mcpm",
+      "description": "mc package manager — 命令行 / TUI Minecraft 服务器、Velocity 群组与 Mod 管理工具",
+      "url": "https://github.com/hitszosa/mcpm",
+      "homepageUrl": "https://github.com/hitszosa/mcpm/blob/main/README-zh.md",
+      "category": "CLI / TUI 工具",
+      "techStack": [
+        "Rust"
+      ],
+      "stars": 6,
+      "forks": 1,
+      "openIssues": 2,
+      "lastPushedAt": "2026-12-09T04:46:58Z",
+      "activityStatus": "active",
+      "pinned": true,
+      "recruiting": true,
+      "difficulty": "standard",
+      "seekingRoles": [
+        "Rust CLI / TUI",
+        "Minecraft 服务端管理",
+        "Mod 依赖分析"
+      ],
+      "joinChannel": null,
+      "maintainers": [
+        {
+          "login": "EDGW",
+          "avatarUrl": "https://avatars.githubusercontent.com/u/61033043?v=4",
+          "url": "https://github.com/EDGW"
+        },
+        {
+          "login": "cclvi256",
+          "avatarUrl": "https://avatars.githubusercontent.com/u/51155451?v=4",
+          "url": "https://github.com/cclvi256"
+        }
+      ],
+      "taskdock": {
+        "enabled": false,
+        "snapshotUrl": null
+      },
+      "questStats": {
+        "total": 2,
+        "available": 0,
+        "claimed": 2,
+        "goodFirst": 0
+      }
+    },
     {
       "id": "hitszosa/taskdock",
       "name": "taskdock",
@@ -137,107 +281,6 @@
       }
     },
     {
-      "id": "hitszosa/mcpm",
-      "name": "mcpm",
-      "displayName": "mcpm",
-      "fullName": "hitszosa/mcpm",
-      "description": "mc package manager — 命令行 / TUI Minecraft 服务器与 Mod 管理工具",
-      "url": "https://github.com/hitszosa/mcpm",
-      "homepageUrl": "https://github.com/hitszosa/mcpm/blob/main/README-zh.md",
-      "category": "CLI / TUI 工具",
-      "techStack": [
-        "Rust"
-      ],
-      "stars": 4,
-      "forks": 1,
-      "openIssues": 2,
-      "lastPushedAt": "2026-12-06T08:42:09Z",
-      "activityStatus": "active",
-      "pinned": true,
-      "recruiting": true,
-      "difficulty": "standard",
-      "seekingRoles": [
-        "Rust CLI / TUI",
-        "Minecraft 服务端管理",
-        "Mod 依赖分析"
-      ],
-      "joinChannel": null,
-      "maintainers": [
-        {
-          "login": "EDGW",
-          "avatarUrl": "https://avatars.githubusercontent.com/u/61033043?v=4",
-          "url": "https://github.com/EDGW"
-        },
-        {
-          "login": "ll3me",
-          "avatarUrl": "https://avatars.githubusercontent.com/u/100022252?v=4",
-          "url": "https://github.com/ll3me"
-        }
-      ],
-      "taskdock": {
-        "enabled": false,
-        "snapshotUrl": null
-      },
-      "questStats": {
-        "total": 2,
-        "available": 0,
-        "claimed": 2,
-        "goodFirst": 0
-      }
-    },
-    {
-      "id": "hitszosa/wiki",
-      "name": "wiki",
-      "displayName": "HITSZ OSA Wiki",
-      "fullName": "hitszosa/wiki",
-      "description": "Repository of HITSZ OSA Wiki",
-      "url": "https://github.com/hitszosa/wiki",
-      "homepageUrl": "https://wiki.hitsz.org",
-      "category": "文档与知识库",
-      "techStack": [
-        "hit",
-        "hitsz",
-        "hitszlug",
-        "linux"
-      ],
-      "stars": 42,
-      "forks": 2,
-      "openIssues": 5,
-      "lastPushedAt": "2026-12-03T16:52:34Z",
-      "activityStatus": "active",
-      "pinned": true,
-      "recruiting": true,
-      "difficulty": "good-first",
-      "seekingRoles": [
-        "文档编辑",
-        "新生指南补充",
-        "图文排版"
-      ],
-      "joinChannel": null,
-      "maintainers": [
-        {
-          "login": "Origami404",
-          "avatarUrl": "https://avatars.githubusercontent.com/u/29816865?v=4",
-          "url": "https://github.com/Origami404"
-        },
-        {
-          "login": "rewired-gh",
-          "avatarUrl": "https://avatars.githubusercontent.com/u/39949564?v=4",
-          "url": "https://github.com/rewired-gh"
-        }
-      ],
-      "taskdock": {
-        "enabled": false,
-        "snapshotUrl": null
-      },
-      "questStats": {
-        "total": 4,
-        "available": 4,
-        "claimed": 0,
-        "goodFirst": 0
-      }
-    },
-    {
       "id": "hitszosa/universal-hit-thesis",
       "name": "universal-hit-thesis",
       "displayName": "HIT Typst 论文模板",
@@ -291,6 +334,55 @@
       }
     },
     {
+      "id": "hitszosa/frontend",
+      "name": "frontend",
+      "displayName": "HITSZ OSA Frontend",
+      "fullName": "hitszosa/frontend",
+      "description": "Monorepo of our frontend.",
+      "url": "https://github.com/hitszosa/frontend",
+      "homepageUrl": "https://www.osa.moe",
+      "category": "前端与架构",
+      "techStack": [
+        "Nix"
+      ],
+      "stars": 1,
+      "forks": 4,
+      "openIssues": 0,
+      "lastPushedAt": "2026-12-07T10:03:13Z",
+      "activityStatus": "active",
+      "pinned": false,
+      "recruiting": true,
+      "difficulty": "good-first",
+      "seekingRoles": [
+        "Astro 前端",
+        "Tailwind / UI",
+        "内容维护"
+      ],
+      "joinChannel": null,
+      "maintainers": [
+        {
+          "login": "ZreXoc",
+          "avatarUrl": "https://avatars.githubusercontent.com/u/61901461?v=4",
+          "url": "https://github.com/ZreXoc"
+        },
+        {
+          "login": "chenx-dust",
+          "avatarUrl": "https://avatars.githubusercontent.com/u/16610294?v=4",
+          "url": "https://github.com/chenx-dust"
+        }
+      ],
+      "taskdock": {
+        "enabled": false,
+        "snapshotUrl": null
+      },
+      "questStats": {
+        "total": 0,
+        "available": 0,
+        "claimed": 0,
+        "goodFirst": 0
+      }
+    },
+    {
       "id": "hitszosa/Campus-Network-Login-Discovery",
       "name": "Campus-Network-Login-Discovery",
       "displayName": "CNLD 校园网节点发现",
@@ -321,55 +413,6 @@
           "login": "0702hjj",
           "avatarUrl": "https://avatars.githubusercontent.com/u/206080543?v=4",
           "url": "https://github.com/0702hjj"
-        }
-      ],
-      "taskdock": {
-        "enabled": false,
-        "snapshotUrl": null
-      },
-      "questStats": {
-        "total": 0,
-        "available": 0,
-        "claimed": 0,
-        "goodFirst": 0
-      }
-    },
-    {
-      "id": "hitszosa/frontend",
-      "name": "frontend",
-      "displayName": "HITSZ OSA Frontend",
-      "fullName": "hitszosa/frontend",
-      "description": "Monorepo of our frontend.",
-      "url": "https://github.com/hitszosa/frontend",
-      "homepageUrl": "https://www.osa.moe",
-      "category": "前端与架构",
-      "techStack": [
-        "Nix"
-      ],
-      "stars": 1,
-      "forks": 4,
-      "openIssues": 0,
-      "lastPushedAt": "2026-10-23T10:33:20Z",
-      "activityStatus": "active",
-      "pinned": false,
-      "recruiting": true,
-      "difficulty": "good-first",
-      "seekingRoles": [
-        "Astro 前端",
-        "Tailwind / UI",
-        "内容维护"
-      ],
-      "joinChannel": null,
-      "maintainers": [
-        {
-          "login": "ZreXoc",
-          "avatarUrl": "https://avatars.githubusercontent.com/u/61901461?v=4",
-          "url": "https://github.com/ZreXoc"
-        },
-        {
-          "login": "chenx-dust",
-          "avatarUrl": "https://avatars.githubusercontent.com/u/16610294?v=4",
-          "url": "https://github.com/chenx-dust"
         }
       ],
       "taskdock": {
@@ -1083,41 +1126,6 @@
       }
     },
     {
-      "id": "hitszosa/wiki#52",
-      "number": 52,
-      "repo": "hitszosa/wiki",
-      "repoShort": "wiki",
-      "projectName": "HITSZ OSA Wiki",
-      "source": "github-issue",
-      "kind": "task",
-      "title": "Dead links",
-      "url": "https://github.com/hitszosa/wiki/issues/52",
-      "commentUrl": "https://github.com/hitszosa/wiki/issues/52#issuecomment-new",
-      "state": "open",
-      "status": "available",
-      "difficulty": "standard",
-      "track": "general",
-      "summary": "- https://wiki.hitsz.org/llvm-kaleidoscope/ch-9.md",
-      "goal": "- https://wiki.hitsz.org/llvm-kaleidoscope/ch-9.md\n- https://wiki.hitsz.org/llvm-kaleidoscope/ch-10.md\n\nError log:\n```sh\nWARNING  -  A relative path to 'llvm-kaleidoscope/ch-9.md' is included in the 'nav' configuration, which is not found in the documentation files\nWARNING  -  A relative path to 'llvm-kaleidoscope/ch-10.md' is included in the 'nav' configuration, which is not found in the documentation files\n```",
-      "entries": [],
-      "checklist": [],
-      "verifyCmd": "",
-      "labels": [],
-      "assignees": [],
-      "comments": 0,
-      "createdAt": "2022-09-18T07:21:03Z",
-      "updatedAt": "2022-09-18T07:21:03Z",
-      "claimCommand": "你好，我想认领这个 Issue！",
-      "agent": {
-        "guideFiles": [
-          "README.md",
-          "CONTRIBUTING.md"
-        ],
-        "prTemplate": ".github/pull_request_template.md",
-        "defaultVerifyCmd": ""
-      }
-    },
-    {
       "id": "hitszosa/weekly#52",
       "number": 52,
       "repo": "hitszosa/weekly",
@@ -1567,8 +1575,8 @@
       "login": "EDGW",
       "avatarUrl": "https://avatars.githubusercontent.com/u/61033043?v=4",
       "url": "https://github.com/EDGW",
-      "commits": 364,
-      "mergedPrs": 5,
+      "commits": 386,
+      "mergedPrs": 4,
       "projects": [
         "mcpm"
       ],
@@ -1651,7 +1659,7 @@
       "login": "ZreXoc",
       "avatarUrl": "https://avatars.githubusercontent.com/u/61901461?v=4",
       "url": "https://github.com/ZreXoc",
-      "commits": 74,
+      "commits": 76,
       "mergedPrs": 3,
       "projects": [
         "HITSZ OSA Frontend",
@@ -1693,6 +1701,26 @@
       ]
     },
     {
+      "login": "kajimi16",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/186387389?v=4",
+      "url": "https://github.com/kajimi16",
+      "commits": 33,
+      "mergedPrs": 5,
+      "projects": [
+        "OSA 开源项目看板",
+        "TaskDock"
+      ],
+      "maintains": [
+        "OSA 开源项目看板",
+        "TaskDock"
+      ],
+      "badges": [
+        "first-merge",
+        "cross-repo",
+        "quest-mentor"
+      ]
+    },
+    {
       "login": "chenx-dust",
       "avatarUrl": "https://avatars.githubusercontent.com/u/16610294?v=4",
       "url": "https://github.com/chenx-dust",
@@ -1714,31 +1742,14 @@
       ]
     },
     {
-      "login": "kajimi16",
-      "avatarUrl": "https://avatars.githubusercontent.com/u/186387389?v=4",
-      "url": "https://github.com/kajimi16",
-      "commits": 20,
-      "mergedPrs": 4,
-      "projects": [
-        "TaskDock"
-      ],
-      "maintains": [
-        "TaskDock"
-      ],
-      "badges": [
-        "first-merge",
-        "quest-mentor"
-      ]
-    },
-    {
       "login": "0702hjj",
       "avatarUrl": "https://avatars.githubusercontent.com/u/206080543?v=4",
       "url": "https://github.com/0702hjj",
       "commits": 8,
       "mergedPrs": 5,
       "projects": [
-        "CNLD 校园网节点发现",
-        "HITSZ OSA Frontend"
+        "HITSZ OSA Frontend",
+        "CNLD 校园网节点发现"
       ],
       "maintains": [
         "CNLD 校园网节点发现"
@@ -1795,6 +1806,23 @@
       "badges": [
         "first-merge",
         "cross-repo"
+      ]
+    },
+    {
+      "login": "cclvi256",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/51155451?v=4",
+      "url": "https://github.com/cclvi256",
+      "commits": 4,
+      "mergedPrs": 1,
+      "projects": [
+        "mcpm"
+      ],
+      "maintains": [
+        "mcpm"
+      ],
+      "badges": [
+        "first-merge",
+        "quest-mentor"
       ]
     },
     {
@@ -1862,27 +1890,110 @@
       "projects": [
         "mcpm"
       ],
-      "maintains": [
-        "mcpm"
-      ],
-      "badges": [
-        "quest-mentor"
-      ]
-    },
-    {
-      "login": "cclvi256",
-      "avatarUrl": "https://avatars.githubusercontent.com/u/51155451?v=4",
-      "url": "https://github.com/cclvi256",
-      "commits": 2,
-      "mergedPrs": 0,
-      "projects": [
-        "mcpm"
-      ],
       "maintains": [],
       "badges": []
     }
   ],
   "chronicle": [
+    {
+      "id": "pr-hitszosa/wiki#85",
+      "type": "pr-merged",
+      "repo": "hitszosa/wiki",
+      "projectName": "HITSZ OSA Wiki",
+      "title": "docs: fix dead links for llvm-kaleidoscope ch-9 and ch-10",
+      "url": "https://github.com/hitszosa/wiki/pull/85",
+      "actor": {
+        "login": "undertaker-coder",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/322149486?v=4",
+        "url": "https://github.com/undertaker-coder"
+      },
+      "timestamp": "2026-12-09T10:51:49Z"
+    },
+    {
+      "id": "pr-hitszosa/guild-board#1",
+      "type": "pr-merged",
+      "repo": "hitszosa/guild-board",
+      "projectName": "OSA 开源项目看板",
+      "title": "feat: 贡献者 6 阶等级体系与右上角 OSA 徽标印章",
+      "url": "https://github.com/hitszosa/guild-board/pull/1",
+      "actor": {
+        "login": "kajimi16",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/186387389?v=4",
+        "url": "https://github.com/kajimi16"
+      },
+      "timestamp": "2026-12-09T10:48:09Z"
+    },
+    {
+      "id": "pr-hitszosa/mcpm#46",
+      "type": "pr-merged",
+      "repo": "hitszosa/mcpm",
+      "projectName": "mcpm",
+      "title": "Add `herobrine` crate into the mcpm main workspace",
+      "url": "https://github.com/hitszosa/mcpm/pull/46",
+      "actor": {
+        "login": "cclvi256",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/51155451?v=4",
+        "url": "https://github.com/cclvi256"
+      },
+      "timestamp": "2026-12-09T04:46:59Z"
+    },
+    {
+      "id": "pr-hitszosa/mcpm#45",
+      "type": "pr-merged",
+      "repo": "hitszosa/mcpm",
+      "projectName": "mcpm",
+      "title": "feat(node,readme): add Velocity authlib-injector support and refresh bilingual READMEs",
+      "url": "https://github.com/hitszosa/mcpm/pull/45",
+      "actor": {
+        "login": "EDGW",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/61033043?v=4",
+        "url": "https://github.com/EDGW"
+      },
+      "timestamp": "2026-12-07T17:17:43Z"
+    },
+    {
+      "id": "rel-hitszosa/mcpm@v0.2.0",
+      "type": "release",
+      "repo": "hitszosa/mcpm",
+      "projectName": "mcpm",
+      "title": "v0.2.0",
+      "tag": "v0.2.0",
+      "url": "https://github.com/hitszosa/mcpm/releases/tag/v0.2.0",
+      "actor": {
+        "login": "github-actions[bot]",
+        "avatarUrl": "https://avatars.githubusercontent.com/in/15368?v=4",
+        "url": "https://github.com/apps/github-actions"
+      },
+      "timestamp": "2026-12-07T09:28:01Z"
+    },
+    {
+      "id": "pr-hitszosa/mcpm#44",
+      "type": "pr-merged",
+      "repo": "hitszosa/mcpm",
+      "projectName": "mcpm",
+      "title": "feat(cluster,attach): cluster attach controls, focus switching, stop wait modes, and v0.2.0",
+      "url": "https://github.com/hitszosa/mcpm/pull/44",
+      "actor": {
+        "login": "EDGW",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/61033043?v=4",
+        "url": "https://github.com/EDGW"
+      },
+      "timestamp": "2026-12-07T09:13:15Z"
+    },
+    {
+      "id": "pr-hitszosa/mcpm#43",
+      "type": "pr-merged",
+      "repo": "hitszosa/mcpm",
+      "projectName": "mcpm",
+      "title": "feat(cluster,cli): add Velocity cluster orchestration, dynamic status, positional paths, and @ child selectors",
+      "url": "https://github.com/hitszosa/mcpm/pull/43",
+      "actor": {
+        "login": "EDGW",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/61033043?v=4",
+        "url": "https://github.com/EDGW"
+      },
+      "timestamp": "2026-12-07T04:47:20Z"
+    },
     {
       "id": "pr-hitszosa/taskdock#15",
       "type": "pr-merged",
@@ -1912,20 +2023,6 @@
       "timestamp": "2026-12-06T08:42:09Z"
     },
     {
-      "id": "pr-hitszosa/mcpm#40",
-      "type": "pr-merged",
-      "repo": "hitszosa/mcpm",
-      "projectName": "mcpm",
-      "title": "refactor(kacco): rename backend crates to kacco/kaccod and decouple from mcpm",
-      "url": "https://github.com/hitszosa/mcpm/pull/40",
-      "actor": {
-        "login": "EDGW",
-        "avatarUrl": "https://avatars.githubusercontent.com/u/61033043?v=4",
-        "url": "https://github.com/EDGW"
-      },
-      "timestamp": "2026-12-05T16:05:02Z"
-    },
-    {
       "id": "rel-hitszosa/mcpm@v0.1.5",
       "type": "release",
       "repo": "hitszosa/mcpm",
@@ -1939,63 +2036,6 @@
         "url": "https://github.com/apps/github-actions"
       },
       "timestamp": "2026-12-05T07:52:57Z"
-    },
-    {
-      "id": "pr-hitszosa/mcpm#39",
-      "type": "pr-merged",
-      "repo": "hitszosa/mcpm",
-      "projectName": "mcpm",
-      "title": "feat: unified mirrors v2, rich broadcast, JVM tuning import refactor, and v0.1.5",
-      "url": "https://github.com/hitszosa/mcpm/pull/39",
-      "actor": {
-        "login": "EDGW",
-        "avatarUrl": "https://avatars.githubusercontent.com/u/61033043?v=4",
-        "url": "https://github.com/EDGW"
-      },
-      "timestamp": "2026-12-05T07:41:51Z"
-    },
-    {
-      "id": "pr-hitszosa/mcpm#38",
-      "type": "pr-merged",
-      "repo": "hitszosa/mcpm",
-      "projectName": "mcpm",
-      "title": "feat(mods): 完善 Mod 命令族生命周期、依赖检查/依赖图、CLI 契约与全命令富文本帮助",
-      "url": "https://github.com/hitszosa/mcpm/pull/38",
-      "actor": {
-        "login": "EDGW",
-        "avatarUrl": "https://avatars.githubusercontent.com/u/61033043?v=4",
-        "url": "https://github.com/EDGW"
-      },
-      "timestamp": "2026-12-05T04:28:55Z"
-    },
-    {
-      "id": "rel-hitszosa/mcpm@v0.1.4",
-      "type": "release",
-      "repo": "hitszosa/mcpm",
-      "projectName": "mcpm",
-      "title": "v0.1.4",
-      "tag": "v0.1.4",
-      "url": "https://github.com/hitszosa/mcpm/releases/tag/v0.1.4",
-      "actor": {
-        "login": "github-actions[bot]",
-        "avatarUrl": "https://avatars.githubusercontent.com/in/15368?v=4",
-        "url": "https://github.com/apps/github-actions"
-      },
-      "timestamp": "2026-12-04T16:27:10Z"
-    },
-    {
-      "id": "pr-hitszosa/mcpm#36",
-      "type": "pr-merged",
-      "repo": "hitszosa/mcpm",
-      "projectName": "mcpm",
-      "title": "ci(release): 改为发布草稿 Release 并默认预勾选 v0.* Pre-release",
-      "url": "https://github.com/hitszosa/mcpm/pull/36",
-      "actor": {
-        "login": "EDGW",
-        "avatarUrl": "https://avatars.githubusercontent.com/u/61033043?v=4",
-        "url": "https://github.com/EDGW"
-      },
-      "timestamp": "2026-12-04T15:47:30Z"
     },
     {
       "id": "pr-hitszosa/taskdock#10",
@@ -2052,34 +2092,6 @@
         "url": "https://github.com/apps/renovate"
       },
       "timestamp": "2026-12-03T16:51:01Z"
-    },
-    {
-      "id": "pr-hitszosa/Campus-Network-Login-Discovery#4",
-      "type": "pr-merged",
-      "repo": "hitszosa/Campus-Network-Login-Discovery",
-      "projectName": "CNLD 校园网节点发现",
-      "title": "feat: 交付双架构二进制、OCI 镜像与 systemd 部署",
-      "url": "https://github.com/hitszosa/Campus-Network-Login-Discovery/pull/4",
-      "actor": {
-        "login": "0702hjj",
-        "avatarUrl": "https://avatars.githubusercontent.com/u/206080543?v=4",
-        "url": "https://github.com/0702hjj"
-      },
-      "timestamp": "2026-11-01T11:46:13Z"
-    },
-    {
-      "id": "pr-hitszosa/Campus-Network-Login-Discovery#3",
-      "type": "pr-merged",
-      "repo": "hitszosa/Campus-Network-Login-Discovery",
-      "projectName": "CNLD 校园网节点发现",
-      "title": "feat: 增加可信状态订阅与 MQTT 故障集成测试",
-      "url": "https://github.com/hitszosa/Campus-Network-Login-Discovery/pull/3",
-      "actor": {
-        "login": "0702hjj",
-        "avatarUrl": "https://avatars.githubusercontent.com/u/206080543?v=4",
-        "url": "https://github.com/0702hjj"
-      },
-      "timestamp": "2026-11-01T11:38:18Z"
     }
   ]
 }
