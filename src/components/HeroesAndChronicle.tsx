@@ -1,17 +1,24 @@
-import { ExternalLink, GitMerge, Tag, Award, Flame } from 'lucide-react'
+import { GitMerge, Tag, Award, Flame } from 'lucide-react'
 import type { GuildAdventurer, TavernChronicleItem } from '../types/guild'
 import { formatRelativeTime } from '../services/agentPrompt'
+import { computeContributorRank } from '../utils/contributorRank'
 import { GuildBadgeChip } from './WaxSealBadge'
+import { OsaRankCrest } from './OsaRankCrest'
 
 interface HeroesAndChronicleProps {
   adventurers: GuildAdventurer[]
   chronicle: TavernChronicleItem[]
+  onSelectAdventurer?: (adv: GuildAdventurer) => void
 }
 
-export function HeroesAndChronicle({ adventurers, chronicle }: HeroesAndChronicleProps) {
+export function HeroesAndChronicle({
+  adventurers,
+  chronicle,
+  onSelectAdventurer,
+}: HeroesAndChronicleProps) {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-      {/* Left: Adventurer Hall of Fame */}
+      {/* Left: Contributors & Maintainers with top-left stamped OSA emblem */}
       <section className="lg:col-span-7 parchment-sheet rounded-[5px] p-5 sm:p-6 pt-8 relative">
         <div className="brass-pin absolute -top-2.5 left-8" aria-hidden="true" />
         <div className="brass-pin absolute -top-2.5 right-8" aria-hidden="true" />
@@ -23,70 +30,90 @@ export function HeroesAndChronicle({ adventurers, chronicle }: HeroesAndChronicl
               贡献者与维护者
             </h2>
             <p className="text-xs text-[#694d34] mt-0.5">
-              遇到问题可以直接联系对应项目的维护者与活跃贡献者
+              右上角 OSA 印章颜色对应贡献等级 · 点击卡片查看详细档案
             </p>
           </div>
-          <span className="font-guild-mono text-xs px-2 py-1 rounded bg-[#5c3c1e]/10 text-[#4f3218]">
+          <span className="font-guild-mono text-xs px-2 py-1 rounded bg-[#5c3c1e]/10 text-[#4f3218] shrink-0">
             {adventurers.length} 位贡献者
           </span>
         </div>
 
         <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-          {adventurers.map((adv, idx) => (
-            <a
-              key={adv.login}
-              href={adv.url}
-              target="_blank"
-              rel="noreferrer"
-              className="group block p-3.5 rounded bg-[#fff9ec]/70 hover:bg-[#fffdf6] border border-[#c3a575]/60 hover:border-[#9e470c]/60 transition shadow-sm"
-            >
-              <div className="flex items-start gap-3">
-                <div className="relative shrink-0">
-                  <img
-                    src={adv.avatarUrl}
-                    alt={adv.login}
-                    className="w-11 h-11 rounded-full border-2 border-[#c9922c]/70 object-cover bg-[#5c432e]"
-                  />
-                  {idx < 3 && (
-                    <span className="absolute -top-1.5 -left-1.5 w-5 h-5 rounded-full bg-[#9e1b2a] text-[#fff4d6] font-guild-mono text-[10px] font-bold flex items-center justify-center shadow">
-                      {idx + 1}
-                    </span>
-                  )}
-                </div>
+          {adventurers.map((adv, idx) => {
+            const rank = computeContributorRank(adv)
+            return (
+              <button
+                key={adv.login}
+                type="button"
+                onClick={() => onSelectAdventurer?.(adv)}
+                title={`@${adv.login} · ${rank.tier.code} (${rank.totalXp} XP)`}
+                className="group relative overflow-hidden w-full text-left p-3.5 rounded bg-[#fff9ec]/80 hover:bg-[#fffdf6] border border-[#c3a575]/60 hover:border-[#9e470c]/70 transition shadow-sm cursor-pointer"
+              >
+                {/* Borderless OSA emblem stamped onto top-right corner */}
+                <OsaRankCrest
+                  level={rank.tier.level}
+                  size={84}
+                  className="pointer-events-none absolute -top-3.5 -right-3.5 rotate-12 opacity-[0.24] group-hover:opacity-[0.38] mix-blend-multiply transition-opacity"
+                />
 
-                <div className="min-w-0 flex-1">
-                  <div className="flex items-center justify-between gap-1">
-                    <span className="font-guild-mono text-sm font-bold text-[#24150b] group-hover:text-[#8f3f06] truncate">
+                <div className="relative flex items-start gap-3 pr-7">
+                  {/* Avatar back on left */}
+                  <div className="relative shrink-0">
+                    <img
+                      src={adv.avatarUrl}
+                      alt={adv.login}
+                      className="w-11 h-11 rounded-full border-2 object-cover bg-[#5c432e]"
+                      style={{ borderColor: rank.tier.borderColor }}
+                    />
+                    {idx < 3 && (
+                      <span className="absolute -top-1.5 -left-1.5 w-5 h-5 rounded-full bg-[#9e1b2a] text-[#fff4d6] font-guild-mono text-[10px] font-bold flex items-center justify-center shadow">
+                        {idx + 1}
+                      </span>
+                    )}
+                  </div>
+
+                  <div className="min-w-0 flex-1">
+                    <div className="font-guild-mono text-sm font-bold text-[#24150b] group-hover:text-[#8f3f06] truncate">
                       @{adv.login}
-                    </span>
-                    <ExternalLink className="w-3.5 h-3.5 text-[#8c6b48] opacity-0 group-hover:opacity-100 transition shrink-0" />
-                  </div>
-                  {adv.title && (
-                    <div className="font-guild-serif text-[11px] font-semibold text-[#8f3f06]">
-                      {adv.title}
                     </div>
-                  )}
-                  <div className="font-guild-mono text-[11px] text-[#6d5137] mt-1">
-                    {adv.mergedPrs} PR 合入 · {adv.commits} 提交
+                    <div className="font-guild-mono text-[11px] text-[#6d5137] mt-1">
+                      {adv.mergedPrs} PR 合入 · {adv.commits} 提交
+                    </div>
+
+                    {/* Subtle XP Progress Bar */}
+                    <div className="mt-2 flex items-center gap-2">
+                      <div className="flex-1 h-1.5 rounded-full bg-[#4a2c17]/15 overflow-hidden">
+                        <div
+                          className="h-full rounded-full"
+                          style={{
+                            width: `${rank.progressPct}%`,
+                            backgroundColor: rank.tier.accentBg,
+                          }}
+                        />
+                      </div>
+                      <span className="font-guild-mono text-[10px] text-[#7c6146] shrink-0">
+                        {rank.totalXp} XP
+                      </span>
+                    </div>
                   </div>
                 </div>
-              </div>
 
-              {adv.badges.length > 0 && (
-                <div className="flex flex-wrap gap-1 mt-2.5">
-                  {adv.badges.map((b) => (
-                    <GuildBadgeChip key={b} badge={b} />
-                  ))}
-                </div>
-              )}
+                {adv.badges.length > 0 && (
+                  <div className="relative flex flex-wrap gap-1 mt-2.5">
+                    {adv.badges.map((b) => (
+                      <GuildBadgeChip key={b} badge={b} />
+                    ))}
+                  </div>
+                )}
 
-              {adv.projects.length > 0 && (
-                <div className="mt-2 pt-2 border-t border-dashed border-[#c3a575]/50 text-[11px] text-[#684c32] truncate">
-                  活跃于：{adv.projects.join(' · ')}
-                </div>
-              )}
-            </a>
-          ))}
+                {adv.projects.length > 0 && (
+                  <div className="relative mt-2 pt-2 border-t border-dashed border-[#c3a575]/50 text-[11px] text-[#684c32] truncate">
+                    活跃于：{adv.projects.join(' · ')}
+                  </div>
+                )}
+              </button>
+            )
+          })}
         </div>
       </section>
 
